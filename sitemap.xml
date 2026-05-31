@@ -138,6 +138,16 @@
 
   <!-- ============ INSIGHTS / ARTICLES ============ -->
   <url>
+    <loc>https://graffitecs.com/pages/insights/conversational-workday-assistant.html</loc>
+    <lastmod>2026-05-31</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://graffitecs.com/pages/insights/conversational-workday-assistant/hero.jpg</image:loc>
+      <image:title>One assistant for the whole workday — a chat layer over attendance, approvals and inbox</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://graffitecs.com/pages/insights/mcp-shift-tools-over-models.html</loc>
     <lastmod>2026-05-15</lastmod>
     <changefreq>yearly</changefreq>
