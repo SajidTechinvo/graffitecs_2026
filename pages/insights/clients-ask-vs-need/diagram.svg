@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <pattern id="stripes" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(135)">
+      <rect width="20" height="20" fill="#F5F3EE"></rect>
+      <rect width="10" height="20" fill="#0E0E10" fill-opacity="0.05"></rect>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#stripes)"></rect>
+  <g stroke="#0E0E10" stroke-opacity="0.35" stroke-width="1.5" fill="none">
+    <path d="M 28 46 L 28 28 L 46 28"></path>
+    <path d="M 1572 46 L 1572 28 L 1554 28"></path>
+    <path d="M 28 854 L 28 872 L 46 872"></path>
+    <path d="M 1572 854 L 1572 872 L 1554 872"></path>
+  </g>
+  <g font-family="&#39;JetBrains Mono&#39;, ui-monospace, monospace" font-size="16" font-weight="500" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">
+    <text x="46" y="50">DIAGRAM</text>
+  </g>
+  <g font-family="&#39;JetBrains Mono&#39;, ui-monospace, monospace" font-size="16" font-weight="500" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.45" text-anchor="end">
+    <text x="1554" y="50">16:9 · 1600×900</text>
+  </g>
+  <g>
+    <circle cx="640" cy="438" r="10" fill="#A8D94A"></circle>
+    <text x="800" y="446" text-anchor="middle" font-family="&#39;Space Grotesk&#39;, system-ui, sans-serif" font-size="30" font-weight="700" letter-spacing="0.08em" fill="#0E0E10">ASK / NEED</text>
+    <text x="800" y="478" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;, ui-monospace, monospace" font-size="17" fill="#0E0E10" fill-opacity="0.55">Two-column reframe across 5 patterns · 16:9</text>
+  </g>
+</svg>

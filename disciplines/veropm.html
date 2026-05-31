@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GBQH12X4MY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-GBQH12X4MY');
+    </script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<title>Vero PMO — AI-powered enterprise project management platform | Graffitecs</title>
+<meta name="description" content="Vero is an AI-native PMO: portfolio control, capacity planning, real-time co-editing, automated approvals, AI risk insights and heat maps — built by Graffitecs." />
+<meta name="keywords" content="Vero PMO, AI PMO, enterprise PMO, project management platform, AI project management, portfolio management, capacity planning, AI risk insights" />
+<meta name="author" content="Graffitecs" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://graffitecs.com/disciplines/veropm.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Graffitecs" />
+<meta property="og:title" content="Vero PMO — AI-powered enterprise project management | Graffitecs" />
+<meta property="og:description" content="AI-native PMO: portfolio control, capacity planning, real-time co-editing, automated approvals and AI risk insights." />
+<meta property="og:url" content="https://graffitecs.com/disciplines/veropm.html" />
+<meta property="og:image" content="https://graffitecs.com/og-default.jpg" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Vero PMO — AI-powered enterprise PMO | Graffitecs" />
+<meta name="twitter:description" content="Portfolio control, capacity planning, AI risk insights, real-time co-editing." />
+<meta name="twitter:image" content="https://graffitecs.com/og-default.jpg" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "VeropM",
+  "url": "https://graffitecs.com/disciplines/veropm.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "description": "Vero is an AI-native PMO platform — knowledge graph at the core, sub-500ms collaboration, and an AI engine that touches every workflow.",
+  "publisher": {
+  "@type": "Organization",
+  "name": "Graffitecs",
+  "url": "https://graffitecs.com/",
+  "logo": "https://graffitecs.com/favicon.svg",
+  "description": "A Dubai-based software studio building custom web apps, AI products and developer tools for enterprises across the GCC.",
+  "foundingDate": "2017",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Dubai",
+    "addressRegion": "DMCC",
+    "addressCountry": "AE"
+  },
+  "sameAs": [
+    "https://linkedin.com/company/graffitecs",
+    "https://github.com/graffitecs"
+  ]
+},
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "description": "Contact for enterprise pricing"
+  }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          lime: { DEFAULT: '#A8D94A', 500: '#A8D94A', 600: '#95c83a' },
+          ink: '#0E0E10', card: '#1A1A1D', mute: '#6B6B70',
+          divider: '#E8E6E0', paper: '#F5F3EE',
+          vero: '#0d9488',
+          veroDark: '#042f2e',
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+          body: ['Inter', 'system-ui', 'sans-serif'],
+          script: ['Caveat', 'cursive'],
+          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        },
+      },
+    },
+  };
+</script>
+<link rel="stylesheet" href="../src/styles.css" />
+<link rel="stylesheet" href="_shared.css" />
+<style>
+  :root { --accent: #A8D94A; --vero: #0d9488; --vero-dark: #042f2e; }
+  .vero-bg { background: var(--vero-dark); }
+  .vero-text { color: var(--vero); }
+  .pipe-step { transition: transform .35s, border-color .35s, background-color .35s; }
+  .pipe-step:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .feat-card { transition: transform .35s, border-color .35s, background .35s; }
+  .feat-card:hover { transform: translateY(-3px); border-color: rgba(13,148,136,.4); }
+  .ring-orbit { animation: orbit 32s linear infinite; transform-origin: center; }
+  @keyframes orbit { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body class="paper">
+  <div id="cursor" class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- ========== NAV ========== -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-6 bg-transparent">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 flex items-center justify-between gap-6">
+      <a href="../index.html" class="inline-flex items-center gap-2 select-none" aria-label="Graffitecs home">
+        <svg width="150" height="38" viewBox="0 0 180 46" aria-hidden="true">
+          <path d="M6 34 C 40 26, 100 44, 172 28" stroke="#A8D94A" stroke-width="10" stroke-linecap="round" fill="none" opacity=".95"/>
+          <text x="6" y="30" font-family="Caveat, cursive" font-weight="700" font-size="34" fill="#0E0E10" style="letter-spacing:-0.5px">Graffitecs</text>
+        </svg>
+      </a>
+      <nav class="hidden lg:flex items-center gap-1 text-[13.5px] font-medium">
+        <a href="../index.html#services" class="relative px-4 py-2 text-ink/80 hover:text-ink transition-colors group"><span>Services</span><span class="nav-underline"></span></a>
+        <a href="../index.html#work" class="relative px-4 py-2 text-ink/80 hover:text-ink transition-colors group"><span>Work</span><span class="nav-underline"></span></a>
+        <a href="../index.html#process" class="relative px-4 py-2 text-ink/80 hover:text-ink transition-colors group"><span>Process</span><span class="nav-underline"></span></a>
+        <a href="../index.html#why" class="relative px-4 py-2 text-ink/80 hover:text-ink transition-colors group"><span>About</span><span class="nav-underline"></span></a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <span class="magnet" data-magnet>
+          <a href="https://app.veropm.app/" target="_blank" rel="noopener" class="hidden md:inline-flex group relative items-center gap-2 bg-ink text-paper rounded-full pl-5 pr-2 py-2 text-[13.5px] font-medium overflow-hidden whitespace-nowrap">
+            <span class="relative z-10 transition-colors group-hover:text-ink whitespace-nowrap">Visit Vero</span>
+            <span class="relative z-10 w-7 h-7 rounded-full bg-lime text-ink flex items-center justify-center transition-transform group-hover:rotate-45">
+              <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 10 L10 2 M10 2 H4 M10 2 V8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+            </span>
+            <span class="absolute inset-0 bg-lime scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500"></span>
+          </a>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HERO ========== -->
+    <section id="top" class="relative pt-32 md:pt-40 pb-20 overflow-hidden">
+      <div aria-hidden="true" class="absolute inset-0 pointer-events-none">
+        <div class="absolute -right-40 -top-20 w-[560px] h-[560px] blob" style="background: radial-gradient(closest-side, var(--accent) 0%, rgba(168,217,74,.30) 55%, transparent 75%); filter:blur(8px); opacity:.45"></div>
+        <div class="absolute -left-20 top-[30%] w-[420px] h-[420px]" style="background: radial-gradient(closest-side, rgba(13,148,136,.35) 0%, transparent 70%); filter:blur(20px);"></div>
+        <div class="absolute right-[18%] top-[42%] w-24 h-24 bg-ink float1" style="border-radius: 28% 72% 54% 46% / 46% 44% 56% 54%"></div>
+        <div class="absolute right-[6%] top-[26%] w-10 h-10 rotate-12 border-2 border-ink float2"></div>
+        <div class="hero-grid"></div>
+      </div>
+
+      <div class="relative max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="reveal crumb flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-mute font-medium">
+          <a href="../index.html">Graffitecs</a>
+          <span>/</span>
+          <a href="../index.html#work">Work</a>
+          <span>/</span>
+          <span class="text-ink">Vero</span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10 items-end mt-10">
+          <div class="lg:col-span-9">
+            <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium" data-delay="1">
+              <span class="h-px w-8 bg-ink/30"></span>Case study · Enterprise PMO
+            </div>
+            <h1 class="reveal mt-7 font-display font-bold text-[clamp(2.4rem,7.5vw,7rem)] leading-[0.95] tracking-tight" data-delay="2">
+              The
+              <span class="relative inline-block">
+                <span class="relative z-10">360°</span>
+                <svg class="swoosh absolute left-0 -bottom-3 w-full" viewBox="0 0 240 40" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="swoosh-path scribble-stroke" d="M10 28 C 60 10, 130 38, 230 22" stroke="#A8D94A" stroke-width="14" stroke-linecap="round" fill="none"/>
+                </svg>
+              </span>
+              PMO platform<br/>
+              for the AI era.
+            </h1>
+            <p class="reveal mt-8 max-w-[60ch] text-lg md:text-xl text-ink/70 leading-relaxed" data-delay="3">
+              <strong class="text-ink">Vero</strong> is a leading enterprise portfolio management platform. AI-powered insights, real-time co-editing under 500ms, workflow automation, and a unified ecosystem for projects, resources, finance and risk — trusted by 5,000+ organizations.
+            </p>
+            <div class="reveal mt-10 flex flex-wrap items-center gap-4" data-delay="4">
+              <span class="magnet" data-magnet data-strength="22">
+                <a href="https://app.veropm.app/" target="_blank" rel="noopener" class="group relative inline-flex items-center gap-3 bg-ink text-paper rounded-full pl-6 pr-2 py-2.5 text-[15px] font-medium overflow-hidden">
+                  <span class="relative z-10 transition-colors group-hover:text-ink">Open Vero app</span>
+                  <span class="relative z-10 w-9 h-9 rounded-full bg-lime text-ink flex items-center justify-center transition-transform group-hover:rotate-45">
+                    <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 12 L12 2 M12 2 H5 M12 2 V9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+                  </span>
+                  <span class="absolute inset-0 bg-lime scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500"></span>
+                </a>
+              </span>
+              <span class="magnet" data-magnet data-strength="14">
+                <a href="https://veropm.app/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 text-[15px] font-medium border border-ink/20 rounded-full hover:border-ink transition-colors">
+                  <span class="w-2 h-2 rounded-full" style="background: var(--vero)"></span>veropm.app ↗
+                </a>
+              </span>
+            </div>
+          </div>
+
+          <!-- 360 emblem -->
+          <div class="lg:col-span-3 flex lg:justify-end">
+            <div class="reveal relative w-[260px] h-[260px]" data-delay="5">
+              <svg viewBox="0 0 260 260" class="w-full h-full">
+                <defs>
+                  <linearGradient id="vg" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#0d9488"/>
+                    <stop offset="100%" stop-color="#042f2e"/>
+                  </linearGradient>
+                </defs>
+                <g class="ring-orbit">
+                  <circle cx="130" cy="130" r="118" fill="none" stroke="#0E0E10" stroke-width="1" stroke-dasharray="4 6" opacity=".25"/>
+                  <circle cx="130" cy="12" r="6" fill="#A8D94A"/>
+                  <circle cx="248" cy="130" r="4" fill="#0d9488"/>
+                  <circle cx="130" cy="248" r="4" fill="#0E0E10"/>
+                  <circle cx="12" cy="130" r="4" fill="#0d9488"/>
+                </g>
+                <circle cx="130" cy="130" r="92" fill="url(#vg)"/>
+                <text x="130" y="120" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="48" fill="#F5F3EE">360°</text>
+                <text x="130" y="148" text-anchor="middle" font-family="Inter, sans-serif" font-weight="500" font-size="11" letter-spacing="3" fill="#A8D94A">PMO PLATFORM</text>
+                <text x="130" y="166" text-anchor="middle" font-family="Inter, sans-serif" font-weight="400" font-size="9" letter-spacing="2" fill="rgba(245,243,238,.6)">VERO</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI strip -->
+        <div class="reveal mt-20 grid grid-cols-2 md:grid-cols-4 gap-3" data-delay="6">
+          <div class="kpi-tile p-6 rounded-2xl bg-paper border border-ink/10">
+            <div class="font-display text-4xl md:text-5xl font-bold leading-none">5,000<span class="vero-text">+</span></div>
+            <div class="mt-3 text-xs tracking-[0.18em] uppercase text-mute">Organizations</div>
+          </div>
+          <div class="kpi-tile p-6 rounded-2xl bg-paper border border-ink/10">
+            <div class="font-display text-4xl md:text-5xl font-bold leading-none">99<span class="vero-text">%</span></div>
+            <div class="mt-3 text-xs tracking-[0.18em] uppercase text-mute">Satisfaction rate</div>
+          </div>
+          <div class="kpi-tile p-6 rounded-2xl bg-paper border border-ink/10">
+            <div class="font-display text-4xl md:text-5xl font-bold leading-none">&lt;500<span class="text-base">ms</span></div>
+            <div class="mt-3 text-xs tracking-[0.18em] uppercase text-mute">Co-edit latency</div>
+          </div>
+          <div class="kpi-tile p-6 rounded-2xl bg-paper border border-ink/10">
+            <div class="font-display text-4xl md:text-5xl font-bold leading-none">99.99<span class="vero-text">%</span></div>
+            <div class="mt-3 text-xs tracking-[0.18em] uppercase text-mute">Cloud uptime</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 360 SOLUTION GRID ========== -->
+    <section class="relative py-24 md:py-32 bg-paper border-t border-ink/10">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="grid md:grid-cols-12 gap-8 items-end mb-14">
+          <div class="md:col-span-6">
+            <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium">
+              <span class="h-px w-8 bg-ink/30"></span>Comprehensive 360° management
+            </div>
+            <h2 class="reveal mt-5 font-display text-5xl md:text-6xl font-bold leading-[0.95] tracking-tight" data-delay="1">
+              One <span class="relative inline-block">ecosystem.<svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 240 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 8 C 80 -2, 160 14, 236 4" stroke="#A8D94A" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span><br/>Every angle of the portfolio.
+            </h2>
+          </div>
+          <div class="md:col-span-5 md:col-start-8">
+            <p class="reveal text-lg text-ink/70 leading-relaxed" data-delay="2">
+              A unified platform designed to provide complete visibility and control across every aspect of your enterprise portfolio — from a strategic proposal pipeline to weekly timesheets.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <!-- 12 cards -->
+          <a href="https://veropm.app/portfolio-management.html" target="_blank" rel="noopener" class="feat-card reveal block p-6 rounded-2xl border border-ink/10 bg-paper">
+            <div class="font-mono text-[11px] tracking-widest uppercase text-mute">01</div>
+            <div class="mt-4 font-display text-xl font-semibold">Portfolio Management</div>
+            <p class="mt-2 text-[14px] text-ink/70 leading-relaxed">Real-time visibility and control across all your projects and portfolios.</p>
+          </a>
+          <a href="https://veropm.app/resource-optimization.html" target="_blank" rel="noopener" class="feat-card reveal block p-6 rounded-2xl border border-ink/10 bg-paper" data-delay="1">
+            <div class="font-mono text-[11px] tracking-widest uppercase text-mute">02</div>
+            <div class="mt-4 font-display text-xl font-semibold">Resource Optimization</div>
+            <p class="mt-2 text-[14px] text-ink/70 leading-relaxed">AI-powered capacity planning and workload balancing for optimal efficiency.</p>
+          </a>
+          <a href="https://veropm.app/financial-control.html" target="_blank" rel="noopener" class="feat-card reveal block p-6 rounded-2xl border border-ink/10 bg-paper" data-delay="2">
+            <div class="font-mono text-[11px] tracking-widest uppercase text-mute">03</div>
+            <div class="mt-4 font-display text-xl font-semibold">Financial Control</div>
+            <p class="mt-2 text-[14px] text-ink/70 leading-relaxed">Complete management from budget planning to profitability tracking.</p>
+          </a>
+          <a href="https://veropm.app/time-management.html" target="_blank" rel="noopener" class="feat-card reveal block p-6 rounded-2xl border border-ink/10 bg-paper" data-delay="3">
+            <div class="font-mono text-[11px] tracking-widest uppercase text-mute">04</div>
+            <div class="mt-4 font-display text-xl font-semibold">Time Tracking</div>
+            <p class="mt-2 text-[14px] text-ink/70 leading-relaxed">Real-time tracking and automated approvals — reduce overhead by 60%.</p>
+          </a>
+          <a href="https://veropm.app/document-management.html" target="_blank" rel="noopener" class="feat-card reveal block p-6 rounded-2xl border border-ink/10 bg-paper">
+            <div class="font-mono text-[11px] tracking-widest uppercase text-mute">05</div>
+            <div class="mt-4 font-display text-xl font-semibold">Document Management</div>
+            <p class="mt-2 text-[14px] text-ink/70 leading-relaxed">Real-time collaborative editing with version control and conflict resolution.</p>
+          </a>
+          <a href="https://veropm.app/risk-management.html" target="_blank" rel="noopener" class="feat-card reveal block p-6 rounded-2xl border border-ink/10 bg-paper" data-delay="1">
+            <div class="font-mono text-[11px] tracking-widest uppercase text-mute">06</div>
+            <div class="mt-4 font-display text-xl font-semibold">Risk Management</div>
+            <p class="mt-2 text-[14px] text-ink/70 leading-relaxed">AI-powered insights and visual heat maps. Identify risks 30% earlier.</p>
+          </a>
+          <a href="https://veropm.app/issue-management.html" target="_blank" rel="noopener" class="feat-card reveal block p-6 rounded-2xl border border-ink/10 bg-paper" data-delay="2">
+            <div class="font-mono text-[11px] tracking-widest uppercase text-mute">07</div>
+            <div class="mt-4 font-display text-xl font-semibold">Issues Management</div>
+            <p class="mt-2 text-[14px] text-ink/70 leading-relaxed">Automated workflows. Reduce resolution time by 45%.</p>
+          </a>
+          <a href="https://veropm.app/proposal-pipeline.html" target="_blank" rel="noopener" class="feat-card reveal block p-6 rounded-2xl border border-ink/10 bg-paper" data-delay="3">
+            <div class="font-mono text-[11px] tracking-widest uppercase text-mute">08</div>
+            <div class="mt-4 font-display text-xl font-semibold">Proposal Pipeline</div>
+            <p class="mt-2 text-[14px] text-ink/70 leading-relaxed">Business case to project conversion. Cut approval time by 40%.</p>
+          </a>
+          <a href="https://veropm.app/meetings-management.html" target="_blank" rel="noopener" class="feat-card reveal block p-6 rounded-2xl border border-ink/10 bg-paper">
+            <div class="font-mono text-[11px] tracking-widest uppercase text-mute">09</div>
+            <div class="mt-4 font-display text-xl font-semibold">Meetings Management</div>
+            <p class="mt-2 text-[14px] text-ink/70 leading-relaxed">Agenda builder, action items, follow-up automation. 50% less prep time.</p>
+          </a>
+          <a href="https://veropm.app/milestones-management.html" target="_blank" rel="noopener" class="feat-card reveal block p-6 rounded-2xl border border-ink/10 bg-paper" data-delay="1">
+            <div class="font-mono text-[11px] tracking-widest uppercase text-mute">10</div>
+            <div class="mt-4 font-display text-xl font-semibold">Milestones</div>
+            <p class="mt-2 text-[14px] text-ink/70 leading-relaxed">Capacity-aware tracking. Lift delivery rates by 35%.</p>
+          </a>
+          <a href="https://veropm.app/ai-analytics.html" target="_blank" rel="noopener" class="feat-card reveal block p-6 rounded-2xl bg-ink text-paper border border-ink" data-delay="2">
+            <div class="font-mono text-[11px] tracking-widest uppercase text-paper/60">11</div>
+            <div class="mt-4 font-display text-xl font-semibold text-lime">AI Analytics</div>
+            <p class="mt-2 text-[14px] text-paper/70 leading-relaxed">Predictive intelligence and early-warning. Reduce delays by 35%.</p>
+          </a>
+          <a href="https://veropm.app/cloud-solutions.html" target="_blank" rel="noopener" class="feat-card reveal block p-6 rounded-2xl border border-ink/10 bg-paper" data-delay="3">
+            <div class="font-mono text-[11px] tracking-widest uppercase text-mute">12</div>
+            <div class="mt-4 font-display text-xl font-semibold">Cloud Solutions</div>
+            <p class="mt-2 text-[14px] text-ink/70 leading-relaxed">Scalable infrastructure with 99.99% uptime guarantee.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== AI BRAIN ========== -->
+    <section class="relative py-24 md:py-32 vero-bg text-paper overflow-hidden">
+      <div class="grain absolute inset-0 opacity-30" aria-hidden="true"></div>
+      <svg class="absolute inset-0 w-full h-full opacity-[0.07]" aria-hidden="true">
+        <defs><pattern id="vg2" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#F5F3EE" stroke-width="1"/></pattern></defs>
+        <rect width="100%" height="100%" fill="url(#vg2)"/>
+      </svg>
+      <div class="relative max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="grid md:grid-cols-12 gap-8 items-end mb-14">
+          <div class="md:col-span-7">
+            <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-paper/60 font-medium">
+              <span class="h-px w-8 bg-paper/30"></span>Powered by AI · The AIBOL engine
+            </div>
+            <h2 class="reveal mt-5 font-display text-5xl md:text-6xl font-bold leading-[0.95] tracking-tight" data-delay="1">
+              The <span class="font-script font-normal" style="color: var(--accent)">brain</span><br/>behind the platform.
+            </h2>
+          </div>
+          <div class="md:col-span-4 md:col-start-9">
+            <p class="reveal text-paper/70 text-lg leading-relaxed" data-delay="2">Generative AI and machine learning, deeply integrated into every workflow — with strict data governance.</p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="reveal p-6 rounded-2xl border border-white/10 bg-white/5">
+            <div class="text-xs tracking-[0.22em] uppercase" style="color: var(--accent)">Document Generation</div>
+            <p class="mt-3 text-paper/80 leading-relaxed">Auto-generate charters, status reports and meeting minutes with full context awareness.</p>
+          </div>
+          <div class="reveal p-6 rounded-2xl border border-white/10 bg-white/5" data-delay="1">
+            <div class="text-xs tracking-[0.22em] uppercase" style="color: var(--accent)">GraphRAG</div>
+            <p class="mt-3 text-paper/80 leading-relaxed">Knowledge graph implementation for deep insight discovery and relationship mapping.</p>
+          </div>
+          <div class="reveal p-6 rounded-2xl border border-white/10 bg-white/5" data-delay="2">
+            <div class="text-xs tracking-[0.22em] uppercase" style="color: var(--accent)">Semantic Search</div>
+            <p class="mt-3 text-paper/80 leading-relaxed">Find anything across your portfolio using natural language queries — not just keywords.</p>
+          </div>
+          <div class="reveal p-6 rounded-2xl border border-white/10 bg-white/5">
+            <div class="text-xs tracking-[0.22em] uppercase" style="color: var(--accent)">Traceability</div>
+            <p class="mt-3 text-paper/80 leading-relaxed">Automatically link requirements to deliverables and test cases to ensure compliance.</p>
+          </div>
+          <div class="reveal p-6 rounded-2xl border border-white/10 bg-white/5" data-delay="1">
+            <div class="text-xs tracking-[0.22em] uppercase" style="color: var(--accent)">Quality Validation</div>
+            <p class="mt-3 text-paper/80 leading-relaxed">AI review of project artifacts against organizational standards and best practices.</p>
+          </div>
+          <div class="reveal p-6 rounded-2xl border border-white/10 bg-white/5" data-delay="2">
+            <div class="text-xs tracking-[0.22em] uppercase" style="color: var(--accent)">LLM Configuration</div>
+            <p class="mt-3 text-paper/80 leading-relaxed">Flexible integration with OpenAI, Azure or private LLMs — strict data governance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== EXEC DASHBOARD MOCK ========== -->
+    <section class="relative py-24 md:py-32 bg-paper">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5">
+          <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium">
+            <span class="h-px w-8 bg-ink/30"></span>Advanced analytics
+          </div>
+          <h2 class="reveal mt-5 font-display text-4xl md:text-5xl font-bold leading-[1.0] tracking-tight" data-delay="1">
+            Unlimited dashboards.<br/>
+            <span class="relative inline-block">100+ widgets.
+              <svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 280 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 8 C 80 -2, 200 14, 276 4" stroke="#A8D94A" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+            </span>
+          </h2>
+          <p class="reveal mt-6 text-ink/70 text-lg leading-relaxed" data-delay="2">
+            Drag-and-drop dashboards with role-based access. Real-time data, drill-downs from portfolio to task, and shareable views with scheduled exports to PDF or PowerPoint.
+          </p>
+          <div class="reveal mt-8 flex flex-wrap gap-2" data-delay="3">
+            <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full" style="background: var(--vero)"></span>Drag-and-drop</span>
+            <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full" style="background: var(--vero)"></span>Role-based access</span>
+            <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full" style="background: var(--vero)"></span>Live streaming</span>
+            <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full" style="background: var(--vero)"></span>Scheduled reports</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="reveal rounded-3xl p-5 md:p-8 vero-bg text-paper relative overflow-hidden" style="box-shadow: 0 30px 80px -20px rgba(4,47,46,.45);">
+            <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full" style="background: radial-gradient(closest-side, rgba(168,217,74,.4), transparent 70%);"></div>
+            <div class="relative flex items-center justify-between">
+              <div class="font-display text-lg font-semibold">Executive Dashboard</div>
+              <div class="inline-flex items-center gap-2 text-xs px-2 py-1 rounded-full bg-lime/20" style="color: var(--accent)"><span class="w-1.5 h-1.5 rounded-full bg-lime animate-pulse"></span>Live data</div>
+            </div>
+            <div class="relative mt-6 grid grid-cols-2 gap-3">
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <div class="text-xs tracking-[0.18em] uppercase text-paper/60">Active projects</div>
+                <div class="mt-2 font-display text-3xl font-bold">127</div>
+                <div class="mt-1 text-xs" style="color: var(--accent)">+12% from last month</div>
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <div class="text-xs tracking-[0.18em] uppercase text-paper/60">Portfolio health</div>
+                <div class="mt-2 font-display text-3xl font-bold">87%</div>
+                <div class="mt-1 text-xs" style="color: var(--accent)">+5% improvement</div>
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <div class="text-xs tracking-[0.18em] uppercase text-paper/60">Resource utilization</div>
+                <div class="mt-2 font-display text-3xl font-bold">73%</div>
+                <div class="mt-1 text-xs" style="color: var(--accent)">+8% optimization</div>
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <div class="text-xs tracking-[0.18em] uppercase text-paper/60">Budget variance</div>
+                <div class="mt-2 font-display text-3xl font-bold">-2.3%</div>
+                <div class="mt-1 text-xs" style="color: var(--accent)">Under budget</div>
+              </div>
+            </div>
+            <div class="relative mt-4 p-5 rounded-xl bg-white/5 border border-white/10">
+              <div class="text-xs tracking-[0.18em] uppercase text-paper/60 mb-3">Portfolio velocity (last 12 weeks)</div>
+              <svg viewBox="0 0 600 90" class="w-full h-20" aria-hidden="true">
+                <path d="M0 70 L50 60 L100 65 L150 50 L200 55 L250 38 L300 42 L350 30 L400 28 L450 22 L500 18 L550 15 L600 12" stroke="#A8D94A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <path d="M0 70 L50 60 L100 65 L150 50 L200 55 L250 38 L300 42 L350 30 L400 28 L450 22 L500 18 L550 15 L600 12 L600 90 L0 90 Z" fill="rgba(168,217,74,0.15)"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== COLLAB & AUTOMATION ========== -->
+    <section class="relative py-24 md:py-32 bg-paper border-t border-ink/10">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="reveal p-8 md:p-10 rounded-3xl bg-ink text-paper relative overflow-hidden">
+            <div class="absolute -left-10 -bottom-10 w-48 h-48 rounded-full bg-lime/15 blur-2xl"></div>
+            <div class="relative">
+              <div class="text-xs tracking-[0.22em] uppercase text-paper/60">Real-time collaboration</div>
+              <h3 class="mt-3 font-display text-3xl md:text-4xl font-semibold leading-tight">Sub-500ms<br/>co-editing.</h3>
+              <p class="mt-4 text-paper/70 leading-relaxed">Live cursor tracking, automatic conflict resolution, project chat rooms with @mentions, and activity feeds that work as an audit trail.</p>
+              <div class="mt-6 grid grid-cols-2 gap-3">
+                <div class="p-3 rounded-xl bg-white/5"><div class="text-xs text-paper/50 uppercase tracking-widest">Reviews</div><div class="mt-1 font-display text-xl">−50%</div></div>
+                <div class="p-3 rounded-xl bg-white/5"><div class="text-xs text-paper/50 uppercase tracking-widest">Email</div><div class="mt-1 font-display text-xl">−60%</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="reveal p-8 md:p-10 rounded-3xl border border-ink/10 bg-paper" data-delay="1">
+            <div class="text-xs tracking-[0.22em] uppercase text-mute">Workflow automation</div>
+            <h3 class="mt-3 font-display text-3xl md:text-4xl font-semibold leading-tight">Save 10+ hours<br/>a week. No code.</h3>
+            <p class="mt-4 text-ink/70 leading-relaxed">Visual rule builder, 50+ pre-built templates, advanced triggers (status, date-based, custom events), and a testing sandbox before activation.</p>
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full bg-lime"></span>Drag &amp; drop builder</span>
+              <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full bg-lime"></span>50+ templates</span>
+              <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full bg-lime"></span>Conditional logic</span>
+              <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full bg-lime"></span>Test &amp; preview</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== INTEGRATIONS ========== -->
+    <section class="relative py-24 md:py-32 bg-paper">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="grid md:grid-cols-12 gap-8 items-end mb-12">
+          <div class="md:col-span-7">
+            <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium">
+              <span class="h-px w-8 bg-ink/30"></span>Integration ecosystem
+            </div>
+            <h2 class="reveal mt-5 font-display text-5xl md:text-6xl font-bold leading-[0.95]" data-delay="1">50+ tools.<br/>One workflow.</h2>
+          </div>
+          <div class="md:col-span-4 md:col-start-9">
+            <p class="reveal text-ink/70 text-[15px] leading-relaxed" data-delay="2">Vero connects to the stack you already run — communication, dev tools, finance and cloud. Project data flows in, decisions flow out.</p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="reveal p-6 rounded-2xl border border-ink/10 bg-paper">
+            <div class="text-xs tracking-[0.22em] uppercase text-mute">Communication</div>
+            <div class="mt-4 font-display text-lg font-semibold">Slack · Teams · Zoom · Google Meet</div>
+          </div>
+          <div class="reveal p-6 rounded-2xl border border-ink/10 bg-paper" data-delay="1">
+            <div class="text-xs tracking-[0.22em] uppercase text-mute">Development</div>
+            <div class="mt-4 font-display text-lg font-semibold">GitHub · GitLab · Jira · Azure DevOps · Bitbucket</div>
+          </div>
+          <div class="reveal p-6 rounded-2xl border border-ink/10 bg-paper" data-delay="2">
+            <div class="text-xs tracking-[0.22em] uppercase text-mute">Finance</div>
+            <div class="mt-4 font-display text-lg font-semibold">QuickBooks · Xero · SAP · Oracle · NetSuite</div>
+          </div>
+          <div class="reveal p-6 rounded-2xl border border-ink/10 bg-paper" data-delay="3">
+            <div class="text-xs tracking-[0.22em] uppercase text-mute">Cloud</div>
+            <div class="mt-4 font-display text-lg font-semibold">AWS · Azure · Google Cloud · Dropbox · OneDrive</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECURITY ========== -->
+    <section class="relative py-24 md:py-32 bg-ink text-paper overflow-hidden">
+      <div class="grain absolute inset-0 opacity-30" aria-hidden="true"></div>
+      <div class="relative max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="grid md:grid-cols-12 gap-8 items-end mb-12">
+          <div class="md:col-span-7">
+            <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-paper/60 font-medium">
+              <span class="h-px w-8 bg-paper/30"></span>Security &amp; compliance
+            </div>
+            <h2 class="reveal mt-5 font-display text-5xl md:text-6xl font-bold leading-[0.95]" data-delay="1">Enterprise-grade,<br/><span class="font-script font-normal text-lime">audited.</span></h2>
+          </div>
+          <div class="md:col-span-4 md:col-start-9">
+            <p class="reveal text-paper/70 text-[15px] leading-relaxed" data-delay="2">256-bit end-to-end encryption, SSO &amp; MFA, complete audit logs, real-time virus protection. Multiple layers, no compromises.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+          <div class="reveal p-5 rounded-2xl border border-white/10 bg-white/5"><div class="text-xs uppercase tracking-widest text-paper/50">SOC 2 Type II</div><div class="mt-2 font-display text-lg font-semibold">Certified</div></div>
+          <div class="reveal p-5 rounded-2xl border border-white/10 bg-white/5" data-delay="1"><div class="text-xs uppercase tracking-widest text-paper/50">GDPR</div><div class="mt-2 font-display text-lg font-semibold">Compliant</div></div>
+          <div class="reveal p-5 rounded-2xl border border-white/10 bg-white/5" data-delay="2"><div class="text-xs uppercase tracking-widest text-paper/50">ISO 27001</div><div class="mt-2 font-display text-lg font-semibold">Information sec</div></div>
+          <div class="reveal p-5 rounded-2xl border border-white/10 bg-white/5" data-delay="3"><div class="text-xs uppercase tracking-widest text-paper/50">HIPAA</div><div class="mt-2 font-display text-lg font-semibold">Ready</div></div>
+          <div class="reveal p-5 rounded-2xl border border-white/10 bg-white/5" data-delay="4"><div class="text-xs uppercase tracking-widest text-paper/50">CCPA</div><div class="mt-2 font-display text-lg font-semibold">Compliant</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CTA ========== -->
+    <section class="relative py-24 md:py-36 bg-paper overflow-hidden">
+      <svg class="absolute inset-0 w-full h-full opacity-40" viewBox="0 0 1400 600" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-40 420 C 300 340, 700 500, 1440 380" stroke="#A8D94A" stroke-width="90" fill="none" stroke-linecap="round" opacity=".15"/>
+      </svg>
+      <div class="relative max-w-[1400px] mx-auto px-6 md:px-10 text-center">
+        <div class="reveal"><div class="inline-flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-mute"><span class="w-2 h-2 rounded-full" style="background: var(--vero)"></span> Live · veropm.app</div></div>
+        <h2 class="reveal mt-6 font-display font-bold text-[clamp(2.4rem,7vw,6rem)] leading-[0.95] tracking-tight" data-delay="1">Ready to transform<br/>your <span class="font-script font-normal" style="color: var(--vero)">portfolio?</span></h2>
+        <div class="reveal mt-12 flex flex-col sm:flex-row items-center justify-center gap-4" data-delay="2">
+          <span class="magnet" data-magnet data-strength="22">
+            <a href="https://app.veropm.app/" target="_blank" rel="noopener" class="group relative inline-flex items-center gap-3 bg-ink text-paper rounded-full pl-7 pr-2 py-3 text-lg font-semibold overflow-hidden">
+              <span class="relative z-10 transition-colors group-hover:text-ink">Get started</span>
+              <span class="relative z-10 w-11 h-11 rounded-full bg-lime text-ink flex items-center justify-center transition-transform group-hover:rotate-45">
+                <svg width="16" height="16" viewBox="0 0 14 14"><path d="M2 12 L12 2 M12 2 H5 M12 2 V9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+              </span>
+              <span class="absolute inset-0 bg-lime scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500"></span>
+            </a>
+          </span>
+          <span class="magnet" data-magnet data-strength="14">
+            <a href="https://veropm.app/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-ink/20 hover:border-ink text-sm font-medium transition-colors">Visit veropm.app ↗</a>
+          </span>
+        </div>
+        <div class="reveal mt-12 text-sm text-mute" data-delay="3">A Graffitecs build · case study 02</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="relative bg-paper border-t border-ink/10 pt-20 pb-8">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+      <div class="grid lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-5">
+          <a href="../index.html" class="inline-flex items-center gap-2 select-none" aria-label="Graffitecs home">
+            <svg width="150" height="38" viewBox="0 0 180 46" aria-hidden="true">
+              <path d="M6 34 C 40 26, 100 44, 172 28" stroke="#A8D94A" stroke-width="10" stroke-linecap="round" fill="none" opacity=".95"/>
+              <text x="6" y="30" font-family="Caveat, cursive" font-weight="700" font-size="34" fill="#0E0E10" style="letter-spacing:-0.5px">Graffitecs</text>
+            </svg>
+          </a>
+          <p class="mt-6 max-w-sm text-ink/70 leading-relaxed">A small, loud studio building software that punches above its weight. Est. 2017, Dubai &amp; four timezones.</p>
+        </div>
+        <div class="lg:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-8">
+          <div><div class="text-xs tracking-[0.22em] uppercase text-mute font-medium">Other case studies</div><ul class="mt-4 space-y-2.5"><li><a href="docengine.html" class="text-[14.5px] text-ink/80 hover:text-ink transition">DocEngine · AI docs</a></li><li><a href="../index.html#work" class="text-[14.5px] text-ink/80 hover:text-ink transition">Full archive</a></li></ul></div>
+          <div><div class="text-xs tracking-[0.22em] uppercase text-mute font-medium">Vero</div><ul class="mt-4 space-y-2.5"><li><a href="https://veropm.app/" target="_blank" rel="noopener" class="text-[14.5px] text-ink/80 hover:text-ink transition">Marketing site ↗</a></li><li><a href="https://app.veropm.app/" target="_blank" rel="noopener" class="text-[14.5px] text-ink/80 hover:text-ink transition">App ↗</a></li><li><a href="https://veropm.app/aibol-ai-engine.html" target="_blank" rel="noopener" class="text-[14.5px] text-ink/80 hover:text-ink transition">AIBOL AI engine ↗</a></li></ul></div>
+          <div><div class="text-xs tracking-[0.22em] uppercase text-mute font-medium">Contact</div><ul class="mt-4 space-y-2.5"><li><a href="mailto:hassan@graffitecs.com" class="text-[14.5px] text-ink/80 hover:text-ink transition">hassan@graffitecs.com</a></li><li><span class="text-[14.5px] text-ink/80">Lahore, Pakistan</span></li></ul></div>
+        </div>
+      </div>
+      <div class="mt-10 flex flex-col md:flex-row gap-4 md:items-center md:justify-between text-sm text-mute border-t border-ink/10 pt-8">
+        <div>© <span id="year"></span> Graffitecs Studio FZ-LLC. Vero and its assets © Vero.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="_template.js"></script>
+</body>
+</html>

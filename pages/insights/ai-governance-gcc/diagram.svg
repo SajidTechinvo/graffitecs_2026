@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0E0E10" stroke-opacity="0.05"></path></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#F5F3EE"></rect>
+  <rect width="1600" height="900" fill="url(#g)"></rect>
+  <g stroke="#0E0E10" stroke-opacity="0.3" stroke-width="1.5" fill="none">
+    <path d="M 28 46 L 28 28 L 46 28"></path><path d="M 1572 46 L 1572 28 L 1554 28"></path>
+    <path d="M 28 854 L 28 872 L 46 872"></path><path d="M 1572 854 L 1572 872 L 1554 872"></path>
+  </g>
+  <text x="46" y="50" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" font-weight="500" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">DIAGRAM · Decision-class triage</text>
+  <text x="800" y="140" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="34" font-weight="700" fill="#0E0E10">Classify the decision · then govern it</text>
+  <text x="800" y="180" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">UAE · KSA · QATAR · BAHRAIN · OMAN — converging on this shape</text>
+  <rect x="160" y="260" width="1280" height="160" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+      <rect x="160" y="260" width="14" height="160" rx="6" fill="#A8D94A"></rect>
+      <text x="200" y="305" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="26" font-weight="700" fill="#0E0E10">Informational AI</text>
+      <text x="200" y="338" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="14" fill="#0E0E10" fill-opacity="0.6">summarise · translate · search</text>
+      <line x1="200" y1="360" x2="1410" y2="360" stroke="#0E0E10" stroke-opacity="0.15"></line>
+      <text x="200" y="388" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">GOVERNANCE</text>
+      <text x="200" y="408" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="18" font-weight="600" fill="#0E0E10">low-touch · log</text><rect x="160" y="440" width="1280" height="160" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+      <rect x="160" y="440" width="14" height="160" rx="6" fill="#FFD96B"></rect>
+      <text x="200" y="485" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="26" font-weight="700" fill="#0E0E10">Advisory AI</text>
+      <text x="200" y="518" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="14" fill="#0E0E10" fill-opacity="0.6">suggest · draft · recommend</text>
+      <line x1="200" y1="540" x2="1410" y2="540" stroke="#0E0E10" stroke-opacity="0.15"></line>
+      <text x="200" y="568" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">GOVERNANCE</text>
+      <text x="200" y="588" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="18" font-weight="600" fill="#0E0E10">log + audit</text><rect x="160" y="620" width="1280" height="160" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+      <rect x="160" y="620" width="14" height="160" rx="6" fill="#FF8E70"></rect>
+      <text x="200" y="665" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="26" font-weight="700" fill="#0E0E10">Consequential AI</text>
+      <text x="200" y="698" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="14" fill="#0E0E10" fill-opacity="0.6">decide · classify-with-effect · score</text>
+      <line x1="200" y1="720" x2="1410" y2="720" stroke="#0E0E10" stroke-opacity="0.15"></line>
+      <text x="200" y="748" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">GOVERNANCE</text>
+      <text x="200" y="768" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="18" font-weight="600" fill="#0E0E10">human review + appeal path · explanation required</text>
+  <text x="800" y="830" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.6">a single chatbot that both answers FAQs and approves loans is a governance nightmare — split them</text></svg>

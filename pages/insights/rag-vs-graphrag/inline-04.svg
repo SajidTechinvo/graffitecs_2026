@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0E0E10" stroke-opacity="0.05"></path></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#F5F3EE"></rect>
+  <rect width="1600" height="900" fill="url(#g)"></rect>
+  <g stroke="#0E0E10" stroke-opacity="0.3" stroke-width="1.5" fill="none">
+    <path d="M 28 46 L 28 28 L 46 28"></path><path d="M 1572 46 L 1572 28 L 1554 28"></path>
+    <path d="M 28 854 L 28 872 L 46 872"></path><path d="M 1572 854 L 1572 872 L 1554 872"></path>
+  </g>
+  <text x="46" y="50" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" font-weight="500" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">INLINE · Which questions need which?</text>
+  <text x="800" y="140" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="34" font-weight="700" fill="#0E0E10">The question shape decides the architecture</text>
+  <text x="800" y="180" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">IF MOST QUERIES LOOK LIKE THE LEFT, DON&#39;T BUILD GRAPHRAG</text>
+  <rect x="80" y="240" width="700" height="600" rx="18" fill="#A8D94A" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+      <text x="110" y="290" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Plain RAG handles these</text>
+      <line x1="110" y1="310" x2="750" y2="310" stroke="#0E0E10" stroke-opacity="0.18"></line><text x="110" y="350" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.4">EXAMPLE 1</text>
+        <text x="110" y="380" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="17" font-weight="500" fill="#0E0E10">&#34;What&#39;s our refund policy?&#34;</text>
+        <line x1="110" y1="400" x2="750" y2="400" stroke="#0E0E10" stroke-opacity="0.1"></line><text x="110" y="438" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.4">EXAMPLE 2</text>
+        <text x="110" y="468" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="17" font-weight="500" fill="#0E0E10">&#34;Summarise the Q3 board pack.&#34;</text>
+        <line x1="110" y1="488" x2="750" y2="488" stroke="#0E0E10" stroke-opacity="0.1"></line><text x="110" y="526" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.4">EXAMPLE 3</text>
+        <text x="110" y="556" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="17" font-weight="500" fill="#0E0E10">&#34;Find the section about pricing.&#34;</text>
+        <line x1="110" y1="576" x2="750" y2="576" stroke="#0E0E10" stroke-opacity="0.1"></line><text x="110" y="614" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.4">EXAMPLE 4</text>
+        <text x="110" y="644" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="17" font-weight="500" fill="#0E0E10">&#34;How do we handle KYC for retail accounts?&#34;</text>
+        <line x1="110" y1="664" x2="750" y2="664" stroke="#0E0E10" stroke-opacity="0.1"></line><text x="110" y="702" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.4">EXAMPLE 5</text>
+        <text x="110" y="732" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="17" font-weight="500" fill="#0E0E10">&#34;What are the SLAs in the support agreement?&#34;</text>
+        <line x1="110" y1="752" x2="750" y2="752" stroke="#0E0E10" stroke-opacity="0.1"></line><rect x="820" y="240" width="700" height="600" rx="18" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+      <text x="850" y="290" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">GraphRAG earns its cost on these</text>
+      <line x1="850" y1="310" x2="1490" y2="310" stroke="#0E0E10" stroke-opacity="0.18"></line><text x="850" y="350" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.4">EXAMPLE 1</text>
+        <text x="850" y="380" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="17" font-weight="500" fill="#0E0E10">&#34;Which risks depend on the vendor compliance gap?&#34;</text>
+        <line x1="850" y1="400" x2="1490" y2="400" stroke="#0E0E10" stroke-opacity="0.1"></line><text x="850" y="438" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.4">EXAMPLE 2</text>
+        <text x="850" y="468" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="17" font-weight="500" fill="#0E0E10">&#34;Show all policies superseded by the new circular — and the contracts they touch.&#34;</text>
+        <line x1="850" y1="488" x2="1490" y2="488" stroke="#0E0E10" stroke-opacity="0.1"></line><text x="850" y="526" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.4">EXAMPLE 3</text>
+        <text x="850" y="556" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="17" font-weight="500" fill="#0E0E10">&#34;What changed between V2 and V4 of this product spec, and which test cases need re-running?&#34;</text>
+        <line x1="850" y1="576" x2="1490" y2="576" stroke="#0E0E10" stroke-opacity="0.1"></line><text x="850" y="614" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.4">EXAMPLE 4</text>
+        <text x="850" y="644" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="17" font-weight="500" fill="#0E0E10">&#34;Trace this requirement from BRD → SRD → epic → story → test.&#34;</text>
+        <line x1="850" y1="664" x2="1490" y2="664" stroke="#0E0E10" stroke-opacity="0.1"></line><text x="850" y="702" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.4">EXAMPLE 5</text>
+        <text x="850" y="732" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="17" font-weight="500" fill="#0E0E10">&#34;Which of our open issues cite the deprecated API?&#34;</text>
+        <line x1="850" y1="752" x2="1490" y2="752" stroke="#0E0E10" stroke-opacity="0.1"></line></svg>

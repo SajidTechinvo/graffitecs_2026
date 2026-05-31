@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0E0E10" stroke-opacity="0.05"></path></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#F5F3EE"></rect>
+  <rect width="1600" height="900" fill="url(#g)"></rect>
+  <g stroke="#0E0E10" stroke-opacity="0.3" stroke-width="1.5" fill="none">
+    <path d="M 28 46 L 28 28 L 46 28"></path><path d="M 1572 46 L 1572 28 L 1554 28"></path>
+    <path d="M 28 854 L 28 872 L 46 872"></path><path d="M 1572 854 L 1572 872 L 1554 872"></path>
+  </g>
+  <text x="46" y="50" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" font-weight="500" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">DIAGRAM · The four types of &#34;agentic&#34;</text>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0E0E10" fill-opacity="0.7"></path></marker></defs>
+  <text x="800" y="140" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="34" font-weight="700" fill="#0E0E10">What &#34;agentic&#34; came to mean in 2025–26</text>
+  <text x="800" y="180" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">A SPECTRUM, NOT A CATEGORY</text><g><rect x="120" y="260" width="320" height="300" rx="14" fill="#fff" stroke="#A8D94A" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="280" y="408" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Type 1</text>
+    <text x="280" y="432" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">Chatbot + 1–2 tools</text>
+  </g><rect x="140" y="500" width="280" height="36" rx="18" fill="#A8D94A"></rect>
+      <text x="280" y="525" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" font-weight="600" letter-spacing="0.16em" fill="#0E0E10">SHIPS DAILY</text><g><rect x="470" y="260" width="320" height="300" rx="14" fill="#fff" stroke="#A8D94A" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="630" y="408" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Type 2</text>
+    <text x="630" y="432" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">Goal-driven loop</text>
+  </g><rect x="490" y="500" width="280" height="36" rx="18" fill="#A8D94A"></rect>
+      <text x="630" y="525" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" font-weight="600" letter-spacing="0.16em" fill="#0E0E10">SHIPS · CONSTRAINED</text><g><rect x="820" y="260" width="320" height="300" rx="14" fill="#fff" stroke="#6B6B70" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="980" y="408" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Type 3</text>
+    <text x="980" y="432" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">Multi-agent swarm</text>
+  </g><rect x="840" y="500" width="280" height="36" rx="18" fill="#E8E6E0"></rect>
+      <text x="980" y="525" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" font-weight="600" letter-spacing="0.16em" fill="#0E0E10">RARELY SHIPS</text><g><rect x="1170" y="260" width="320" height="300" rx="14" fill="#fff" stroke="#6B6B70" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="1330" y="408" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Type 4</text>
+    <text x="1330" y="432" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">Autonomous worker</text>
+  </g><rect x="1190" y="500" width="280" height="36" rx="18" fill="#E8E6E0"></rect>
+      <text x="1330" y="525" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" font-weight="600" letter-spacing="0.16em" fill="#0E0E10">DOES NOT EXIST</text><line x1="120" y1="640" x2="1480" y2="640" stroke="#0E0E10" stroke-opacity="0.5"></line>
+  <text x="120" y="675" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.6">CONSTRAINED · DETERMINISTIC</text>
+  <text x="1480" y="675" text-anchor="end" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.6">UNCONSTRAINED · AUTONOMOUS</text>
+  <text x="800" y="780" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="600" fill="#0E0E10">Where the value lives — a narrow type-2 loop with a 5-step budget and a hard fallback.</text></svg>

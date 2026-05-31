@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0E0E10" stroke-opacity="0.05"></path></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#F5F3EE"></rect>
+  <rect width="1600" height="900" fill="url(#g)"></rect>
+  <g stroke="#0E0E10" stroke-opacity="0.3" stroke-width="1.5" fill="none">
+    <path d="M 28 46 L 28 28 L 46 28"></path><path d="M 1572 46 L 1572 28 L 1554 28"></path>
+    <path d="M 28 854 L 28 872 L 46 872"></path><path d="M 1572 854 L 1572 872 L 1554 872"></path>
+  </g>
+  <text x="46" y="50" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" font-weight="500" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">INLINE · Cost &amp; latency</text>
+  <text x="800" y="140" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="34" font-weight="700" fill="#0E0E10">The honest cost of GraphRAG</text>
+  <text x="800" y="180" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">SAME 120k-CHUNK CORPUS · MEASURED ON ONE CLIENT BUILD</text>
+  <rect x="80" y="240" width="1440" height="60" fill="#0E0E10"></rect>
+    <text x="120" y="278" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" letter-spacing="0.18em" font-weight="600" fill="#F5F3EE">DIMENSION</text>
+    <text x="700" y="278" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" letter-spacing="0.18em" font-weight="600" fill="#A8D94A">PLAIN RAG</text>
+    <text x="1000" y="278" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" letter-spacing="0.18em" font-weight="600" fill="#F5F3EE">HYBRID</text>
+    <text x="1320" y="278" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" letter-spacing="0.18em" font-weight="600" fill="#F5F3EE">GRAPHRAG</text><rect x="80" y="300" width="1440" height="68" fill="#F5F3EE"></rect>
+      <line x1="80" y1="368" x2="1520" y2="368" stroke="#0E0E10" stroke-opacity="0.12"></line>
+      <text x="120" y="344" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="18" font-weight="700" fill="#0E0E10">Index size</text>
+      <text x="700" y="344" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="15" fill="#0E0E10">1.0×</text>
+      <text x="1000" y="344" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="15" fill="#0E0E10" fill-opacity="0.6">1.1×</text>
+      <text x="1320" y="344" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="15" fill="#0E0E10" fill-opacity="0.6">6–8×</text><rect x="80" y="368" width="1440" height="68" fill="#fff"></rect>
+      <line x1="80" y1="436" x2="1520" y2="436" stroke="#0E0E10" stroke-opacity="0.12"></line>
+      <text x="120" y="412" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="18" font-weight="700" fill="#0E0E10">Index time</text>
+      <text x="700" y="412" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="15" fill="#0E0E10">12 min</text>
+      <text x="1000" y="412" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="15" fill="#0E0E10" fill-opacity="0.6">14 min</text>
+      <text x="1320" y="412" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="15" fill="#0E0E10" fill-opacity="0.6">2.5 hrs</text><rect x="80" y="436" width="1440" height="68" fill="#F5F3EE"></rect>
+      <line x1="80" y1="504" x2="1520" y2="504" stroke="#0E0E10" stroke-opacity="0.12"></line>
+      <text x="120" y="480" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="18" font-weight="700" fill="#0E0E10">Storage</text>
+      <text x="700" y="480" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="15" fill="#0E0E10">1.0×</text>
+      <text x="1000" y="480" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="15" fill="#0E0E10" fill-opacity="0.6">1.2×</text>
+      <text x="1320" y="480" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="15" fill="#0E0E10" fill-opacity="0.6">3.0×</text><rect x="80" y="504" width="1440" height="68" fill="#fff"></rect>
+      <line x1="80" y1="572" x2="1520" y2="572" stroke="#0E0E10" stroke-opacity="0.12"></line>
+      <text x="120" y="548" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="18" font-weight="700" fill="#0E0E10">Query latency p95</text>
+      <text x="700" y="548" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="15" fill="#0E0E10">180ms</text>
+      <text x="1000" y="548" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="15" fill="#0E0E10" fill-opacity="0.6">220ms</text>
+      <text x="1320" y="548" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="15" fill="#0E0E10" fill-opacity="0.6">420ms</text><rect x="80" y="572" width="1440" height="68" fill="#F5F3EE"></rect>
+      <line x1="80" y1="640" x2="1520" y2="640" stroke="#0E0E10" stroke-opacity="0.12"></line>
+      <text x="120" y="616" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="18" font-weight="700" fill="#0E0E10">Retrieval cost / 1k qs</text>
+      <text x="700" y="616" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="15" fill="#0E0E10">$0.04</text>
+      <text x="1000" y="616" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="15" fill="#0E0E10" fill-opacity="0.6">$0.06</text>
+      <text x="1320" y="616" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="15" fill="#0E0E10" fill-opacity="0.6">$0.18</text><rect x="80" y="640" width="1440" height="68" fill="#fff"></rect>
+      <line x1="80" y1="708" x2="1520" y2="708" stroke="#0E0E10" stroke-opacity="0.12"></line>
+      <text x="120" y="684" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="18" font-weight="700" fill="#0E0E10">Time to ship</text>
+      <text x="700" y="684" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="15" fill="#0E0E10">2 weeks</text>
+      <text x="1000" y="684" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="15" fill="#0E0E10" fill-opacity="0.6">4 weeks</text>
+      <text x="1320" y="684" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="15" fill="#0E0E10" fill-opacity="0.6">10–14 weeks</text><rect x="80" y="708" width="1440" height="68" fill="#F5F3EE"></rect>
+      <line x1="80" y1="776" x2="1520" y2="776" stroke="#0E0E10" stroke-opacity="0.12"></line>
+      <text x="120" y="752" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="18" font-weight="700" fill="#0E0E10">Eng to maintain</text>
+      <text x="700" y="752" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="15" fill="#0E0E10">1 person · part-time</text>
+      <text x="1000" y="752" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="15" fill="#0E0E10" fill-opacity="0.6">1 person</text>
+      <text x="1320" y="752" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="15" fill="#0E0E10" fill-opacity="0.6">2 people · ongoing</text>
+  <text x="800" y="820" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.6">do this only when the question shape demands traversal — otherwise you&#39;re paying 6× for a feature you don&#39;t use</text></svg>

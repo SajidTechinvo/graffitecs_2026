@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GBQH12X4MY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-GBQH12X4MY');
+    </script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<title>Open Source at Graffitecs — DocEngine and other Rust & TypeScript projects</title>
+<meta name="description" content="DocEngine — open-source document parsing toolkit used by 600+ teams — and other projects we maintain in the Rust and TypeScript ecosystems. Contribute, fork, or use the managed cloud." />
+<meta name="keywords" content="DocEngine, open source, document parsing, PDF parsing, Rust libraries, TypeScript libraries, Graffitecs OSS, structured extraction" />
+<meta name="author" content="Graffitecs" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://graffitecs.com/pages/open-source.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Graffitecs" />
+<meta property="og:title" content="Open Source at Graffitecs — DocEngine and other projects" />
+<meta property="og:description" content="DocEngine: open-source document parsing toolkit used by 600+ teams. Plus other Rust and TypeScript projects we maintain." />
+<meta property="og:url" content="https://graffitecs.com/pages/open-source.html" />
+<meta property="og:image" content="https://graffitecs.com/og-default.jpg" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Open Source at Graffitecs" />
+<meta name="twitter:description" content="DocEngine and other Rust/TypeScript projects we maintain." />
+<meta name="twitter:image" content="https://graffitecs.com/og-default.jpg" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Open Source at Graffitecs",
+  "url": "https://graffitecs.com/pages/open-source.html",
+  "description": "DocEngine and other Rust and TypeScript projects from the Graffitecs studio.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Graffitecs",
+    "url": "https://graffitecs.com/"
+  }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { lime: { DEFAULT: '#A8D94A' }, ink: '#0E0E10', card: '#1A1A1D', mute: '#6B6B70', divider: '#E8E6E0', paper: '#F5F3EE' },
+    fontFamily: { display: ['"Space Grotesk"','system-ui','sans-serif'], body: ['Inter','system-ui','sans-serif'], script: ['Caveat','cursive'], mono: ['"JetBrains Mono"','ui-monospace','monospace'] },
+  }}};
+</script>
+<link rel="stylesheet" href="../src/styles.css" />
+<link rel="stylesheet" href="_shared.css" />
+</head>
+<body class="paper">
+  <div id="cursor" class="cursor-dot" aria-hidden="true"></div>
+  <div id="header-mount" data-active=""></div>
+
+  <main>
+    <section class="relative pt-32 md:pt-40 pb-16 overflow-hidden">
+      <div aria-hidden="true" class="absolute inset-0 pointer-events-none">
+        <div class="absolute -left-32 top-0 w-[460px] h-[460px] blob" style="background: radial-gradient(closest-side, #A8D94A 0%, rgba(168,217,74,.30) 55%, transparent 75%); filter:blur(8px); opacity:.45"></div>
+        <div class="hero-grid"></div>
+      </div>
+      <div class="relative max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="reveal crumb flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-mute font-medium">
+          <a href="../index.html">Graffitecs</a><span>/</span><span class="text-ink">Open source</span>
+        </div>
+        <div class="grid lg:grid-cols-12 gap-10 items-end mt-10">
+          <div class="lg:col-span-9">
+            <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium" data-delay="1">
+              <span class="h-px w-8 bg-ink/30"></span>14 repos · 14.2k ★ · MIT or Apache-2.0
+            </div>
+            <h1 class="reveal mt-7 font-display font-bold text-[clamp(2.4rem,7.5vw,7rem)] leading-[0.95] tracking-tight" data-delay="2">
+              We publish<br/>
+              <span class="font-script text-[0.85em] text-ink/85">what doesn't</span><br/>
+              embarrass us.
+            </h1>
+            <p class="reveal mt-8 max-w-2xl text-lg md:text-xl text-ink/75 leading-relaxed" data-delay="3">
+              Tools we wrote for ourselves, spun out so other teams don't have to. We don't open-source for marketing. If something's on this page, it's because we use it Monday morning. Pull requests genuinely welcome.
+            </p>
+            <div class="reveal mt-8 flex flex-wrap gap-3" data-delay="4">
+              <a class="inline-flex items-center gap-2 bg-ink text-paper rounded-full px-5 py-3 text-sm font-semibold">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.04 11.04 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.18c0 .31.21.66.8.55C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5Z"/></svg>
+                @graffitecs on GitHub →
+              </a>
+              <a href="#" class="inline-flex items-center gap-2 border-2 border-ink rounded-full px-5 py-3 text-sm font-semibold">RSS feed →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLAGSHIP -->
+    <section class="pb-16">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <a href="../disciplines/docengine.html" class="reveal block">
+          <article class="bg-ink text-paper rounded-3xl p-8 md:p-12 grid lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7">
+              <div class="font-mono text-[11px] tracking-[0.22em] uppercase text-paper/55 flex items-center gap-3"><span class="text-lime">FLAGSHIP</span><span>·</span><span>Apache-2.0</span></div>
+              <h2 class="mt-4 font-display font-bold text-4xl md:text-6xl leading-[0.95] tracking-tight">DocEngine</h2>
+              <p class="mt-5 text-paper/70 leading-relaxed text-[15.5px] max-w-xl">Document parsing toolkit for the messy real world. PDFs, scans, screenshots — into structured JSON, with a CLI, a Python SDK, and a managed cloud option. Built by us, used by 600+ teams.</p>
+              <div class="mt-7 flex flex-wrap gap-3">
+                <span class="px-3 py-1.5 rounded-full bg-paper/10 text-xs font-mono">v3.4.1</span>
+                <span class="px-3 py-1.5 rounded-full bg-paper/10 text-xs font-mono">Rust + Python</span>
+                <span class="px-3 py-1.5 rounded-full bg-paper/10 text-xs font-mono">Apache-2.0</span>
+                <span class="px-3 py-1.5 rounded-full bg-paper/10 text-xs font-mono">Active</span>
+              </div>
+              <pre class="mt-7 p-5 bg-paper/5 border border-paper/10 rounded-xl text-paper/85 font-mono text-[13px] leading-relaxed overflow-x-auto"><span class="text-paper/40">$</span> pip install docengine
+<span class="text-paper/40">$</span> docengine parse invoice.pdf --schema billing</pre>
+            </div>
+            <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+              <div class="bg-paper/5 border border-paper/10 rounded-2xl p-5">
+                <div class="font-display font-bold text-3xl"><span data-counter="11400" data-suffix="">0</span></div>
+                <div class="font-mono text-[10px] tracking-[0.18em] text-paper/55 uppercase mt-1">★ stars</div>
+              </div>
+              <div class="bg-paper/5 border border-paper/10 rounded-2xl p-5">
+                <div class="font-display font-bold text-3xl"><span data-counter="612" data-suffix="">0</span></div>
+                <div class="font-mono text-[10px] tracking-[0.18em] text-paper/55 uppercase mt-1">Forks</div>
+              </div>
+              <div class="bg-paper/5 border border-paper/10 rounded-2xl p-5">
+                <div class="font-display font-bold text-3xl"><span data-counter="84" data-suffix="">0</span></div>
+                <div class="font-mono text-[10px] tracking-[0.18em] text-paper/55 uppercase mt-1">Contributors</div>
+              </div>
+              <div class="bg-paper/5 border border-paper/10 rounded-2xl p-5">
+                <div class="font-display font-bold text-3xl"><span data-counter="600" data-suffix="+">0</span></div>
+                <div class="font-mono text-[10px] tracking-[0.18em] text-paper/55 uppercase mt-1">Companies</div>
+              </div>
+            </div>
+          </article>
+        </a>
+      </div>
+    </section>
+
+    <!-- ALL REPOS -->
+    <section class="py-16 border-t border-ink/10">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="flex items-end justify-between flex-wrap gap-6 mb-10">
+          <div>
+            <div class="reveal text-xs tracking-[0.22em] uppercase text-mute font-medium">Repositories · 13 more</div>
+            <h2 class="reveal mt-3 font-display font-bold text-3xl md:text-4xl tracking-tight" data-delay="1">Other things on the shelf.</h2>
+          </div>
+          <div class="reveal flex flex-wrap gap-2" data-delay="2" data-chip-group>
+            <button class="chip-toggle is-on px-3 py-1.5 rounded-full border border-ink/20 text-xs font-medium">All</button>
+            <button class="chip-toggle px-3 py-1.5 rounded-full border border-ink/20 text-xs font-medium">Rust</button>
+            <button class="chip-toggle px-3 py-1.5 rounded-full border border-ink/20 text-xs font-medium">TypeScript</button>
+            <button class="chip-toggle px-3 py-1.5 rounded-full border border-ink/20 text-xs font-medium">Python</button>
+            <button class="chip-toggle px-3 py-1.5 rounded-full border border-ink/20 text-xs font-medium">Go</button>
+          </div>
+        </div>
+
+        <div class="border-t border-b border-ink/15 divide-y divide-ink/10">
+          <a class="repo-row block py-6 px-3 -mx-3 rounded-xl">
+            <div class="grid lg:grid-cols-12 items-baseline gap-4">
+              <div class="lg:col-span-4 flex items-baseline gap-3"><div class="font-display font-semibold text-xl">grep-ts</div><span class="text-xs font-mono text-mute repo-meta">v1.6.0</span></div>
+              <div class="lg:col-span-5 text-ink/75 repo-meta text-[14.5px]">Type-aware grep for TypeScript codebases. Like rg, but it understands your types.</div>
+              <div class="lg:col-span-2 flex items-center gap-2 text-xs font-mono repo-meta"><span class="repo-lang-dot inline-block w-2.5 h-2.5 rounded-full" style="background:#3178c6"></span>TypeScript<span class="text-mute">·</span><span>1.4k ★</span></div>
+              <div class="lg:col-span-1 text-right repo-arrow font-display text-xl">→</div>
+            </div>
+          </a>
+          <a class="repo-row block py-6 px-3 -mx-3 rounded-xl">
+            <div class="grid lg:grid-cols-12 items-baseline gap-4">
+              <div class="lg:col-span-4 flex items-baseline gap-3"><div class="font-display font-semibold text-xl">cargo-bench-md</div><span class="text-xs font-mono text-mute repo-meta">v0.9.2</span></div>
+              <div class="lg:col-span-5 text-ink/75 repo-meta text-[14.5px]">Cargo subcommand that prints benchmarks as Markdown tables fit for PR descriptions.</div>
+              <div class="lg:col-span-2 flex items-center gap-2 text-xs font-mono repo-meta"><span class="repo-lang-dot inline-block w-2.5 h-2.5 rounded-full" style="background:#dea584"></span>Rust<span class="text-mute">·</span><span>820 ★</span></div>
+              <div class="lg:col-span-1 text-right repo-arrow font-display text-xl">→</div>
+            </div>
+          </a>
+          <a class="repo-row block py-6 px-3 -mx-3 rounded-xl">
+            <div class="grid lg:grid-cols-12 items-baseline gap-4">
+              <div class="lg:col-span-4 flex items-baseline gap-3"><div class="font-display font-semibold text-xl">eval-flock</div><span class="text-xs font-mono text-mute repo-meta">v2.1.0</span></div>
+              <div class="lg:col-span-5 text-ink/75 repo-meta text-[14.5px]">Regression evals for LLM features. Run them in CI, fail builds when prompts drift.</div>
+              <div class="lg:col-span-2 flex items-center gap-2 text-xs font-mono repo-meta"><span class="repo-lang-dot inline-block w-2.5 h-2.5 rounded-full" style="background:#3572A5"></span>Python<span class="text-mute">·</span><span>692 ★</span></div>
+              <div class="lg:col-span-1 text-right repo-arrow font-display text-xl">→</div>
+            </div>
+          </a>
+          <a class="repo-row block py-6 px-3 -mx-3 rounded-xl">
+            <div class="grid lg:grid-cols-12 items-baseline gap-4">
+              <div class="lg:col-span-4 flex items-baseline gap-3"><div class="font-display font-semibold text-xl">paper-ui</div><span class="text-xs font-mono text-mute repo-meta">v0.18.0</span></div>
+              <div class="lg:col-span-5 text-ink/75 repo-meta text-[14.5px]">A small Tailwind component library. Calmer than the alternatives. The kit behind this site, more or less.</div>
+              <div class="lg:col-span-2 flex items-center gap-2 text-xs font-mono repo-meta"><span class="repo-lang-dot inline-block w-2.5 h-2.5 rounded-full" style="background:#3178c6"></span>TypeScript<span class="text-mute">·</span><span>540 ★</span></div>
+              <div class="lg:col-span-1 text-right repo-arrow font-display text-xl">→</div>
+            </div>
+          </a>
+          <a class="repo-row block py-6 px-3 -mx-3 rounded-xl">
+            <div class="grid lg:grid-cols-12 items-baseline gap-4">
+              <div class="lg:col-span-4 flex items-baseline gap-3"><div class="font-display font-semibold text-xl">slo-cli</div><span class="text-xs font-mono text-mute repo-meta">v0.5.4</span></div>
+              <div class="lg:col-span-5 text-ink/75 repo-meta text-[14.5px]">Define service level objectives in YAML, push to Datadog and Grafana. Boring, useful.</div>
+              <div class="lg:col-span-2 flex items-center gap-2 text-xs font-mono repo-meta"><span class="repo-lang-dot inline-block w-2.5 h-2.5 rounded-full" style="background:#00ADD8"></span>Go<span class="text-mute">·</span><span>318 ★</span></div>
+              <div class="lg:col-span-1 text-right repo-arrow font-display text-xl">→</div>
+            </div>
+          </a>
+          <a class="repo-row block py-6 px-3 -mx-3 rounded-xl">
+            <div class="grid lg:grid-cols-12 items-baseline gap-4">
+              <div class="lg:col-span-4 flex items-baseline gap-3"><div class="font-display font-semibold text-xl">briefr</div><span class="text-xs font-mono text-mute repo-meta">v1.2.0</span></div>
+              <div class="lg:col-span-5 text-ink/75 repo-meta text-[14.5px]">A static site for two-page client briefs. The opinionated alternative to a 60-slide deck.</div>
+              <div class="lg:col-span-2 flex items-center gap-2 text-xs font-mono repo-meta"><span class="repo-lang-dot inline-block w-2.5 h-2.5 rounded-full" style="background:#3178c6"></span>TypeScript<span class="text-mute">·</span><span>241 ★</span></div>
+              <div class="lg:col-span-1 text-right repo-arrow font-display text-xl">→</div>
+            </div>
+          </a>
+          <a class="repo-row block py-6 px-3 -mx-3 rounded-xl">
+            <div class="grid lg:grid-cols-12 items-baseline gap-4">
+              <div class="lg:col-span-4 flex items-baseline gap-3"><div class="font-display font-semibold text-xl">tf-graffitecs</div><span class="text-xs font-mono text-mute repo-meta">v3.0.1</span></div>
+              <div class="lg:col-span-5 text-ink/75 repo-meta text-[14.5px]">Terraform modules for the way we set up AWS accounts. Includes IAM scaffolding we wish we'd had on day one.</div>
+              <div class="lg:col-span-2 flex items-center gap-2 text-xs font-mono repo-meta"><span class="repo-lang-dot inline-block w-2.5 h-2.5 rounded-full" style="background:#844FBA"></span>HCL<span class="text-mute">·</span><span>176 ★</span></div>
+              <div class="lg:col-span-1 text-right repo-arrow font-display text-xl">→</div>
+            </div>
+          </a>
+        </div>
+
+        <div class="text-center mt-12">
+          <a class="inline-flex items-center gap-2 border-2 border-ink rounded-full px-6 py-3 text-sm font-semibold">All 14 repos on GitHub →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTRIBUTING -->
+    <section class="py-20 md:py-28 bg-divider/40 border-t border-ink/10">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="grid lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-5">
+            <div class="reveal text-xs tracking-[0.22em] uppercase text-mute font-medium">Contributing</div>
+            <h2 class="reveal mt-4 font-display font-bold text-4xl md:text-5xl leading-[0.95] tracking-tight" data-delay="1">PRs, please.<br/>Issues, also.</h2>
+            <p class="reveal mt-5 text-ink/70 max-w-md" data-delay="2">A real human reads every issue, usually within a week. We pay $200 for any PR that lands in DocEngine, more if it's substantial.</p>
+          </div>
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+            <div class="reveal bg-paper border border-ink/10 rounded-2xl p-7">
+              <div class="font-mono text-[11px] tracking-[0.2em] uppercase text-mute">01</div>
+              <h3 class="mt-3 font-display font-semibold text-xl">Open an issue first</h3>
+              <p class="mt-2 text-ink/70 text-[14.5px] leading-relaxed">For anything beyond a typo, please describe what you'd like to change before sending a PR.</p>
+            </div>
+            <div class="reveal bg-paper border border-ink/10 rounded-2xl p-7" data-delay="1">
+              <div class="font-mono text-[11px] tracking-[0.2em] uppercase text-mute">02</div>
+              <h3 class="mt-3 font-display font-semibold text-xl">Sign the CLA</h3>
+              <p class="mt-2 text-ink/70 text-[14.5px] leading-relaxed">Once per contributor, GitHub Action will prompt you. Standard, lightweight, takes a minute.</p>
+            </div>
+            <div class="reveal bg-paper border border-ink/10 rounded-2xl p-7" data-delay="2">
+              <div class="font-mono text-[11px] tracking-[0.2em] uppercase text-mute">03</div>
+              <h3 class="mt-3 font-display font-semibold text-xl">Tests &amp; one paragraph</h3>
+              <p class="mt-2 text-ink/70 text-[14.5px] leading-relaxed">Tests for the change. A paragraph in the PR explaining why. Format and lint will be applied automatically.</p>
+            </div>
+            <div class="reveal bg-paper border border-ink/10 rounded-2xl p-7" data-delay="3">
+              <div class="font-mono text-[11px] tracking-[0.2em] uppercase text-mute">04</div>
+              <h3 class="mt-3 font-display font-semibold text-xl">Get paid (optional)</h3>
+              <p class="mt-2 text-ink/70 text-[14.5px] leading-relaxed">Tag <span class="font-mono">[bounty]</span> in DocEngine PRs we've marked. We pay via OpenCollective, GitHub Sponsors, or Wise.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-mount"></div>
+  <script src="_header.js"></script>
+  <script src="_footer.js"></script>
+  <script src="_partials.js"></script>
+</body>
+</html>

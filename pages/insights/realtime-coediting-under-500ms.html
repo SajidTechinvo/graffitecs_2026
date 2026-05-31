@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GBQH12X4MY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-GBQH12X4MY');
+    </script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+<title>Real-time co-editing under 500ms: what it actually takes — Graffitecs</title>
+
+<!--
+     SAMPLE ARTICLE DETAIL PAGE.
+     Every "DATA:" comment below marks a field you'd need on the
+     article record in your CMS / database.
+-->
+
+<!-- DATA: meta.title -->
+<!-- DATA: meta.description -->
+<meta name="description" content="Sub-500ms collaborative editing is now baseline, not a feature. CRDTs, WebSocket fan-out, conflict-free presence, and the trade-offs nobody mentions." />
+<meta name="keywords" content="real-time collaboration, CRDTs, co-editing, WebSocket, conflict-free replicated data types, real-time architecture, Vero collaboration" />
+<meta name="author" content="Graffitecs" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Graffitecs" />
+<meta property="og:title" content="Real-time co-editing under 500ms: what it actually takes" />
+<meta property="og:description" content="The architecture behind Vero's sub-500ms collab. CRDTs, edge gateways, presence, backpressure." />
+<link rel="canonical" href="https://graffitecs.com/pages/insights/realtime-coediting-under-500ms.html" />
+<meta property="og:url" content="https://graffitecs.com/pages/insights/realtime-coediting-under-500ms.html" />
+<meta property="og:image" content="https://graffitecs.com/pages/insights/realtime-coediting-under-500ms/hero.jpg" />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-03-06T08:00:00+04:00" />
+<meta property="article:modified_time" content="2026-03-06T08:00:00+04:00" />
+<meta property="article:author" content="Devansh Rao" />
+<meta property="article:section" content="Engineering" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Real-time co-editing under 500ms: what it actually takes" />
+<meta name="twitter:description" content="CRDTs, edge gateways, presence, backpressure — the architecture behind Vero's sub-500ms collab." />
+<meta name="twitter:image" content="https://graffitecs.com/pages/insights/realtime-coediting-under-500ms/hero.jpg" />
+
+
+<!-- JSON-LD Article schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://graffitecs.com/pages/insights/realtime-coediting-under-500ms.html"
+  },
+  "headline": "Real-time co-editing under 500ms: what it actually takes",
+  "description": "The architecture behind Vero's sub-500ms collab. CRDTs, edge gateways, presence, and backpressure.",
+  "image": [
+    "https://graffitecs.com/pages/insights/realtime-coediting-under-500ms/hero.jpg",
+    "https://graffitecs.com/pages/insights/realtime-coediting-under-500ms/card.jpg"
+  ],
+  "datePublished": "2026-03-06T08:00:00+04:00",
+  "dateModified": "2026-03-06T08:00:00+04:00",
+  "author": {
+    "@type": "Person",
+    "name": "Devansh Rao",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Graffitecs"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Graffitecs",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://graffitecs.com/favicon.svg"
+    }
+  },
+  "articleSection": "Engineering",
+  "keywords": "real-time collaboration, CRDTs, WebSocket, collaborative editing, sub-500ms latency",
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Graffitecs", "item": "https://graffitecs.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Insights", "item": "https://graffitecs.com/pages/insights.html" },
+    { "@type": "ListItem", "position": 3, "name": "Real-time co-editing", "item": "https://graffitecs.com/pages/insights/realtime-coediting-under-500ms.html" }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { lime: { DEFAULT: '#A8D94A' }, ink: '#0E0E10', card: '#1A1A1D', mute: '#6B6B70', divider: '#E8E6E0', paper: '#F5F3EE' },
+    fontFamily: { display: ['"Space Grotesk"','system-ui','sans-serif'], body: ['Inter','system-ui','sans-serif'], script: ['Caveat','cursive'], mono: ['"JetBrains Mono"','ui-monospace','monospace'], serif: ['"Source Serif 4"','Georgia','serif'] },
+  }}};
+</script>
+<link rel="stylesheet" href="../../src/styles.css" />
+<link rel="stylesheet" href="../_shared.css" />
+
+<style>
+  /* ============ ARTICLE-SPECIFIC TYPOGRAPHY ============ */
+  .article-body { font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; line-height: 1.72; color: rgba(14,14,16,.86); }
+  .article-body > p { margin: 0 0 1.4em; }
+  .article-body > p.lead { font-size: 24px; line-height: 1.55; color:#0E0E10; font-weight: 400; margin-bottom: 1.6em; }
+  .article-body > p.lead::first-letter { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 4.4em; float: left; line-height: .9; padding: 8px 14px 0 0; color:#0E0E10; }
+  .article-body h2 { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; color:#0E0E10; margin: 2.4em 0 .7em; scroll-margin-top: 100px; }
+  .article-body h3 { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 21px; line-height: 1.25; color:#0E0E10; margin: 2em 0 .5em; }
+  .article-body a { border-bottom: 2px solid #A8D94A; transition: background-color .2s, color .2s; }
+  .article-body a:hover { background:#A8D94A; color:#0E0E10; }
+  .article-body strong { color:#0E0E10; font-weight:600; }
+  .article-body em { font-style: italic; }
+  .article-body ul, .article-body ol { margin: 0 0 1.4em 1.3em; }
+  .article-body ul li { list-style: disc; margin-bottom: .5em; }
+  .article-body ol li { list-style: decimal; margin-bottom: .55em; padding-left: .25em; }
+  .article-body blockquote.pull {
+    margin: 2em 0; padding: 0 0 0 1.5rem; border-left: 4px solid #A8D94A;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 28px; line-height: 1.25; color:#0E0E10; letter-spacing: -0.01em;
+  }
+  .article-body blockquote.pull cite { display:block; margin-top: .8em; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(14,14,16,.55); font-style: normal; }
+  .article-body figure { margin: 2.2em 0; }
+  .article-body figure figcaption { margin-top: .9em; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: rgba(14,14,16,.55); letter-spacing: .03em; }
+  .article-body pre { background:#0E0E10; color:#F5F3EE; padding: 1.4rem 1.5rem; border-radius: 14px; font-family:'JetBrains Mono', monospace; font-size: 13.5px; line-height: 1.55; overflow-x:auto; margin: 1.8em 0; }
+  .article-body pre .hl-com { color: #6B6B70; }
+  .article-body pre .hl-key { color: #A8D94A; }
+  .article-body pre .hl-str { color: #E8E6E0; }
+  .article-body code:not(pre code) { background: rgba(14,14,16,.06); padding: 1px 6px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: .82em; color:#0E0E10; }
+  .article-body .callout {
+    display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start;
+    background: #fff; border: 1px solid rgba(14,14,16,.08); border-radius: 16px;
+    padding: 1.25rem 1.4rem; margin: 2em 0;
+    font-family: 'Inter', sans-serif; font-size: 15.5px; color: rgba(14,14,16,.78); line-height: 1.6;
+  }
+  .article-body .callout .ico { width: 28px; height: 28px; border-radius: 999px; background:#A8D94A; color:#0E0E10; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk'; font-weight:700; font-size:13px; }
+  .article-body .callout strong { display:block; margin-bottom: .25em; }
+  .article-body table { width:100%; border-collapse: collapse; font-family: 'Inter', sans-serif; font-size: 14px; margin: 1.8em 0; }
+  .article-body table thead th { text-align:left; font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color: rgba(14,14,16,.55); padding: 10px 12px; border-bottom: 1px solid rgba(14,14,16,.18); }
+  .article-body table tbody td { padding: 14px 12px; border-bottom: 1px solid rgba(14,14,16,.08); color:#0E0E10; vertical-align: top; }
+  .article-body table tbody tr:hover { background: rgba(168,217,74,.08); }
+  .article-body table .num { font-family:'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+  /* footnotes */
+  .fn-ref { font-family:'JetBrains Mono', monospace; font-size: .7em; vertical-align: super; padding: 0 2px; color:#0E0E10; border:0; }
+  .fn-ref:hover { background: #A8D94A; }
+
+  /* progress bar */
+  .progress-bar { position: fixed; top:0; left:0; height: 3px; background: #A8D94A; width: 0%; z-index: 60; transition: width .08s linear; }
+
+  /* sticky TOC */
+  .toc-link { display:block; padding: 6px 0 6px 14px; border-left: 2px solid rgba(14,14,16,.1); font-size: 13px; color: rgba(14,14,16,.55); transition: color .2s, border-color .2s; line-height: 1.45; }
+  .toc-link:hover { color:#0E0E10; }
+  .toc-link.is-active { color:#0E0E10; border-left-color:#0E0E10; font-weight: 500; }
+  .toc-link.lvl-3 { padding-left: 26px; font-size: 12.5px; }
+
+  /* author avatar */
+  .avatar { background-color:#E8E6E0; background-image: repeating-linear-gradient(135deg, transparent 0 8px, rgba(14,14,16,0.06) 8px 16px); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk'; font-weight:700; color: rgba(14,14,16,.55); }
+
+  /* share buttons */
+  .share-btn { width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(14,14,16,.15); display:inline-flex; align-items:center; justify-content:center; transition: background .2s, border-color .2s, color .2s; }
+  .share-btn:hover { background:#0E0E10; color:#F5F3EE; border-color:#0E0E10; }
+
+  /* feedback bar */
+  .feedback-btn { padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(14,14,16,.18); font-size: 14px; font-weight: 500; transition: background .2s, color .2s, border-color .2s; }
+  .feedback-btn:hover { background:#0E0E10; color:#F5F3EE; border-color:#0E0E10; }
+  .feedback-btn.is-on { background:#A8D94A; border-color:#A8D94A; color:#0E0E10; }
+
+  /* tag chip */
+  .tag { display:inline-flex; align-items:center; padding: 6px 12px; border-radius: 999px; background: rgba(14,14,16,.06); font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color: rgba(14,14,16,.7); transition: background .2s, color .2s; }
+  .tag:hover { background:#0E0E10; color:#F5F3EE; }
+
+  @media (max-width: 1023px) {
+    .article-body { font-size: 17.5px; }
+    .article-body > p.lead { font-size: 21px; }
+    .article-body > p.lead::first-letter { font-size: 3.6em; }
+    .article-body h2 { font-size: 26px; }
+  }
+</style>
+</head>
+<body class="paper">
+  <!-- DATA: derived — scroll progress -->
+  <div id="progress" class="progress-bar"></div>
+
+  <div id="cursor" class="cursor-dot" aria-hidden="true"></div>
+  <div id="header-mount" data-active="insights" data-root="../.." data-pages=".."></div>
+
+  <main>
+
+    <!-- ============ ARTICLE HEADER ============ -->
+    <article>
+
+      <!-- DATA: breadcrumb derived from category + title -->
+      <section class="pt-32 md:pt-40 pb-10">
+        <div class="max-w-[1100px] mx-auto px-6 md:px-10">
+          <div class="reveal crumb flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-mute font-medium">
+            <a href="../../index.html">Graffitecs</a><span>/</span>
+            <a href="../insights.html">Insights</a><span>/</span>
+            <a href="../insights.html?cat=engineering">Engineering</a><span>/</span>
+            <span class="text-ink">Real-time co-editing under 500ms</span>
+          </div>
+
+          <!-- DATA: category, read_time_minutes, published_at, updated_at -->
+          <div class="reveal mt-10 flex flex-wrap items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute" data-delay="1">
+            <span class="text-lime font-semibold">Engineering</span>
+            <span>·</span>
+            <span>10 min read</span>
+            <span>·</span>
+            <time datetime="2026-03-06">Published 06 Mar 2026</time>
+          </div>
+
+          <!-- DATA: title -->
+          <h1 class="reveal mt-6 font-display font-bold text-[clamp(2.2rem,5.6vw,4.8rem)] leading-[1] tracking-tight" data-delay="2">
+            Real-time co-editing <span class="font-script text-[0.95em] text-ink/85">under 500ms</span>: what it actually takes.
+          </h1>
+
+          <!-- DATA: standfirst / dek -->
+          <p class="reveal mt-7 max-w-3xl font-display font-medium text-xl md:text-2xl text-ink/75 leading-[1.4]" data-delay="3">
+            Sub-500ms collaborative editing is now a baseline expectation, not a feature. Here's the architecture we built for Vero — CRDTs, WebSocket fan-out, conflict-free presence, and the trade-offs nobody mentions in the OT vs CRDT debate.
+          </p>
+
+          <!-- DATA: authors[], reviewers[] -->
+          <div class="reveal mt-10 flex flex-wrap items-center gap-6" data-delay="4">
+            <div class="flex items-center gap-3">
+              <img src="_authors/devansh-rao.svg" alt="Devansh Rao" class="w-12 h-12 rounded-full"/>
+              <div class="text-sm leading-tight">
+                <div class="font-semibold">Devansh Rao</div>
+                <div class="text-mute text-[12.5px]">Staff Engineer, Real-time Systems · <a href="../about.html#team" class="prose-link">bio →</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HERO IMAGE ============ -->
+      <!-- DATA: cover_image, cover_caption, cover_credit -->
+      <section class="pb-12">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+          <figure class="reveal">
+            <div class="aspect-[16/9] rounded-3xl overflow-hidden bg-divider"><img src="realtime-coediting-under-500ms/hero.jpg" alt="Cover" width="1920" height="1080" fetchpriority="high" decoding="async" class="w-full h-full object-cover"/></div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ BODY + STICKY TOC ============ -->
+      <section class="pb-20">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-10 grid lg:grid-cols-12 gap-12">
+
+          <!-- LEFT: TOC -->
+          <aside class="hidden lg:block lg:col-span-3">
+            <div class="sticky top-28">
+              <!-- DATA: derived from H2/H3 in body -->
+              <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute mb-4">Contents</div>
+              <nav id="toc" class="space-y-0.5">
+                <a href="#latency-budget" class="toc-link lvl-2">01 — The latency budget</a>
+                <a href="#crdts-vs-ot" class="toc-link lvl-2">02 — CRDTs vs OT: pick CRDT, here's why</a>
+                <a href="#hot-path-architecture" class="toc-link lvl-2">03 — The hot-path architecture</a>
+                <a href="#presence-layer" class="toc-link lvl-2">04 — The presence layer is its own thing</a>
+                <a href="#backpressure" class="toc-link lvl-2">05 — Backpressure: the thing that breaks at scale</a>
+                <a href="#global-latency-problem" class="toc-link lvl-2">06 — The global-latency problem</a>
+                <a href="#what-wed-skip" class="toc-link lvl-2">07 — What we'd skip if we built it again</a>
+                <a href="#what-you-get" class="toc-link lvl-2">08 — What you get when it works</a>
+              </nav>
+
+              <!-- DATA: project_refs[] — internal cross-link to case studies cited -->
+              <div class="mt-10 pt-6 border-t border-ink/10">
+                <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute mb-3">Cited projects</div>
+                <ul class="space-y-2 text-[13px]">
+                  <li><a href="../../disciplines/veropm.html" class="prose-link">Vero · AI PMO</a></li>
+                </ul>
+              </div>
+
+              <!-- DATA: derived — share counters / actions -->
+              <div class="mt-10 pt-6 border-t border-ink/10">
+                <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute mb-3">Share</div>
+                <div class="flex items-center gap-2">
+                  <button class="share-btn" aria-label="Copy link" data-copy>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07L11 5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07L13 19"/></svg>
+                  </button>
+                  <a href="#" class="share-btn" aria-label="Share on LinkedIn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6 0h3.8v1.6h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.4c0-1.3-.03-3-1.85-3-1.85 0-2.13 1.4-2.13 2.9V21H9V9.5z"/></svg>
+                  </a>
+                  <a href="#" class="share-btn" aria-label="Share on X">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2H21.5l-7.46 8.52L23 22h-6.83l-5.34-6.97L4.7 22H1.44l7.96-9.1L1 2h7l4.83 6.39L18.24 2zm-2.39 18h1.85L7.21 4H5.27l10.58 16z"/></svg>
+                  </a>
+                  <a href="#" class="share-btn" aria-label="Email">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                  </a>
+                </div>
+                <div id="copy-hint" class="mt-2 text-[11px] text-mute font-mono opacity-0 transition-opacity">link copied ✓</div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- RIGHT: BODY -->
+          <!-- DATA: body (rich text / MDX / blocks) -->
+          <div class="lg:col-span-8 lg:col-start-5 article-body" id="article-body">
+
+            <p class="lead">
+              Sub-500ms co-editing used to be a Google Docs flex. In 2026 it's a baseline expectation — if your collaborative editor takes a second to show another user's keystroke, users assume the product is broken. We hit and held a sub-500ms p95 across global users in <a href="../../disciplines/veropm.html">Vero</a>. This is what we learned getting there, and the trade-offs nobody warns you about.
+            </p>
+
+            <h2 id="latency-budget">The latency budget</h2>
+
+            <p>
+              500ms total, end to end, between user A typing a character and user B seeing it. Where the budget actually goes:
+            </p>
+
+            <!-- DATA: tables / data blocks rendered as structured content -->
+            <table>
+              <thead>
+                <tr>
+                  <th>Stage</th>
+                  <th>Typical budget</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Client A: keystroke → operation</td>
+                  <td class="num">5–15 ms</td>
+                </tr>
+                <tr>
+                  <td>Client A → server (network)</td>
+                  <td class="num">30–120 ms</td>
+                </tr>
+                <tr>
+                  <td>Server: receive, transform/merge, persist</td>
+                  <td class="num">20–80 ms</td>
+                </tr>
+                <tr>
+                  <td>Server → Client B (network + fanout)</td>
+                  <td class="num">30–120 ms</td>
+                </tr>
+                <tr>
+                  <td>Client B: apply operation → render</td>
+                  <td class="num">10–30 ms</td>
+                </tr>
+                <tr>
+                  <td>Browser paint</td>
+                  <td class="num">10–20 ms</td>
+                </tr>
+                <tr>
+                  <td><strong>Total p95</strong></td>
+                  <td class="num"><strong>~150–400 ms</strong></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p>
+              Notice what isn't on that list: <strong>a database round-trip on the hot path</strong>. If you write the document state to Postgres before fan-out, you've already lost. The hot path goes through memory. Persistence happens asynchronously.
+            </p>
+
+            <h2 id="crdts-vs-ot">CRDTs vs OT: pick CRDT, here's why</h2>
+
+            <p>
+              The Operational Transform (OT) vs CRDT (Conflict-free Replicated Data Type) debate is mostly settled in 2026: <strong>CRDTs win for most teams</strong>.
+            </p>
+
+            <p>
+              OT is mathematically elegant and can be very efficient, but its correctness depends on the central server applying operations in a globally consistent order. That makes it brittle to any kind of partition, multi-region replication, or offline support.
+            </p>
+
+            <p>
+              CRDTs are designed for eventual consistency. Two clients can apply each other's edits in any order and converge to the same state. The trade-off is metadata overhead — CRDTs carry per-character or per-block metadata, which adds up.
+            </p>
+
+            <p>
+              We use a state-based CRDT (Yjs-style) for Vero's document layer. The metadata cost is real but manageable; the correctness guarantee under network partition is worth the bytes.
+            </p>
+
+            <blockquote class="pull">
+              When OT might still make sense: extremely large documents (&gt;10 MB) where CRDT metadata becomes painful, and you control the server topology tightly. For most products, take the CRDT.
+              <cite>— Internal architecture review, Vero v2</cite>
+            </blockquote>
+
+            <h2 id="hot-path-architecture">The hot-path architecture</h2>
+
+<pre>                     <span class="hl-com">┌──────────────┐</span>
+   Client A ◀──────▶<span class="hl-com">│</span>  <span class="hl-key">Edge WS</span>     <span class="hl-com">│</span>
+                     <span class="hl-com">│</span>  <span class="hl-key">Gateway</span>     <span class="hl-com">│</span>◀──────▶  Client B, C, D...
+                     <span class="hl-com">└──────┬───────┘</span>
+                            │  <span class="hl-com">(in-memory CRDT state per doc)</span>
+                            │
+                            ▼
+                  <span class="hl-com">┌────────────────────┐</span>
+                  <span class="hl-com">│</span>  <span class="hl-key">Async persistence</span> <span class="hl-com">│</span>   → Postgres
+                  <span class="hl-com">│</span>  (batched, every   <span class="hl-com">│</span>   → Object storage
+                  <span class="hl-com">│</span>   1–5 sec)         <span class="hl-com">│</span>      for snapshots
+                  <span class="hl-com">└────────────────────┘</span></pre>
+
+            <p>Two principles:</p>
+
+            <ol>
+              <li><strong>The hot path stays in memory.</strong> The WebSocket gateway holds the live CRDT state per doc and fan-outs ops to subscribers immediately.</li>
+              <li><strong>Persistence is async and batched.</strong> Writes go to Postgres on a 1–5 second cadence, and full snapshots to object storage every minute or on document close.</li>
+            </ol>
+
+            <p>
+              This is roughly the architecture every serious collaborative editor in production uses (Figma, Notion, Google Docs). The details differ, but the pattern doesn't.
+            </p>
+
+            <h2 id="presence-layer">The presence layer is its own thing</h2>
+
+            <p>
+              Live cursors, "Alice is editing", typing indicators — <em>don't put these through your document CRDT</em>. They're high-frequency, low-importance, ephemeral. Treat them as a separate stream.
+            </p>
+
+            <p>We use a presence-only channel that:</p>
+
+            <ul>
+              <li>Doesn't persist to disk.</li>
+              <li>Doesn't transform through the CRDT.</li>
+              <li>Drops messages older than 200ms — there's no point delivering a stale cursor position.</li>
+              <li>Coalesces updates per user (last-wins).</li>
+            </ul>
+
+            <div class="callout">
+              <div class="ico">!</div>
+              <div>
+                <strong>The single biggest win.</strong>
+                This single decoupling is the single biggest performance win we made in the early Vero builds. Mixing presence into the document stream gives you a 10× higher message rate for almost no user value.
+              </div>
+            </div>
+
+            <h2 id="backpressure">Backpressure: the thing that breaks at scale</h2>
+
+            <p>
+              A document with 50 simultaneous editors and a heavy paste event can produce more ops than a single client can render. Without backpressure, the client's WebSocket buffer grows, the UI stalls, and eventually the tab crashes.
+            </p>
+
+            <p>What works:</p>
+
+            <ol>
+              <li><strong>Server-side coalescing.</strong> If multiple ops on the same character range arrive within a small window, merge them before fan-out.</li>
+              <li><strong>Client-side debouncing of expensive renders.</strong> Apply ops to the CRDT immediately; debounce the layout/render pass at ~16ms.</li>
+              <li><strong>Drop-and-resync threshold.</strong> If a client falls more than N ops behind, send it a fresh snapshot and reset its op cursor. Don't try to catch up the whole queue.</li>
+            </ol>
+
+            <p>Without backpressure, "real-time" works for two users and falls over at 20.</p>
+
+            <h2 id="global-latency-problem">The global-latency problem</h2>
+
+            <p>
+              A user in Sydney editing a document hosted in Frankfurt has 250–300ms of wire latency <em>each way</em>. Sub-500ms p95 across that geography requires either:
+            </p>
+
+            <ol>
+              <li><strong>Edge gateways close to users.</strong> Run the WebSocket gateway in 6–10 regions; route by user geography. The CRDT state is replicated between gateways with tolerable delay.</li>
+              <li><strong>Move-the-room.</strong> When a doc opens, pick the gateway closest to the majority of active editors; route everyone there.</li>
+            </ol>
+
+            <p>
+              We use option 2 for most workloads. Option 1 is more work but pays off if your active document has truly global editors. Most don't.
+            </p>
+
+            <h2 id="what-wed-skip">What we'd skip if we built it again</h2>
+
+            <p>A few decisions we'd change:</p>
+
+            <ul>
+              <li><strong>Don't try to support offline editing in v1.</strong> It's a much harder problem (mobile-style sync, conflict UX, queueing) and most B2B products don't actually need it. Add it later if customers ask.</li>
+              <li><strong>Don't use a generic message broker (Kafka, NATS) on the hot path.</strong> They add per-hop latency. Direct gateway-to-gateway connections are simpler and faster.</li>
+              <li><strong>Don't expose the raw CRDT to plugins or integrations.</strong> Wrap it. Future-you will want to swap CRDT libraries.</li>
+            </ul>
+
+            <h2 id="what-you-get">What you get when it works</h2>
+
+            <p>
+              The downstream effect of getting under 500ms isn't just "users like it." It's the disappearance of an entire class of behaviours:
+            </p>
+
+            <ul>
+              <li>The "let me know when you're done editing so I can take a look" Slack message.</li>
+              <li>The "merge conflict" email.</li>
+              <li>The "wait, who changed this?" follow-up.</li>
+              <li>The 15-minute review meeting that would have been a comment thread.</li>
+            </ul>
+
+            <p>
+              In one Vero customer org, internal email volume dropped 60% in the six months after rollout. That's not the editor doing it — it's the <em>latency</em>. Below a certain threshold, collaboration stops feeling asynchronous and starts feeling like sitting at the same desk.
+            </p>
+
+            <p>That's the threshold worth engineering for.</p>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE FOOTER ============ -->
+      <section class="pb-20 pt-2">
+        <div class="max-w-[1100px] mx-auto px-6 md:px-10">
+
+          <!-- DATA: tags[] -->
+          <div class="reveal">
+            <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute mb-3">Tagged</div>
+            <div class="flex flex-wrap gap-2">
+              <a href="../insights.html?tag=crdt" class="tag">CRDT</a>
+              <a href="../insights.html?tag=real-time" class="tag">Real-time</a>
+              <a href="../insights.html?tag=websocket" class="tag">WebSocket</a>
+              <a href="../insights.html?tag=collaboration" class="tag">Collaboration</a>
+              <a href="../insights.html?tag=architecture" class="tag">Architecture</a>
+              <a href="../insights.html?tag=latency" class="tag">Latency</a>
+              <a href="../insights.html?tag=vero" class="tag">Vero</a>
+            </div>
+          </div>
+
+          <!-- DATA: derived — feedback / engagement -->
+          <div class="reveal mt-12 pt-10 border-t border-ink/10 grid md:grid-cols-2 gap-8 items-center" data-delay="1">
+            <div>
+              <div class="font-display font-semibold text-2xl">Was this useful?</div>
+              <div class="text-mute text-sm mt-1">Goes to Devansh directly. We read every reply.</div>
+            </div>
+            <div class="flex flex-wrap gap-3 md:justify-end" data-feedback>
+              <button class="feedback-btn" data-val="yes">Yes, helpful</button>
+              <button class="feedback-btn" data-val="meh">Sort of</button>
+              <button class="feedback-btn" data-val="no">Not really</button>
+              <a href="mailto:devansh@graffitecs.com?subject=Re%3A%20Real-time%20co-editing%20under%20500ms%3A%20what%20it%20actually%20takes" class="feedback-btn">Reply by email →</a>
+            </div>
+          </div>
+
+          <!-- DATA: author bio (full) -->
+          <div class="reveal mt-14 pt-10 border-t border-ink/10 grid md:grid-cols-[120px_1fr_auto] gap-6 items-start" data-delay="2">
+            <img src="_authors/devansh-rao.svg" alt="Devansh Rao" class="w-[120px] h-[120px] rounded-full"/>
+            <div>
+              <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute">Written by</div>
+              <div class="mt-1 font-display font-bold text-2xl">Devansh Rao</div>
+              <div class="text-mute text-[14px] mt-1">Staff Engineer, Real-time Systems · Joined Graffitecs 2021</div>
+              <p class="mt-3 text-[15px] text-ink/80 leading-relaxed max-w-xl">Devansh leads the real-time and collaboration layer in Vero. Before Graffitecs he built editor infrastructure at a document-tooling startup and spent four years on the BEAM stack. He thinks more about WebSocket reconnect storms than is strictly healthy.</p>
+              <div class="mt-4 flex gap-2 text-[13px]">
+                <a href="../insights.html?author=devansh" class="prose-link">All posts →</a>
+                <span class="text-mute">·</span>
+                <a href="../about.html#team" class="prose-link">Bio →</a>
+              </div>
+            </div>
+            <a href="../contact.html" class="hidden md:inline-flex shrink-0 items-center gap-2 bg-ink text-paper rounded-full pl-5 pr-2 py-2 text-[13.5px] font-medium">
+              Work with Devansh
+              <span class="w-7 h-7 rounded-full bg-lime text-ink flex items-center justify-center"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 10 L10 2 M10 2 H4 M10 2 V8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- ============ RELATED ARTICLES ============ -->
+    <!-- DATA: related[] — usually pulled by tag overlap or hand-picked -->
+    <section class="py-20 border-t border-ink/10">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="reveal flex items-end justify-between gap-6 mb-12">
+          <div>
+            <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute">Read next</div>
+            <h2 class="mt-3 font-display font-bold text-3xl md:text-4xl tracking-tight">More from the engineering team</h2>
+          </div>
+          <a href="../insights.html" class="hidden md:inline-flex items-center gap-2 text-sm font-semibold border-b-2 border-ink pb-1">All insights →</a>
+        </div>
+        <div class="grid md:grid-cols-3 gap-x-8 gap-y-12">
+          <a href="multi-tenant-postgres.html" class="reveal insight-card group">
+            <div class="overflow-hidden rounded-2xl bg-divider"><div class="aspect-[5/4] overflow-hidden"><img src="multi-tenant-postgres/card.jpg" alt="Multi-tenant Postgres" width="1200" height="960" loading="lazy" decoding="async" class="w-full h-full object-cover"/></div></div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>Engineering</span><span>·</span><span>11 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">Multi-tenant SaaS on Postgres: patterns that survive.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">A play-by-play of a tricky Postgres migration we ran for a fintech client over a 19-day window.</p>
+            <div class="mt-4 text-xs text-mute">Kenji Aoyama · 18 Mar 2026</div>
+          </a>
+          <a href="realtime-coediting-under-500ms.html" class="reveal insight-card group" data-delay="1">
+            <div class="overflow-hidden rounded-2xl bg-divider"><div class="aspect-[5/4] overflow-hidden"><img src="realtime-coediting-under-500ms/card.jpg" alt="Real-time coediting" width="1200" height="960" loading="lazy" decoding="async" class="w-full h-full object-cover"/></div></div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>Engineering</span><span>·</span><span>10 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">Real-time co-editing under 500ms.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">A one-page SLO template we attach to every contract. Three numbers, no jargon.</p>
+            <div class="mt-4 text-xs text-mute">Devansh Rao · 24 Jan 2026</div>
+          </a>
+          <a href="llm-evals-in-ci.html" class="reveal insight-card group" data-delay="2">
+            <div class="overflow-hidden rounded-2xl bg-divider"><div class="aspect-[5/4] overflow-hidden"><img src="llm-evals-in-ci/card.jpg" alt="LLM evals in CI" width="1200" height="960" loading="lazy" decoding="async" class="w-full h-full object-cover"/></div></div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>AI</span><span>·</span><span>9 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">Evals or it didn't happen.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">How we run regression evals for LLM features in CI, and why it matters more than the model you pick.</p>
+            <div class="mt-4 text-xs text-mute">Tarek Saade · 06 Feb 2026</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEWSLETTER CTA ============ -->
+    <section class="py-20 md:py-28 band">
+      <div class="max-w-[1100px] mx-auto px-6 md:px-10 reveal grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7">
+          <div class="font-mono text-[11px] tracking-[0.22em] uppercase text-paper/55">Field Notes · monthly</div>
+          <h2 class="mt-4 font-display font-bold text-4xl md:text-5xl tracking-tight leading-[0.95]">Get the long-reads in your inbox.</h2>
+          <p class="mt-5 text-paper/70 max-w-lg">Once a month, the new essays plus a few links worth reading. We don't sell or bundle. <a href="../field-notes.html" class="underline decoration-lime decoration-2 underline-offset-4">See past issues →</a></p>
+        </div>
+        <div class="lg:col-span-5">
+          <form id="art-newsletter" class="max-w-md" novalidate>
+            <div class="flex items-center gap-2 border-b-2 border-paper pb-2">
+              <input required name="email" type="email" placeholder="you@company.com" class="flex-1 bg-transparent outline-none placeholder:text-paper/40 text-paper text-[15px] py-1"/>
+              <button type="submit" class="inline-flex items-center gap-2 text-sm font-semibold text-paper">Subscribe
+                <span class="inline-block w-8 h-8 rounded-full bg-lime text-ink flex items-center justify-center">
+                  <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6 H10 M6 2 L10 6 L6 10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+            </div>
+            <div id="art-newsletter-status" class="mt-2 text-xs text-paper/55">Unsub in one click. Never a sales email.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-mount" data-root="../.." data-pages=".." data-disc="../../disciplines"></div>
+  <script src="../_header.js"></script>
+  <script src="../_footer.js"></script>
+  <script src="../_partials.js"></script>
+
+  <script>
+    // Reading progress bar
+    (function () {
+      const bar = document.getElementById('progress');
+      const body = document.getElementById('article-body');
+      if (!bar || !body) return;
+      const update = () => {
+        const r = body.getBoundingClientRect();
+        const total = r.height - window.innerHeight + r.top + window.scrollY;
+        const start = r.top + window.scrollY - 80;
+        const p = Math.max(0, Math.min(1, (window.scrollY - start) / Math.max(1, total - start)));
+        bar.style.width = (p * 100).toFixed(2) + '%';
+      };
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+    })();
+
+    // TOC active section
+    (function () {
+      const links = document.querySelectorAll('#toc .toc-link');
+      if (!links.length) return;
+      const map = new Map();
+      links.forEach(l => {
+        const id = l.getAttribute('href').slice(1);
+        const target = document.getElementById(id);
+        if (target) map.set(target, l);
+      });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          const link = map.get(e.target);
+          if (!link) return;
+          if (e.isIntersecting) {
+            links.forEach(l => l.classList.remove('is-active'));
+            link.classList.add('is-active');
+          }
+        });
+      }, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
+      map.forEach((_, target) => io.observe(target));
+    })();
+
+    // Copy link
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(location.href); } catch(_) {}
+        const hint = document.getElementById('copy-hint');
+        if (hint) { hint.style.opacity = '1'; setTimeout(() => hint.style.opacity = '0', 1800); }
+      });
+    });
+
+    // Feedback buttons
+    document.querySelectorAll('[data-feedback]').forEach(group => {
+      group.querySelectorAll('button.feedback-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          group.querySelectorAll('button.feedback-btn').forEach(x => x.classList.remove('is-on'));
+          b.classList.add('is-on');
+          b.textContent = b.dataset.val === 'yes' ? 'Thanks ✓' : b.dataset.val === 'meh' ? 'Noted ✓' : 'Got it ✓';
+        });
+      });
+    });
+
+    /* ============ ARTICLE BAND NEWSLETTER → FormSubmit ============ */
+    (function () {
+      const f = document.getElementById('art-newsletter');
+      const status = document.getElementById('art-newsletter-status');
+      if (!f || !status) return;
+      const defaultText = 'Unsub in one click. Never a sales email.';
+      const defaultClass = 'mt-2 text-xs text-paper/55';
+      f.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = f.elements.email.value.trim();
+        if (!email) return;
+        const btn = f.querySelector('button[type="submit"]');
+        status.textContent = 'Subscribing…';
+        status.className = defaultClass;
+        btn.disabled = true;
+        try {
+          const fd = new FormData();
+          fd.append('email', email);
+          fd.append('_subject', 'New Field Notes subscriber');
+          fd.append('_template', 'table');
+          fd.append('_captcha', 'false');
+          fd.append('_source', 'Newsletter band — article page');
+          await fetch('https://formsubmit.co/ajax/hassan@graffitecs.com', {
+            method: 'POST', mode: 'no-cors', body: fd
+          });
+          f.reset();
+          status.textContent = 'Thanks — you’re on the list.';
+          status.className = 'mt-2 text-xs font-medium text-lime';
+          setTimeout(() => { status.textContent = defaultText; status.className = defaultClass; }, 6000);
+        } catch (err) {
+          console.error('Newsletter submit failed:', err);
+          status.textContent = 'Couldn’t subscribe — try again or email hassan@graffitecs.com.';
+          status.className = 'mt-2 text-xs text-red-300';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

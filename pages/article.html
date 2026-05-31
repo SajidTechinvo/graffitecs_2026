@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GBQH12X4MY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-GBQH12X4MY');
+    </script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<title>The boring stack: why we still ship Postgres + Rails in 2026 — Graffitecs</title>
+
+<!--
+     SAMPLE ARTICLE DETAIL PAGE.
+     Every "DATA:" comment below marks a field you'd need on the
+     article record in your CMS / database.
+-->
+
+<!-- DATA: meta.title -->
+<!-- DATA: meta.description -->
+<meta name="description" content="A guided tour through three production systems where we went with boring tech against the client's instinct — and the post-launch numbers two years later." />
+<meta name="keywords" content="boring tech, Postgres, Rails, software architecture, technology choice, production engineering" />
+<meta name="author" content="Graffitecs" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://graffitecs.com/pages/article.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Graffitecs" />
+<meta property="og:title" content="The boring stack: why we still ship Postgres + Rails in 2026" />
+<meta property="og:description" content="Three production systems, two years later. The numbers behind 'boring tech'." />
+<meta property="og:url" content="https://graffitecs.com/pages/article.html" />
+<meta property="og:image" content="https://graffitecs.com/og-default.jpg" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The boring stack: why we still ship Postgres + Rails in 2026" />
+<meta name="twitter:description" content="Three production systems, two years later. The numbers behind 'boring tech'." />
+<meta name="twitter:image" content="https://graffitecs.com/og-default.jpg" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { lime: { DEFAULT: '#A8D94A' }, ink: '#0E0E10', card: '#1A1A1D', mute: '#6B6B70', divider: '#E8E6E0', paper: '#F5F3EE' },
+    fontFamily: { display: ['"Space Grotesk"','system-ui','sans-serif'], body: ['Inter','system-ui','sans-serif'], script: ['Caveat','cursive'], mono: ['"JetBrains Mono"','ui-monospace','monospace'], serif: ['"Source Serif 4"','Georgia','serif'] },
+  }}};
+</script>
+<link rel="stylesheet" href="../src/styles.css" />
+<link rel="stylesheet" href="_shared.css" />
+
+<style>
+  /* ============ ARTICLE-SPECIFIC TYPOGRAPHY ============ */
+  .article-body { font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; line-height: 1.72; color: rgba(14,14,16,.86); }
+  .article-body > p { margin: 0 0 1.4em; }
+  .article-body > p.lead { font-size: 24px; line-height: 1.55; color:#0E0E10; font-weight: 400; margin-bottom: 1.6em; }
+  .article-body > p.lead::first-letter { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 4.4em; float: left; line-height: .9; padding: 8px 14px 0 0; color:#0E0E10; }
+  .article-body h2 { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; color:#0E0E10; margin: 2.4em 0 .7em; scroll-margin-top: 100px; }
+  .article-body h3 { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 21px; line-height: 1.25; color:#0E0E10; margin: 2em 0 .5em; }
+  .article-body a { border-bottom: 2px solid #A8D94A; transition: background-color .2s, color .2s; }
+  .article-body a:hover { background:#A8D94A; color:#0E0E10; }
+  .article-body strong { color:#0E0E10; font-weight:600; }
+  .article-body em { font-style: italic; }
+  .article-body ul, .article-body ol { margin: 0 0 1.4em 1.3em; }
+  .article-body ul li { list-style: disc; margin-bottom: .5em; }
+  .article-body ol li { list-style: decimal; margin-bottom: .55em; padding-left: .25em; }
+  .article-body blockquote.pull {
+    margin: 2em 0; padding: 0 0 0 1.5rem; border-left: 4px solid #A8D94A;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 28px; line-height: 1.25; color:#0E0E10; letter-spacing: -0.01em;
+  }
+  .article-body blockquote.pull cite { display:block; margin-top: .8em; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(14,14,16,.55); font-style: normal; }
+  .article-body figure { margin: 2.2em 0; }
+  .article-body figure figcaption { margin-top: .9em; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: rgba(14,14,16,.55); letter-spacing: .03em; }
+  .article-body pre { background:#0E0E10; color:#F5F3EE; padding: 1.4rem 1.5rem; border-radius: 14px; font-family:'JetBrains Mono', monospace; font-size: 13.5px; line-height: 1.55; overflow-x:auto; margin: 1.8em 0; }
+  .article-body pre .hl-com { color: #6B6B70; }
+  .article-body pre .hl-key { color: #A8D94A; }
+  .article-body pre .hl-str { color: #E8E6E0; }
+  .article-body code:not(pre code) { background: rgba(14,14,16,.06); padding: 1px 6px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: .82em; color:#0E0E10; }
+  .article-body .callout {
+    display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start;
+    background: #fff; border: 1px solid rgba(14,14,16,.08); border-radius: 16px;
+    padding: 1.25rem 1.4rem; margin: 2em 0;
+    font-family: 'Inter', sans-serif; font-size: 15.5px; color: rgba(14,14,16,.78); line-height: 1.6;
+  }
+  .article-body .callout .ico { width: 28px; height: 28px; border-radius: 999px; background:#A8D94A; color:#0E0E10; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk'; font-weight:700; font-size:13px; }
+  .article-body .callout strong { display:block; margin-bottom: .25em; }
+  .article-body table { width:100%; border-collapse: collapse; font-family: 'Inter', sans-serif; font-size: 14px; margin: 1.8em 0; }
+  .article-body table thead th { text-align:left; font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color: rgba(14,14,16,.55); padding: 10px 12px; border-bottom: 1px solid rgba(14,14,16,.18); }
+  .article-body table tbody td { padding: 14px 12px; border-bottom: 1px solid rgba(14,14,16,.08); color:#0E0E10; vertical-align: top; }
+  .article-body table tbody tr:hover { background: rgba(168,217,74,.08); }
+  .article-body table .num { font-family:'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+  /* footnotes */
+  .fn-ref { font-family:'JetBrains Mono', monospace; font-size: .7em; vertical-align: super; padding: 0 2px; color:#0E0E10; border:0; }
+  .fn-ref:hover { background: #A8D94A; }
+
+  /* progress bar */
+  .progress-bar { position: fixed; top:0; left:0; height: 3px; background: #A8D94A; width: 0%; z-index: 60; transition: width .08s linear; }
+
+  /* sticky TOC */
+  .toc-link { display:block; padding: 6px 0 6px 14px; border-left: 2px solid rgba(14,14,16,.1); font-size: 13px; color: rgba(14,14,16,.55); transition: color .2s, border-color .2s; line-height: 1.45; }
+  .toc-link:hover { color:#0E0E10; }
+  .toc-link.is-active { color:#0E0E10; border-left-color:#0E0E10; font-weight: 500; }
+  .toc-link.lvl-3 { padding-left: 26px; font-size: 12.5px; }
+
+  /* author avatar */
+  .avatar { background-color:#E8E6E0; background-image: repeating-linear-gradient(135deg, transparent 0 8px, rgba(14,14,16,0.06) 8px 16px); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk'; font-weight:700; color: rgba(14,14,16,.55); }
+
+  /* share buttons */
+  .share-btn { width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(14,14,16,.15); display:inline-flex; align-items:center; justify-content:center; transition: background .2s, border-color .2s, color .2s; }
+  .share-btn:hover { background:#0E0E10; color:#F5F3EE; border-color:#0E0E10; }
+
+  /* feedback bar */
+  .feedback-btn { padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(14,14,16,.18); font-size: 14px; font-weight: 500; transition: background .2s, color .2s, border-color .2s; }
+  .feedback-btn:hover { background:#0E0E10; color:#F5F3EE; border-color:#0E0E10; }
+  .feedback-btn.is-on { background:#A8D94A; border-color:#A8D94A; color:#0E0E10; }
+
+  /* tag chip */
+  .tag { display:inline-flex; align-items:center; padding: 6px 12px; border-radius: 999px; background: rgba(14,14,16,.06); font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color: rgba(14,14,16,.7); transition: background .2s, color .2s; }
+  .tag:hover { background:#0E0E10; color:#F5F3EE; }
+
+  @media (max-width: 1023px) {
+    .article-body { font-size: 17.5px; }
+    .article-body > p.lead { font-size: 21px; }
+    .article-body > p.lead::first-letter { font-size: 3.6em; }
+    .article-body h2 { font-size: 26px; }
+  }
+</style>
+</head>
+<body class="paper">
+  <!-- DATA: derived — scroll progress -->
+  <!-- ============ Legacy URL redirect ============
+       Old links of the form article.html?slug=<slug> now resolve to
+       static, SEO-friendly pages at pages/insights/<slug>.html.
+       Run BEFORE the rest of the page initialises so we don't render
+       the placeholder template when a slug is present. -->
+  <script>
+    (function () {
+      var SLUG_RE = /^[a-z0-9\-]+$/i;
+      var params = new URLSearchParams(location.search);
+      var slug = params.get('slug');
+      if (slug && SLUG_RE.test(slug)) {
+        location.replace('insights/' + slug + '.html' + location.hash);
+      }
+    })();
+  </script>
+
+  <div id="progress" class="progress-bar"></div>
+
+  <div id="cursor" class="cursor-dot" aria-hidden="true"></div>
+  <div id="header-mount" data-active="insights"></div>
+
+  <main>
+
+    <!-- ============ ARTICLE HEADER ============ -->
+    <article>
+
+      <!-- DATA: breadcrumb derived from category + title -->
+      <section class="pt-32 md:pt-40 pb-10">
+        <div class="max-w-[1100px] mx-auto px-6 md:px-10">
+          <div class="reveal crumb flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-mute font-medium">
+            <a href="../index.html">Graffitecs</a><span>/</span>
+            <a href="insights.html">Insights</a><span>/</span>
+            <a href="insights.html?cat=engineering">Engineering</a><span>/</span>
+            <span class="text-ink">The boring stack</span>
+          </div>
+
+          <!-- DATA: category, read_time_minutes, published_at, updated_at -->
+          <div class="reveal mt-10 flex flex-wrap items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute" data-delay="1">
+            <span class="text-lime font-semibold">Engineering</span>
+            <span>·</span>
+            <span>11 min read</span>
+            <span>·</span>
+            <time datetime="2026-04-28">Published 28 Apr 2026</time>
+            <span>·</span>
+            <time datetime="2026-05-02">Updated 02 May 2026</time>
+          </div>
+
+          <!-- DATA: title -->
+          <h1 class="reveal mt-6 font-display font-bold text-[clamp(2.2rem,5.6vw,4.8rem)] leading-[1] tracking-tight" data-delay="2">
+            The boring stack: why we still ship <span class="font-script text-[0.95em] text-ink/85">Postgres + Rails</span> in 2026.
+          </h1>
+
+          <!-- DATA: standfirst / dek -->
+          <p class="reveal mt-7 max-w-3xl font-display font-medium text-xl md:text-2xl text-ink/75 leading-[1.4]" data-delay="3">
+            A guided tour through three production systems where we went with "boring tech" against the client's instinct — and the post-launch numbers two years later. Hint: pager goes off less.
+          </p>
+
+          <!-- DATA: authors[], reviewers[] -->
+          <div class="reveal mt-10 flex flex-wrap items-center gap-6" data-delay="4">
+            <div class="flex items-center gap-3">
+              <img src="insights/_authors/rania-khalil.svg" alt="Rania Khalil" class="w-12 h-12 rounded-full"/>
+              <div class="text-sm leading-tight">
+                <div class="font-semibold">Rania Khalil</div>
+                <div class="text-mute text-[12.5px]">Principal Engineer · <a href="about.html#team" class="prose-link">bio →</a></div>
+              </div>
+            </div>
+            <div class="text-xs text-mute font-mono uppercase tracking-[0.18em]">
+              with <span class="text-ink">Devansh Rao</span> · reviewed by <span class="text-ink">Tarek Saade</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HERO IMAGE ============ -->
+      <!-- DATA: cover_image, cover_caption, cover_credit -->
+      <section class="pb-12">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+          <figure class="reveal">
+            <div class="aspect-[16/9] rounded-3xl overflow-hidden bg-divider"><img src="insights/vero-ai-pmo-platform/hero.jpg" alt="Cover" class="w-full h-full object-cover"/></div>
+            <figcaption class="mt-3 text-xs font-mono text-mute uppercase tracking-[0.04em] flex items-center gap-3">
+              <span>Photograph · Studio archive, 2025</span>
+              <span class="opacity-50">·</span>
+              <span>Credit: Maya Lindqvist</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ BODY + STICKY TOC ============ -->
+      <section class="pb-20">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-10 grid lg:grid-cols-12 gap-12">
+
+          <!-- LEFT: TOC -->
+          <aside class="hidden lg:block lg:col-span-3">
+            <div class="sticky top-28">
+              <!-- DATA: derived from H2/H3 in body -->
+              <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute mb-4">Contents</div>
+              <nav id="toc" class="space-y-0.5">
+                <a href="#why-now" class="toc-link lvl-2">01 — Why we're still saying this in 2026</a>
+                <a href="#case-1" class="toc-link lvl-2">02 — Case 1: A logistics platform</a>
+                <a href="#case-1-numbers" class="toc-link lvl-3">— The numbers, two years on</a>
+                <a href="#case-2" class="toc-link lvl-2">03 — Case 2: A health insurer</a>
+                <a href="#case-3" class="toc-link lvl-2">04 — Case 3: A consumer fintech</a>
+                <a href="#patterns" class="toc-link lvl-2">05 — Patterns we keep seeing</a>
+                <a href="#exceptions" class="toc-link lvl-2">06 — When we don't pick boring</a>
+                <a href="#takeaways" class="toc-link lvl-2">07 — Takeaways</a>
+              </nav>
+
+              <!-- DATA: project_refs[] — internal cross-link to case studies cited -->
+              <div class="mt-10 pt-6 border-t border-ink/10">
+                <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute mb-3">Cited projects</div>
+                <ul class="space-y-2 text-[13px]">
+                  <li><a href="case-studies.html#routely" class="prose-link">Routely · 2024</a></li>
+                  <li><a href="case-studies.html#caremap" class="prose-link">Caremap · 2023</a></li>
+                  <li><a href="case-studies.html#ledgerly" class="prose-link">Ledgerly · 2024</a></li>
+                </ul>
+              </div>
+
+              <!-- DATA: derived — share counters / actions -->
+              <div class="mt-10 pt-6 border-t border-ink/10">
+                <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute mb-3">Share</div>
+                <div class="flex items-center gap-2">
+                  <button class="share-btn" aria-label="Copy link" data-copy>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07L11 5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07L13 19"/></svg>
+                  </button>
+                  <a href="#" class="share-btn" aria-label="Share on LinkedIn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6 0h3.8v1.6h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.4c0-1.3-.03-3-1.85-3-1.85 0-2.13 1.4-2.13 2.9V21H9V9.5z"/></svg>
+                  </a>
+                  <a href="#" class="share-btn" aria-label="Share on X">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2H21.5l-7.46 8.52L23 22h-6.83l-5.34-6.97L4.7 22H1.44l7.96-9.1L1 2h7l4.83 6.39L18.24 2zm-2.39 18h1.85L7.21 4H5.27l10.58 16z"/></svg>
+                  </a>
+                  <a href="#" class="share-btn" aria-label="Email">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                  </a>
+                </div>
+                <div id="copy-hint" class="mt-2 text-[11px] text-mute font-mono opacity-0 transition-opacity">link copied ✓</div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- RIGHT: BODY -->
+          <!-- DATA: body (rich text / MDX / blocks) -->
+          <div class="lg:col-span-8 lg:col-start-5 article-body" id="article-body">
+
+            <p class="lead">
+              In 2024 a CTO told us, on a kickoff call, that he wanted the new platform built on "anything, as long as it isn't the same Postgres-and-Rails grind every consultancy ships." Two years later, that platform <em>is</em> built on Postgres and Rails, has had two pages in eighteen months, and serves 1.4 million daily orders. This is the story of how we got there — and two more like it.
+            </p>
+
+            <p>
+              We are not a Rails shop, and we are not anti anything. <a href="case-studies.html">Look at our case studies</a> and you'll find a Go service, two Elixir backends, a Rust ingestion pipeline, plenty of Next.js. We pick what fits. The point of this piece is not "use Rails." The point is the <strong>shape of the conversation</strong> we have with founders and CTOs about what to build on, and the question we ask before any technology choice: <em>how much novelty can this team afford to carry on day 547?</em><a href="#fn-1" class="fn-ref">[1]</a>
+            </p>
+
+            <h2 id="why-now">Why we're still saying this in 2026</h2>
+
+            <p>
+              The "boring tech" essay has been making the rounds for over a decade. Why write it again? Because the shape of the temptation has changed. In 2014 you were tempted by Mongo. In 2018 by microservices. In 2022 by serverless. In 2026 the temptation is <strong>building everything around a model</strong> — vector store as your primary database, agent loops as your primary control flow, RAG as your read path. Each of these is sometimes correct. None of them is correct by default, and the cost of being wrong has gone up, not down.
+            </p>
+
+            <blockquote class="pull">
+              "Boring" doesn't mean old. It means the failure modes are known, the hires are abundant, and the on-call story fits on an index card.
+              <cite>— Rania, in our internal arch review template, 2024</cite>
+            </blockquote>
+
+            <h2 id="case-1">Case 1: Routely, a logistics platform</h2>
+
+            <p>
+              Routely came to us with a plan to build an event-sourced backend on a managed Kafka, three Go services, and a CockroachDB primary, "to be ready for scale." Their team was four engineers, none of whom had run any of those in production. We pushed back. Hard.
+            </p>
+
+            <figure>
+              <div class="aspect-[16/9] rounded-2xl overflow-hidden bg-divider"><img src="insights/vero-ai-pmo-platform/diagram.svg" alt="Architecture diagram" class="w-full h-full object-cover"/></div>
+              <figcaption>Fig. 1 — Original proposed architecture (left) vs. shipped architecture (right). Eight moving parts became three.</figcaption>
+            </figure>
+
+            <p>
+              What we shipped instead: one Postgres, one Rails monolith with Sidekiq for the dispatch loop, and a single Go service for the GPS ingest hot path where the Ruby GC was actually a problem. That's it. Three things to monitor. One database to back up. One deploy pipeline.
+            </p>
+
+            <h3 id="case-1-numbers">The numbers, two years on</h3>
+
+            <!-- DATA: tables / data blocks rendered as structured content -->
+            <table>
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Original plan (forecast)</th>
+                  <th>Shipped (actual, 24 mo)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Time to first prod deploy</td>
+                  <td class="num">14 weeks</td>
+                  <td class="num">5 weeks</td>
+                </tr>
+                <tr>
+                  <td>Pager-outs / quarter</td>
+                  <td class="num">~12 (estimated)</td>
+                  <td class="num">2</td>
+                </tr>
+                <tr>
+                  <td>p95 dispatch latency</td>
+                  <td class="num">&lt;200 ms (target)</td>
+                  <td class="num">84 ms</td>
+                </tr>
+                <tr>
+                  <td>Monthly infra spend</td>
+                  <td class="num">$18,400 (proj.)</td>
+                  <td class="num">$3,200</td>
+                </tr>
+                <tr>
+                  <td>Daily orders served</td>
+                  <td class="num">—</td>
+                  <td class="num">1.4M</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p>
+              The infra-spend gap is the one most teams don't believe until they live through it. <code>db.t4g.large</code> with a read replica costs less in a month than two engineers cost in a day.
+            </p>
+
+            <div class="callout">
+              <div class="ico">!</div>
+              <div>
+                <strong>A note on survivorship.</strong>
+                We're not claiming Postgres scales infinitely. We're claiming that almost no early-stage product needs the scale they're worried about, and the engineers solving for it are taxing the engineers solving for users. Buy that headroom from RDS, not from architecture diagrams.
+              </div>
+            </div>
+
+            <p>
+              For the GPS hot path we did need to step out of Ruby. Here's the sketch of what the Go ingest looks like, more or less:
+            </p>
+
+            <pre><span class="hl-com">// internal/ingest/buffer.go — the entire dispatch hot path</span>
+<span class="hl-key">func</span> (b *Buffer) Push(p Ping) {
+    b.mu.Lock()
+    <span class="hl-key">defer</span> b.mu.Unlock()
+    b.batch = <span class="hl-key">append</span>(b.batch, p)
+    <span class="hl-key">if</span> <span class="hl-key">len</span>(b.batch) >= flushAt || time.Since(b.last) > flushEvery {
+        <span class="hl-key">go</span> b.flushToPG(b.batch) <span class="hl-com">// COPY into pings_ingest</span>
+        b.batch = <span class="hl-key">nil</span>
+        b.last  = time.Now()
+    }
+}</pre>
+
+            <p>
+              Forty lines of Go, batching into a Postgres <code>COPY</code>. No Kafka. No CDC pipeline. No three-tier event spine. The "boring" version of the hot path runs at 35k pings/sec on a single instance and we sleep at night.
+            </p>
+
+            <h2 id="case-2">Case 2: Caremap, a regional health insurer</h2>
+
+            <p>
+              Caremap's situation was the opposite: a client with the budget for any architecture they wanted, and an explicit ask for "AI-native." Their first slide had nine boxes labelled <em>orchestrator, planner, retriever, evaluator, guardrail, ...</em> We replaced eight of those nine boxes with one Postgres table and a hundred lines of plain SQL. The ninth — actual structured extraction from claim PDFs — is the only place a model lives. <a href="#fn-2" class="fn-ref">[2]</a>
+            </p>
+
+            <p>The thing that surprised the client most wasn't the cost savings. It was the audit story:</p>
+
+            <ol>
+              <li>Every decision has a row in <code>determinations</code> with the input and output.</li>
+              <li>Every retrieval has a row in <code>queries</code> with the SQL, the row IDs hit, and the elapsed time.</li>
+              <li>A regulator can re-run any month in twenty minutes against a snapshot.</li>
+            </ol>
+
+            <p>You can do all three in a vector-store-native architecture too. It's just a lot more work.</p>
+
+            <h2 id="case-3">Case 3: Ledgerly, a consumer fintech</h2>
+
+            <p>
+              The shortest of the three: Ledgerly wanted to launch in eight weeks. We shipped in nine. The interesting choice wasn't Rails; it was <strong>not</strong> introducing an event bus we didn't yet have a use for. Eighteen months later they have one — they introduced it the day they had three subscribers to the first event. Not before.
+            </p>
+
+            <h2 id="patterns">Patterns we keep seeing</h2>
+
+            <p>Across these three (and the rest of our 2024–2026 engagements), the same shape keeps recurring. We've started phrasing the rule as four prompts the architecture has to answer in plain English:</p>
+
+            <ul>
+              <li><strong>Who runs this at 3 a.m.?</strong> If the answer is "we'd page the consultancy," your stack is too clever.</li>
+              <li><strong>What's the smallest thing that could break it?</strong> If the answer involves three teams and a config map, you've coupled the wrong way.</li>
+              <li><strong>How does a new hire ship their first PR?</strong> If it takes a week, your tooling is the product, not the product.</li>
+              <li><strong>What does day 547 look like?</strong> Not launch day. The Tuesday eighteen months in when the founder has gone, the team has changed, and the product still has to ship a feature.</li>
+            </ul>
+
+            <h2 id="exceptions">When we don't pick boring</h2>
+
+            <p>
+              The honest part. We did pick Elixir for a real-time collaboration product, because the BEAM's actor model genuinely paid for its learning cost. We did pick Rust for a high-throughput ad bidder, because microsecond latency was the product. We did pick a vector store for a legal research tool, because the read pattern actually was nearest-neighbour over millions of un-schema'd documents.
+            </p>
+
+            <p>The difference each time was that <em>the novelty was load-bearing.</em> If you can take it out and the product still works, take it out.</p>
+
+            <h2 id="takeaways">Takeaways</h2>
+
+            <ol>
+              <li>Default to one database. Add the second only when a query you actually run can't be made fast in the first.</li>
+              <li>Default to one language on the server. Add the second only when a profiler points at a real wall.</li>
+              <li>Default to one deploy. Add the second only when two teams genuinely can't ship in the same one.</li>
+              <li>Write the on-call runbook on day one. If you can't, the architecture is wrong.</li>
+            </ol>
+
+            <p>None of this is new. It just keeps being right.</p>
+
+            <!-- DATA: footnotes[] -->
+            <hr class="mt-16 mb-8 border-ink/15"/>
+            <div class="font-mono text-[12.5px] leading-[1.7] text-ink/60 space-y-2" id="footnotes">
+              <div id="fn-1"><span class="text-ink">[1]</span> "Day 547" is a phrase we stole from a former colleague at Stripe. It means: a year and a half after launch, when nobody on the team wrote the original code.</div>
+              <div id="fn-2"><span class="text-ink">[2]</span> The PDF extraction itself is a fine-tuned Donut model running on a single GPU. We'll write that one up separately.</div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE FOOTER ============ -->
+      <section class="pb-20 pt-2">
+        <div class="max-w-[1100px] mx-auto px-6 md:px-10">
+
+          <!-- DATA: tags[] -->
+          <div class="reveal">
+            <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute mb-3">Tagged</div>
+            <div class="flex flex-wrap gap-2">
+              <a href="insights.html?tag=postgres" class="tag">Postgres</a>
+              <a href="insights.html?tag=rails" class="tag">Rails</a>
+              <a href="insights.html?tag=architecture" class="tag">Architecture</a>
+              <a href="insights.html?tag=boring-tech" class="tag">Boring Tech</a>
+              <a href="insights.html?tag=fintech" class="tag">Fintech</a>
+              <a href="insights.html?tag=logistics" class="tag">Logistics</a>
+              <a href="insights.html?tag=postmortem" class="tag">Post-launch</a>
+            </div>
+          </div>
+
+          <!-- DATA: derived — feedback / engagement -->
+          <div class="reveal mt-12 pt-10 border-t border-ink/10 grid md:grid-cols-2 gap-8 items-center" data-delay="1">
+            <div>
+              <div class="font-display font-semibold text-2xl">Was this useful?</div>
+              <div class="text-mute text-sm mt-1">Goes to Rania directly. We read every reply.</div>
+            </div>
+            <div class="flex flex-wrap gap-3 md:justify-end" data-feedback>
+              <button class="feedback-btn" data-val="yes">Yes, helpful</button>
+              <button class="feedback-btn" data-val="meh">Sort of</button>
+              <button class="feedback-btn" data-val="no">Not really</button>
+              <a href="mailto:rania@graffitecs.studio?subject=Re%3A%20The%20boring%20stack" class="feedback-btn">Reply by email →</a>
+            </div>
+          </div>
+
+          <!-- DATA: author bio (full) -->
+          <div class="reveal mt-14 pt-10 border-t border-ink/10 grid md:grid-cols-[120px_1fr_auto] gap-6 items-start" data-delay="2">
+            <img src="insights/_authors/rania-khalil.svg" alt="Rania Khalil" class="w-[120px] h-[120px] rounded-full"/>
+            <div>
+              <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute">Written by</div>
+              <div class="mt-1 font-display font-bold text-2xl">Rania Khalil</div>
+              <div class="text-mute text-[14px] mt-1">Principal Engineer · Joined Graffitecs 2019</div>
+              <p class="mt-3 text-[15px] text-ink/80 leading-relaxed max-w-xl">Rania leads our backend practice. Before Graffitecs she ran platform at a logistics unicorn and built infra at two YC companies. She is, against her will, the person you should talk to about Postgres replication.</p>
+              <div class="mt-4 flex gap-2 text-[13px]">
+                <a href="insights.html?author=rania" class="prose-link">All posts →</a>
+                <span class="text-mute">·</span>
+                <a href="about.html#team" class="prose-link">Bio →</a>
+                <span class="text-mute">·</span>
+                <a href="https://example.com" class="prose-link">Mastodon</a>
+              </div>
+            </div>
+            <a href="contact.html" class="hidden md:inline-flex shrink-0 items-center gap-2 bg-ink text-paper rounded-full pl-5 pr-2 py-2 text-[13.5px] font-medium">
+              Work with Rania
+              <span class="w-7 h-7 rounded-full bg-lime text-ink flex items-center justify-center"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 10 L10 2 M10 2 H4 M10 2 V8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- ============ RELATED ARTICLES ============ -->
+    <!-- DATA: related[] — usually pulled by tag overlap or hand-picked -->
+    <section class="py-20 border-t border-ink/10">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="reveal flex items-end justify-between gap-6 mb-12">
+          <div>
+            <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute">Read next</div>
+            <h2 class="mt-3 font-display font-bold text-3xl md:text-4xl tracking-tight">More from the engineering team</h2>
+          </div>
+          <a href="insights.html" class="hidden md:inline-flex items-center gap-2 text-sm font-semibold border-b-2 border-ink pb-1">All insights →</a>
+        </div>
+        <div class="grid md:grid-cols-3 gap-x-8 gap-y-12">
+          <a href="article.html" class="reveal insight-card group">
+            <div class="overflow-hidden rounded-2xl bg-divider"><div class="aspect-[5/4] overflow-hidden"><img src="insights/multi-tenant-postgres/card.jpg" alt="Multi-tenant Postgres" class="w-full h-full object-cover"/></div></div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>Engineering</span><span>·</span><span>11 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">Multi-tenant SaaS on Postgres: patterns that survive.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">A play-by-play of a tricky Postgres migration we ran for a fintech client over a 19-day window.</p>
+            <div class="mt-4 text-xs text-mute">Kenji Aoyama · 18 Mar 2026</div>
+          </a>
+          <a href="article.html?slug=realtime-coediting-under-500ms" class="reveal insight-card group" data-delay="1">
+            <div class="overflow-hidden rounded-2xl bg-divider"><div class="aspect-[5/4] overflow-hidden"><img src="insights/realtime-coediting-under-500ms/card.jpg" alt="Real-time coediting" class="w-full h-full object-cover"/></div></div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>Engineering</span><span>·</span><span>10 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">Real-time co-editing under 500ms.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">A one-page SLO template we attach to every contract. Three numbers, no jargon.</p>
+            <div class="mt-4 text-xs text-mute">Devansh Rao · 24 Jan 2026</div>
+          </a>
+          <a href="article.html" class="reveal insight-card group" data-delay="2">
+            <div class="overflow-hidden rounded-2xl bg-divider"><div class="aspect-[5/4] overflow-hidden"><img src="insights/llm-evals-in-ci/card.jpg" alt="LLM evals in CI" class="w-full h-full object-cover"/></div></div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>AI</span><span>·</span><span>9 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">Evals or it didn't happen.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">How we run regression evals for LLM features in CI, and why it matters more than the model you pick.</p>
+            <div class="mt-4 text-xs text-mute">Tarek Saade · 06 Feb 2026</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEWSLETTER CTA ============ -->
+    <section class="py-20 md:py-28 band">
+      <div class="max-w-[1100px] mx-auto px-6 md:px-10 reveal grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7">
+          <div class="font-mono text-[11px] tracking-[0.22em] uppercase text-paper/55">Field Notes · monthly</div>
+          <h2 class="mt-4 font-display font-bold text-4xl md:text-5xl tracking-tight leading-[0.95]">Get the long-reads in your inbox.</h2>
+          <p class="mt-5 text-paper/70 max-w-lg">Once a month, the new essays plus a few links worth reading. We don't sell or bundle. <a href="field-notes.html" class="underline decoration-lime decoration-2 underline-offset-4">See past issues →</a></p>
+        </div>
+        <div class="lg:col-span-5">
+          <form id="art-newsletter" class="max-w-md" novalidate>
+            <div class="flex items-center gap-2 border-b-2 border-paper pb-2">
+              <input required name="email" type="email" placeholder="you@company.com" class="flex-1 bg-transparent outline-none placeholder:text-paper/40 text-paper text-[15px] py-1"/>
+              <button type="submit" class="inline-flex items-center gap-2 text-sm font-semibold text-paper">Subscribe
+                <span class="inline-block w-8 h-8 rounded-full bg-lime text-ink flex items-center justify-center">
+                  <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6 H10 M6 2 L10 6 L6 10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+            </div>
+            <div id="art-newsletter-status" class="mt-2 text-xs text-paper/55">Unsub in one click. Never a sales email.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-mount"></div>
+  <script src="_header.js"></script>
+  <script src="_footer.js"></script>
+  <script src="_partials.js"></script>
+
+  <script>
+    // Reading progress bar
+    (function () {
+      const bar = document.getElementById('progress');
+      const body = document.getElementById('article-body');
+      if (!bar || !body) return;
+      const update = () => {
+        const r = body.getBoundingClientRect();
+        const total = r.height - window.innerHeight + r.top + window.scrollY;
+        const start = r.top + window.scrollY - 80;
+        const p = Math.max(0, Math.min(1, (window.scrollY - start) / Math.max(1, total - start)));
+        bar.style.width = (p * 100).toFixed(2) + '%';
+      };
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+    })();
+
+    // TOC active section
+    (function () {
+      const links = document.querySelectorAll('#toc .toc-link');
+      if (!links.length) return;
+      const map = new Map();
+      links.forEach(l => {
+        const id = l.getAttribute('href').slice(1);
+        const target = document.getElementById(id);
+        if (target) map.set(target, l);
+      });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          const link = map.get(e.target);
+          if (!link) return;
+          if (e.isIntersecting) {
+            links.forEach(l => l.classList.remove('is-active'));
+            link.classList.add('is-active');
+          }
+        });
+      }, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
+      map.forEach((_, target) => io.observe(target));
+    })();
+
+    // Copy link
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(location.href); } catch(_) {}
+        const hint = document.getElementById('copy-hint');
+        if (hint) { hint.style.opacity = '1'; setTimeout(() => hint.style.opacity = '0', 1800); }
+      });
+    });
+
+    // Feedback buttons
+    document.querySelectorAll('[data-feedback]').forEach(group => {
+      group.querySelectorAll('button.feedback-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          group.querySelectorAll('button.feedback-btn').forEach(x => x.classList.remove('is-on'));
+          b.classList.add('is-on');
+          b.textContent = b.dataset.val === 'yes' ? 'Thanks ✓' : b.dataset.val === 'meh' ? 'Noted ✓' : 'Got it ✓';
+        });
+      });
+    });
+
+    /* ============ ARTICLE BAND NEWSLETTER → FormSubmit ============ */
+    (function () {
+      const f = document.getElementById('art-newsletter');
+      const status = document.getElementById('art-newsletter-status');
+      if (!f || !status) return;
+      const defaultText = 'Unsub in one click. Never a sales email.';
+      const defaultClass = 'mt-2 text-xs text-paper/55';
+      f.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = f.elements.email.value.trim();
+        if (!email) return;
+        const btn = f.querySelector('button[type="submit"]');
+        status.textContent = 'Subscribing…';
+        status.className = defaultClass;
+        btn.disabled = true;
+        try {
+          const fd = new FormData();
+          fd.append('email', email);
+          fd.append('_subject', 'New Field Notes subscriber');
+          fd.append('_template', 'table');
+          fd.append('_captcha', 'false');
+          fd.append('_source', 'Newsletter band — article page');
+          await fetch('https://formsubmit.co/ajax/hassan@graffitecs.com', {
+            method: 'POST', mode: 'no-cors', body: fd
+          });
+          f.reset();
+          status.textContent = 'Thanks — you’re on the list.';
+          status.className = 'mt-2 text-xs font-medium text-lime';
+          setTimeout(() => { status.textContent = defaultText; status.className = defaultClass; }, 6000);
+        } catch (err) {
+          console.error('Newsletter submit failed:', err);
+          status.textContent = 'Couldn’t subscribe — try again or email hassan@graffitecs.com.';
+          status.className = 'mt-2 text-xs text-red-300';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

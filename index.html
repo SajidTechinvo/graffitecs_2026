@@ -1,0 +1,1573 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GBQH12X4MY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-GBQH12X4MY');
+    </script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<title>Graffitecs — Custom software, AI products & DocEngine | Dubai software studio</title>
+<meta name="description" content="A 31-person Dubai software studio building custom web, mobile and AI products for founders and product teams. Makers of DocEngine and Vero PMO." />
+<meta name="keywords" content="software studio Dubai, custom software development, AI development, mobile app development, web application development, DocEngine, Vero PMO, agentic AI, product strategy, UI UX design" />
+<meta name="author" content="Graffitecs" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://graffitecs.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Graffitecs" />
+<meta property="og:title" content="Graffitecs — Custom software, AI products & DocEngine" />
+<meta property="og:description" content="A 31-person Dubai software studio building custom web, mobile and AI products. Makers of DocEngine and Vero PMO." />
+<meta property="og:url" content="https://graffitecs.com/" />
+<meta property="og:image" content="https://graffitecs.com/og-default.jpg" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Graffitecs — Custom software, AI products & DocEngine" />
+<meta name="twitter:description" content="Dubai software studio building custom web, mobile and AI products. Makers of DocEngine and Vero PMO." />
+<meta name="twitter:image" content="https://graffitecs.com/og-default.jpg" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Graffitecs",
+  "url": "https://graffitecs.com/",
+  "description": "Custom software, AI products and developer tools — built by a small Dubai studio.",
+  "publisher": {
+  "@type": "Organization",
+  "name": "Graffitecs",
+  "url": "https://graffitecs.com/",
+  "logo": "https://graffitecs.com/favicon.svg",
+  "description": "A Dubai-based software studio building custom web apps, AI products and developer tools for enterprises across the GCC.",
+  "foundingDate": "2017",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Dubai",
+    "addressRegion": "DMCC",
+    "addressCountry": "AE"
+  },
+  "sameAs": [
+    "https://linkedin.com/company/graffitecs",
+    "https://github.com/graffitecs"
+  ]
+},
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://graffitecs.com/pages/insights.html?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Graffitecs",
+  "url": "https://graffitecs.com/",
+  "logo": "https://graffitecs.com/favicon.svg",
+  "description": "A Dubai-based software studio building custom web apps, AI products and developer tools for enterprises across the GCC.",
+  "foundingDate": "2017",
+  "founders": [
+    { "@type": "Person", "name": "Hassan Tariq" }
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Dubai",
+    "addressRegion": "DMCC",
+    "addressCountry": "AE"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "email": "hello@graffitecs.com",
+    "areaServed": ["AE","SA","BH","KW","QA","OM"],
+    "availableLanguage": ["en","ar"]
+  },
+  "sameAs": [
+    "https://linkedin.com/company/graffitecs",
+    "https://github.com/graffitecs"
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          lime: { DEFAULT: '#A8D94A', 500: '#A8D94A', 600: '#95c83a' },
+          ink: '#0E0E10',
+          card: '#1A1A1D',
+          mute: '#6B6B70',
+          divider: '#E8E6E0',
+          paper: '#F5F3EE',
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+          body: ['Inter', 'system-ui', 'sans-serif'],
+          script: ['Caveat', 'cursive'],
+        },
+      },
+    },
+  };
+</script>
+<link rel="stylesheet" href="src/styles.css" />
+</head>
+<body class="paper">
+  <div id="cursor" class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- ========== NAV ========== -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-6 bg-transparent">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 flex items-center justify-between gap-6">
+      <a href="#top" class="inline-flex items-center gap-2 select-none" aria-label="Graffitecs home">
+        <svg width="150" height="38" viewBox="0 0 180 46" aria-hidden="true">
+          <path d="M6 34 C 40 26, 100 44, 172 28" stroke="#A8D94A" stroke-width="10" stroke-linecap="round" fill="none" opacity=".95"/>
+          <text x="6" y="30" font-family="Caveat, cursive" font-weight="700" font-size="34" fill="#0E0E10" style="letter-spacing:-0.5px">Graffitecs</text>
+        </svg>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1 text-[13.5px] font-medium">
+        <a href="#services" class="relative px-4 py-2 text-ink/80 hover:text-ink transition-colors group"><span>Services</span><span class="nav-underline"></span></a>
+        <a href="#work" class="relative px-4 py-2 text-ink/80 hover:text-ink transition-colors group"><span>Work</span><span class="nav-underline"></span></a>
+        <a href="#process" class="relative px-4 py-2 text-ink/80 hover:text-ink transition-colors group"><span>Process</span><span class="nav-underline"></span></a>
+        <a href="#why" class="relative px-4 py-2 text-ink/80 hover:text-ink transition-colors group"><span>About</span><span class="nav-underline"></span></a>
+        <a href="pages/insights.html" class="relative px-4 py-2 text-ink/80 hover:text-ink transition-colors group"><span>Insights</span><span class="nav-underline"></span></a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <span class="magnet" data-magnet>
+          <a href="#contact" data-action="open-brief" class="hidden md:inline-flex group relative items-center gap-2 bg-ink text-paper rounded-full pl-5 pr-2 py-2 text-[13.5px] font-medium overflow-hidden whitespace-nowrap">
+            <span class="relative z-10 transition-colors group-hover:text-ink whitespace-nowrap">Start a Project</span>
+            <span class="relative z-10 w-7 h-7 rounded-full bg-lime text-ink flex items-center justify-center transition-transform group-hover:rotate-45">
+              <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 10 L10 2 M10 2 H4 M10 2 V8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+            </span>
+            <span class="absolute inset-0 bg-lime scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500"></span>
+          </a>
+        </span>
+        <button id="menu-open" aria-label="Open menu" class="lg:hidden w-11 h-11 rounded-full bg-ink text-paper flex items-center justify-center">
+          <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1 H18 M0 7 H18 M0 13 H12" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile overlay -->
+  <div id="overlay" class="overlay fixed inset-0 z-[60] bg-ink text-paper flex flex-col">
+    <div class="flex items-center justify-between px-6 py-5 border-b border-white/10">
+      <a href="#top" class="inline-flex items-center gap-2 select-none" aria-label="Graffitecs home">
+        <svg width="150" height="38" viewBox="0 0 180 46" aria-hidden="true">
+          <path d="M6 34 C 40 26, 100 44, 172 28" stroke="#A8D94A" stroke-width="10" stroke-linecap="round" fill="none" opacity=".95"/>
+          <text x="6" y="30" font-family="Caveat, cursive" font-weight="700" font-size="34" fill="#F5F3EE" style="letter-spacing:-0.5px">Graffitecs</text>
+        </svg>
+      </a>
+      <button id="menu-close" aria-label="Close menu" class="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center">
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1 L13 13 M13 1 L1 13" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+    </div>
+    <nav class="flex-1 px-6 py-10 flex flex-col gap-4" id="mobile-links">
+      <a href="#services" class="font-display text-5xl sm:text-6xl tracking-tight hover:text-lime transition-colors"><span class="text-mute text-base align-top mr-3">01</span>Services</a>
+      <a href="#work" class="font-display text-5xl sm:text-6xl tracking-tight hover:text-lime transition-colors"><span class="text-mute text-base align-top mr-3">02</span>Work</a>
+      <a href="#process" class="font-display text-5xl sm:text-6xl tracking-tight hover:text-lime transition-colors"><span class="text-mute text-base align-top mr-3">03</span>Process</a>
+      <a href="#why" class="font-display text-5xl sm:text-6xl tracking-tight hover:text-lime transition-colors"><span class="text-mute text-base align-top mr-3">04</span>About</a>
+      <a href="pages/insights.html" class="font-display text-5xl sm:text-6xl tracking-tight hover:text-lime transition-colors"><span class="text-mute text-base align-top mr-3">05</span>Insights</a>
+    </nav>
+    <div class="px-6 py-8 border-t border-white/10 flex items-center justify-between">
+      <a href="mailto:hassan@graffitecs.com" class="text-paper/80 text-sm">hassan@graffitecs.com</a>
+      <a href="#contact" data-action="open-brief" class="inline-flex items-center gap-2 bg-lime text-ink rounded-full px-5 py-3 text-sm font-semibold">Start a Project →</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ========== HERO ========== -->
+    <section id="top" class="relative min-h-[100svh] pt-32 md:pt-40 pb-20 overflow-hidden">
+      <div aria-hidden="true" class="absolute inset-0 pointer-events-none">
+        <div class="absolute -right-40 -top-20 w-[560px] h-[560px] blob" style="background: radial-gradient(closest-side, #A8D94A 0%, rgba(168,217,74,.35) 55%, transparent 75%); filter:blur(6px); opacity:.55"></div>
+        <div class="absolute right-[18%] top-[38%] w-28 h-28 bg-ink float1" style="border-radius: 28% 72% 54% 46% / 46% 44% 56% 54%"></div>
+        <div class="absolute right-[8%] top-[22%] w-10 h-10 rotate-12 border-2 border-ink float2"></div>
+        <div class="absolute right-[28%] top-[62%] w-16 h-16 rounded-full border-[6px] border-ink float3"></div>
+        <div class="absolute right-[4%] top-[66%] w-6 h-6 bg-lime float2 rounded-full"></div>
+        <svg class="absolute inset-0 w-full h-full opacity-[0.06]" aria-hidden="true">
+          <defs><pattern id="g" width="52" height="52" patternUnits="userSpaceOnUse"><path d="M52 0H0V52" fill="none" stroke="#0E0E10" stroke-width="1"/></pattern></defs>
+          <rect width="100%" height="100%" fill="url(#g)"/>
+        </svg>
+      </div>
+
+      <div class="relative max-w-[1400px] mx-auto px-6 md:px-10 grid lg:grid-cols-12 gap-10 items-end">
+        <div class="lg:col-span-9">
+          <div class="reveal">
+            <div class="flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium">
+              <span class="h-px w-8 bg-ink/30"></span>Software house · Est. 2017
+            </div>
+          </div>
+          <h1 class="reveal mt-8 font-display font-bold text-[clamp(2.6rem,8vw,7.5rem)] leading-[0.95] tracking-tight" data-delay="1">
+            We build software<br/>
+            that
+            <span class="relative inline-block">
+              <span class="relative z-10">punches</span>
+              <svg class="swoosh absolute left-0 -bottom-3 w-full" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true">
+                <path class="swoosh-path" d="M10 28 C 120 10, 260 38, 400 18 S 570 14, 592 24" stroke="#A8D94A" stroke-width="14" stroke-linecap="round" fill="none"/>
+              </svg>
+            </span>
+            above<br/>its weight.
+          </h1>
+          <p class="reveal mt-8 max-w-[52ch] text-lg md:text-xl text-ink/70 leading-relaxed" data-delay="2">
+            Graffitecs is a small, loud studio of engineers and designers shipping enterprise-grade web, mobile and AI products for teams that refuse to look like everyone else.
+          </p>
+          <div class="reveal mt-10 flex flex-wrap items-center gap-4" data-delay="3">
+            <span class="magnet" data-magnet data-strength="22">
+              <a href="#contact" data-action="open-brief" class="group relative inline-flex items-center gap-3 bg-ink text-paper rounded-full pl-6 pr-2 py-2.5 text-[15px] font-medium overflow-hidden">
+                <span class="relative z-10 transition-colors group-hover:text-ink">Start a project</span>
+                <span class="relative z-10 w-9 h-9 rounded-full bg-lime text-ink flex items-center justify-center transition-transform group-hover:rotate-45">
+                  <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 12 L12 2 M12 2 H5 M12 2 V9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+                </span>
+                <span class="absolute inset-0 bg-lime scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500"></span>
+              </a>
+            </span>
+            <span class="magnet" data-magnet data-strength="14">
+              <a href="#work" class="inline-flex items-center gap-2 px-5 py-3 text-[15px] font-medium border border-ink/20 rounded-full hover:border-ink transition-colors">
+                <span class="w-2 h-2 rounded-full bg-lime"></span>See recent work
+              </a>
+            </span>
+          </div>
+        </div>
+        <div class="lg:col-span-3 flex lg:justify-end">
+          <div class="reveal max-w-xs" data-delay="4">
+            <div class="font-script text-4xl text-ink/90 leading-none -rotate-2">hi, we're<br/>graffitecs —</div>
+            <p class="mt-4 text-sm text-mute">Remote-first, HQ in Dubai. Partnering with founders, product teams and late-stage scale-ups across 14 countries.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative max-w-[1400px] mx-auto px-6 md:px-10 mt-20">
+        <div class="reveal flex flex-col md:flex-row md:items-center gap-6 pt-8 border-t border-ink/10">
+          <div class="text-xs tracking-[0.22em] uppercase text-mute font-medium whitespace-nowrap">Trusted by 40+ teams</div>
+          <div class="flex flex-wrap items-center gap-x-10 gap-y-4 text-ink/60">
+            <span class="font-display text-lg tracking-wider">FEBC GROUP</span>
+            <span class="font-display text-lg tracking-wider">THE RUGBY FACTORY</span>
+            <span class="font-display text-lg tracking-wider">TECHINVO</span>
+            <span class="font-display text-lg tracking-wider">EIGHTY6.SHOP</span>
+            <span class="font-display text-lg tracking-wider">BIG PICTURE GROUP</span>
+            <span class="font-display text-lg tracking-wider">COLLAB P</span>
+          </div>
+        </div>
+      </div>
+      <div class="absolute left-6 md:left-10 bottom-6 hidden md:flex items-center gap-3 text-xs tracking-[0.22em] uppercase text-mute">
+        <span class="w-10 h-px bg-ink/30"></span>Scroll
+      </div>
+    </section>
+
+    <!-- ========== MARQUEE ========== -->
+    <div class="band py-5 overflow-hidden border-y border-white/10">
+      <div class="marquee-track flex w-max" id="marquee"></div>
+    </div>
+
+    <!-- ========== SERVICES ========== -->
+    <section id="services" class="relative py-28 md:py-36">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="grid md:grid-cols-12 gap-8 items-end mb-14">
+          <div class="md:col-span-5">
+            <div class="reveal"><div class="flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium"><span class="h-px w-8 bg-ink/30"></span>What we do</div></div>
+            <h2 class="reveal mt-5 font-display text-5xl md:text-7xl font-bold leading-[0.95] tracking-tight" data-delay="1">
+              Six disciplines,<br/>
+              <span class="relative inline-block">one studio.
+                <svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10 C 80 2, 180 14, 296 6" stroke="#A8D94A" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+              </span>
+            </h2>
+          </div>
+          <div class="md:col-span-5 md:col-start-8">
+            <p class="reveal text-lg text-ink/70 leading-relaxed" data-delay="2">We staff small, senior pods that own the outcome end-to-end. No handoffs, no account managers, no 40-page decks — just people who've shipped this before, shipping it again.</p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5" id="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- ========== WORK ========== -->
+    <section id="work" class="relative py-28 md:py-36 bg-paper">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
+          <div>
+            <div class="reveal"><div class="flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium"><span class="h-px w-8 bg-ink/30"></span>Selected work · 2024—2026</div></div>
+            <h2 class="reveal mt-5 font-display text-5xl md:text-7xl font-bold leading-[0.95]" data-delay="1">Recent receipts.</h2>
+          </div>
+          <span class="magnet" data-magnet>
+            <a href="pages/case-studies.html" class="reveal inline-flex items-center gap-3 px-5 py-3 rounded-full border border-ink/20 hover:border-ink transition-colors text-sm font-medium" data-delay="2">Full archive <span>↗</span></a>
+          </span>
+        </div>
+        <div class="grid md:grid-cols-12 gap-6" id="work-grid"></div>
+      </div>
+    </section>
+
+    <!-- ========== PROCESS ========== -->
+    <section id="process" class="relative py-28 md:py-36 bg-ink text-paper overflow-hidden">
+      <div class="grain absolute inset-0 opacity-30"></div>
+      <div class="relative max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="grid md:grid-cols-12 gap-8 items-end mb-16">
+          <div class="md:col-span-6">
+            <div class="reveal"><div class="flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-paper/60 font-medium"><span class="h-px w-8 bg-paper/30"></span>How we work</div></div>
+            <h2 class="reveal mt-5 font-display text-5xl md:text-7xl font-bold leading-[0.95]" data-delay="1">From kickoff to <span class="font-script text-lime font-normal">scale</span> —<br/>the Graffitecs way.</h2>
+          </div>
+          <div class="md:col-span-5 md:col-start-8">
+            <p class="reveal text-paper/70 text-lg leading-relaxed" data-delay="2">One continuous motion. No handoff between "discovery" and "delivery" — same team, same Slack channel, same people who sketched it are shipping it.</p>
+          </div>
+        </div>
+
+        <div class="relative">
+          <svg id="proc-line-svg" class="absolute left-0 right-0 top-[52px] w-full h-10 hidden lg:block" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+            <path class="proc-line" d="M40 20 C 300 -10, 600 50, 900 15 S 1150 30, 1180 20" stroke="#A8D94A" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+          <ol class="grid lg:grid-cols-5 gap-6 lg:gap-4 relative" id="process-steps"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== WHY ========== -->
+    <section id="why" class="relative py-28 md:py-36 bg-paper">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10 grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7">
+          <div class="reveal"><div class="flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium"><span class="h-px w-8 bg-ink/30"></span>Why Graffitecs</div></div>
+          <h2 class="reveal mt-5 font-display text-5xl md:text-7xl font-bold leading-[0.95] tracking-tight" data-delay="1">
+            We're the
+            <span class="relative inline-block">opinionated<svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 8 C 120 -2, 260 14, 396 4" stroke="#A8D94A" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span>
+            partner<br/>you actually wanted.
+          </h2>
+          <p class="reveal mt-8 max-w-[54ch] text-lg text-ink/70 leading-relaxed" data-delay="2">We don't do staff-augmentation. We don't do three-month discovery. We take the smallest possible bet that proves the hardest thing, ship it to production, and argue with you about it in review. If you want polite yes-people, there are a thousand agencies for that.</p>
+
+          <div class="reveal mt-12 grid grid-cols-2 md:grid-cols-4 gap-6" data-delay="3" id="stats-grid"></div>
+
+          <div class="reveal mt-12 flex flex-wrap gap-3" data-delay="4" id="perks"></div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="reveal pt-10 space-y-4" data-delay="1">
+              <!-- STUDIO — lime bg, isometric workspace surface -->
+              <div class="relative rounded-2xl overflow-hidden" style="background:#A8D94A">
+                <div class="aspect-[4/5] relative">
+                  <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice" viewBox="0 0 200 250" aria-hidden="true">
+                    <defs>
+                      <pattern id="studioGrid" width="10" height="10" patternUnits="userSpaceOnUse">
+                        <path d="M0 10 L10 10 M10 0 L10 10" stroke="#0E0E10" stroke-width="0.4" opacity="0.18" fill="none"/>
+                      </pattern>
+                    </defs>
+                    <rect width="200" height="250" fill="url(#studioGrid)"/>
+                    <!-- monitor -->
+                    <rect x="42" y="60" width="116" height="78" rx="4" fill="#0E0E10"/>
+                    <rect x="48" y="66" width="104" height="60" rx="1" fill="#A8D94A"/>
+                    <rect x="54" y="72" width="34" height="4" rx="1" fill="#0E0E10" opacity="0.55"/>
+                    <rect x="54" y="80" width="58" height="3" rx="1" fill="#0E0E10" opacity="0.3"/>
+                    <rect x="54" y="86" width="44" height="3" rx="1" fill="#0E0E10" opacity="0.3"/>
+                    <rect x="54" y="100" width="22" height="22" rx="2" fill="#0E0E10" opacity="0.7"/>
+                    <rect x="80" y="100" width="22" height="22" rx="2" fill="#0E0E10" opacity="0.4"/>
+                    <rect x="106" y="100" width="40" height="22" rx="2" fill="#0E0E10" opacity="0.25"/>
+                    <!-- stand + base -->
+                    <rect x="92" y="138" width="16" height="12" fill="#0E0E10"/>
+                    <rect x="74" y="150" width="52" height="4" rx="1" fill="#0E0E10"/>
+                    <!-- desk surface line -->
+                    <line x1="20" y1="170" x2="180" y2="170" stroke="#0E0E10" stroke-width="1.5"/>
+                    <!-- coffee cup -->
+                    <rect x="32" y="158" width="14" height="12" fill="#0E0E10"/>
+                    <path d="M46 161 q4 0 4 4 q0 4 -4 4" stroke="#0E0E10" stroke-width="1.5" fill="none"/>
+                    <!-- notebook -->
+                    <rect x="148" y="156" width="28" height="14" fill="#0E0E10"/>
+                    <line x1="152" y1="161" x2="172" y2="161" stroke="#A8D94A" stroke-width="0.8"/>
+                    <line x1="152" y1="165" x2="168" y2="165" stroke="#A8D94A" stroke-width="0.8"/>
+                    <!-- lamp arm -->
+                    <line x1="170" y1="170" x2="170" y2="40" stroke="#0E0E10" stroke-width="1.5"/>
+                    <line x1="170" y1="40" x2="138" y2="36" stroke="#0E0E10" stroke-width="1.5"/>
+                    <path d="M138 36 L122 50 L132 54 L142 40 Z" fill="#0E0E10"/>
+                    <circle cx="170" cy="170" r="3" fill="#0E0E10"/>
+                  </svg>
+                  <div class="absolute top-3 left-3 font-mono text-[10px] tracking-widest uppercase text-ink/55">◦ the studio</div>
+                  <div class="absolute bottom-3 left-3 right-3 font-mono text-[11px] tracking-widest uppercase text-ink/70">where opinions get made</div>
+                </div>
+              </div>
+              <!-- WORKSHOP — dark, wireframe being built -->
+              <div class="relative rounded-2xl overflow-hidden" style="background:#1A1A1D">
+                <div class="aspect-[4/5] relative">
+                  <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice" viewBox="0 0 200 250" aria-hidden="true">
+                    <defs>
+                      <pattern id="workshopGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                        <path d="M0 0 L20 0 L20 20" stroke="#F5F3EE" stroke-width="0.3" opacity="0.08" fill="none"/>
+                      </pattern>
+                    </defs>
+                    <rect width="200" height="250" fill="url(#workshopGrid)"/>
+                    <!-- wireframe browser frame -->
+                    <rect x="28" y="50" width="144" height="160" rx="3" fill="none" stroke="#F5F3EE" stroke-width="1" opacity="0.35"/>
+                    <line x1="28" y1="64" x2="172" y2="64" stroke="#F5F3EE" stroke-width="0.8" opacity="0.35"/>
+                    <circle cx="36" cy="57" r="1.5" fill="#F5F3EE" opacity="0.5"/>
+                    <circle cx="42" cy="57" r="1.5" fill="#F5F3EE" opacity="0.5"/>
+                    <circle cx="48" cy="57" r="1.5" fill="#F5F3EE" opacity="0.5"/>
+                    <!-- hero block -->
+                    <rect x="38" y="74" width="66" height="6" rx="1" fill="#F5F3EE" opacity="0.7"/>
+                    <rect x="38" y="84" width="48" height="3" rx="1" fill="#F5F3EE" opacity="0.3"/>
+                    <rect x="38" y="90" width="56" height="3" rx="1" fill="#F5F3EE" opacity="0.3"/>
+                    <rect x="38" y="102" width="28" height="9" rx="1" fill="#A8D94A"/>
+                    <!-- image block w/ X -->
+                    <rect x="116" y="74" width="46" height="38" fill="none" stroke="#F5F3EE" stroke-width="0.8" opacity="0.4"/>
+                    <line x1="116" y1="74" x2="162" y2="112" stroke="#F5F3EE" stroke-width="0.6" opacity="0.4"/>
+                    <line x1="162" y1="74" x2="116" y2="112" stroke="#F5F3EE" stroke-width="0.6" opacity="0.4"/>
+                    <!-- card row -->
+                    <rect x="38" y="124" width="36" height="42" rx="2" fill="none" stroke="#F5F3EE" stroke-width="0.8" opacity="0.4"/>
+                    <rect x="82" y="124" width="36" height="42" rx="2" fill="none" stroke="#F5F3EE" stroke-width="0.8" opacity="0.4"/>
+                    <rect x="126" y="124" width="36" height="42" rx="2" fill="none" stroke="#F5F3EE" stroke-width="0.8" opacity="0.4"/>
+                    <rect x="42" y="128" width="28" height="20" fill="#F5F3EE" opacity="0.12"/>
+                    <rect x="42" y="152" width="20" height="3" fill="#F5F3EE" opacity="0.4"/>
+                    <rect x="42" y="158" width="14" height="2" fill="#F5F3EE" opacity="0.25"/>
+                    <!-- cursor -->
+                    <path d="M148 152 L148 168 L153 164 L156 170 L159 168 L156 162 L162 162 Z" fill="#A8D94A"/>
+                    <!-- bottom bar -->
+                    <rect x="38" y="178" width="124" height="22" rx="2" fill="#F5F3EE" opacity="0.06"/>
+                    <rect x="44" y="186" width="40" height="3" fill="#F5F3EE" opacity="0.3"/>
+                    <rect x="44" y="192" width="28" height="2" fill="#F5F3EE" opacity="0.2"/>
+                    <circle cx="152" cy="189" r="4" fill="#A8D94A"/>
+                  </svg>
+                  <div class="absolute top-3 left-3 font-mono text-[10px] tracking-widest uppercase text-paper/45">◦ the workshop</div>
+                  <div class="absolute bottom-3 left-3 right-3 font-mono text-[11px] tracking-widest uppercase text-paper/65">build · break · ship</div>
+                </div>
+              </div>
+            </div>
+            <div class="reveal space-y-4" data-delay="2">
+              <!-- TEAM — near-black, overlapping circle "avatars" -->
+              <div class="relative rounded-2xl overflow-hidden" style="background:#0E0E10">
+                <div class="aspect-[4/5] relative">
+                  <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice" viewBox="0 0 200 250" aria-hidden="true">
+                    <!-- subtle grid -->
+                    <defs>
+                      <pattern id="teamDots" width="14" height="14" patternUnits="userSpaceOnUse">
+                        <circle cx="1" cy="1" r="0.6" fill="#F5F3EE" opacity="0.18"/>
+                      </pattern>
+                    </defs>
+                    <rect width="200" height="250" fill="url(#teamDots)"/>
+                    <!-- big avatar grid: head + shoulders shapes -->
+                    <g>
+                      <!-- row 1 -->
+                      <g transform="translate(40,60)">
+                        <circle cx="0" cy="0" r="18" fill="#F5F3EE"/>
+                        <path d="M-26 32 Q0 14 26 32 L26 50 L-26 50 Z" fill="#F5F3EE"/>
+                      </g>
+                      <g transform="translate(100,60)">
+                        <circle cx="0" cy="0" r="18" fill="#A8D94A"/>
+                        <path d="M-26 32 Q0 14 26 32 L26 50 L-26 50 Z" fill="#A8D94A"/>
+                      </g>
+                      <g transform="translate(160,60)">
+                        <circle cx="0" cy="0" r="18" fill="#F5F3EE" opacity="0.55"/>
+                        <path d="M-26 32 Q0 14 26 32 L26 50 L-26 50 Z" fill="#F5F3EE" opacity="0.55"/>
+                      </g>
+                      <!-- row 2 -->
+                      <g transform="translate(40,150)">
+                        <circle cx="0" cy="0" r="18" fill="#F5F3EE" opacity="0.4"/>
+                        <path d="M-26 32 Q0 14 26 32 L26 50 L-26 50 Z" fill="#F5F3EE" opacity="0.4"/>
+                      </g>
+                      <g transform="translate(100,150)">
+                        <circle cx="0" cy="0" r="18" fill="#F5F3EE"/>
+                        <path d="M-26 32 Q0 14 26 32 L26 50 L-26 50 Z" fill="#F5F3EE"/>
+                        <!-- small lime dot indicator -->
+                        <circle cx="14" cy="-12" r="3" fill="#A8D94A" stroke="#0E0E10" stroke-width="1"/>
+                      </g>
+                      <g transform="translate(160,150)">
+                        <circle cx="0" cy="0" r="18" fill="#F5F3EE" opacity="0.7"/>
+                        <path d="M-26 32 Q0 14 26 32 L26 50 L-26 50 Z" fill="#F5F3EE" opacity="0.7"/>
+                      </g>
+                    </g>
+                    <!-- connecting line between row 1 center & row 2 center -->
+                    <line x1="100" y1="78" x2="100" y2="132" stroke="#A8D94A" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.6"/>
+                  </svg>
+                  <div class="absolute top-3 left-3 font-mono text-[10px] tracking-widest uppercase text-paper/45">◦ the team</div>
+                  <div class="absolute bottom-3 left-3 right-3 font-mono text-[11px] tracking-widest uppercase text-paper/65">12 humans · 0 yes-people</div>
+                </div>
+              </div>
+              <!-- WHITEBOARD — paper, sketchy node diagram -->
+              <div class="relative rounded-2xl overflow-hidden" style="background:#E8E6E0">
+                <div class="aspect-[4/5] relative">
+                  <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice" viewBox="0 0 200 250" aria-hidden="true">
+                    <!-- subtle paper grain via faint dots -->
+                    <defs>
+                      <pattern id="wbDots" width="6" height="6" patternUnits="userSpaceOnUse">
+                        <circle cx="0.5" cy="0.5" r="0.35" fill="#0E0E10" opacity="0.07"/>
+                      </pattern>
+                    </defs>
+                    <rect width="200" height="250" fill="url(#wbDots)"/>
+                    <!-- node 1 -->
+                    <rect x="22" y="38" width="56" height="26" rx="3" fill="none" stroke="#0E0E10" stroke-width="1.4"/>
+                    <line x1="28" y1="48" x2="58" y2="48" stroke="#0E0E10" stroke-width="1"/>
+                    <line x1="28" y1="54" x2="48" y2="54" stroke="#0E0E10" stroke-width="1"/>
+                    <!-- node 2 (lime fill) -->
+                    <rect x="118" y="30" width="60" height="32" rx="3" fill="#A8D94A" stroke="#0E0E10" stroke-width="1.4"/>
+                    <line x1="126" y1="42" x2="170" y2="42" stroke="#0E0E10" stroke-width="1.2"/>
+                    <line x1="126" y1="50" x2="158" y2="50" stroke="#0E0E10" stroke-width="1"/>
+                    <!-- node 3 -->
+                    <circle cx="50" cy="130" r="22" fill="none" stroke="#0E0E10" stroke-width="1.4"/>
+                    <text x="50" y="135" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#0E0E10">v1?</text>
+                    <!-- node 4 -->
+                    <rect x="108" y="108" width="74" height="44" rx="3" fill="none" stroke="#0E0E10" stroke-width="1.4"/>
+                    <line x1="116" y1="120" x2="170" y2="120" stroke="#0E0E10" stroke-width="1"/>
+                    <line x1="116" y1="128" x2="158" y2="128" stroke="#0E0E10" stroke-width="1"/>
+                    <line x1="116" y1="136" x2="146" y2="136" stroke="#0E0E10" stroke-width="1"/>
+                    <line x1="116" y1="144" x2="164" y2="144" stroke="#0E0E10" stroke-width="1"/>
+                    <!-- bottom milestone -->
+                    <rect x="56" y="186" width="92" height="28" rx="14" fill="#0E0E10"/>
+                    <text x="102" y="204" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#A8D94A" letter-spacing="2">SHIP IT</text>
+                    <!-- connector arrows (slightly hand-drawn feel) -->
+                    <path d="M78 52 Q98 50 118 46" stroke="#0E0E10" stroke-width="1.4" fill="none"/>
+                    <path d="M114 46 L118 46 L116 50" stroke="#0E0E10" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M50 152 Q56 168 102 186" stroke="#0E0E10" stroke-width="1.4" fill="none"/>
+                    <path d="M99 184 L102 186 L99 190" stroke="#0E0E10" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M148 152 Q138 170 118 186" stroke="#0E0E10" stroke-width="1.4" fill="none"/>
+                    <path d="M122 184 L118 186 L120 190" stroke="#0E0E10" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M70 130 Q90 122 108 124" stroke="#0E0E10" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+                    <!-- sticky note -->
+                    <g transform="translate(20,180) rotate(-6)">
+                      <rect width="32" height="30" fill="#A8D94A" stroke="#0E0E10" stroke-width="1"/>
+                      <line x1="4" y1="10" x2="26" y2="10" stroke="#0E0E10" stroke-width="0.8"/>
+                      <line x1="4" y1="16" x2="22" y2="16" stroke="#0E0E10" stroke-width="0.8"/>
+                      <line x1="4" y1="22" x2="18" y2="22" stroke="#0E0E10" stroke-width="0.8"/>
+                    </g>
+                  </svg>
+                  <div class="absolute top-3 left-3 font-mono text-[10px] tracking-widest uppercase text-ink/55">◦ the whiteboard</div>
+                  <div class="absolute bottom-3 left-3 right-3 font-mono text-[11px] tracking-widest uppercase text-ink/70">smallest bet that proves it</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="reveal mt-6 p-6 rounded-2xl bg-ink text-paper relative overflow-hidden" data-delay="3">
+            <div class="absolute -right-8 -bottom-8 w-40 h-40 rounded-full bg-lime/20 blur-2xl" aria-hidden="true"></div>
+            <div class="text-xs tracking-[0.22em] uppercase text-paper/60">Hiring</div>
+            <div class="mt-2 font-display text-2xl font-semibold leading-tight">We're hiring two senior engineers + a motion designer.</div>
+            <a href="#" class="mt-4 inline-flex items-center gap-2 text-lime text-sm font-medium">See open roles →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== STACK ========== -->
+    <section id="stack" class="relative py-28 md:py-36 bg-paper border-t border-ink/10">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="grid md:grid-cols-12 gap-8 items-end mb-12">
+          <div class="md:col-span-7">
+            <div class="reveal"><div class="flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium"><span class="h-px w-8 bg-ink/30"></span>Tech stack</div></div>
+            <h2 class="reveal mt-5 font-display text-5xl md:text-6xl font-bold leading-[0.95]" data-delay="1">Boring on the inside,<br/>so it doesn't break outside.</h2>
+          </div>
+          <div class="md:col-span-4 md:col-start-9">
+            <p class="reveal text-ink/70 text-[15px] leading-relaxed" data-delay="2">A deliberately conservative core — React, TypeScript, Postgres — paired with sharp tools when the problem calls for them.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 md:grid-cols-6 gap-3" id="stack-grid"></div>
+      </div>
+    </section>
+
+    <!-- ========== TESTIMONIALS ========== -->
+    <section id="voices" class="relative py-28 md:py-36 bg-paper">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10 grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4">
+          <div class="reveal"><div class="flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium"><span class="h-px w-8 bg-ink/30"></span>Client voices</div></div>
+          <h2 class="reveal mt-5 font-display text-5xl md:text-6xl font-bold leading-[0.95]" data-delay="1">Not our words.</h2>
+          <p class="reveal mt-6 text-ink/60 text-[15px]" data-delay="2">Long-form references on request. We also introduce you to two clients who fired us, for balance.</p>
+          <div class="reveal mt-8 flex items-center gap-2" data-delay="3" id="q-dots"></div>
+        </div>
+        <div class="lg:col-span-8 relative">
+          <div class="reveal grid md:grid-cols-12 gap-6">
+            <div class="md:col-span-9 md:col-start-1 bg-ink text-paper rounded-3xl p-8 md:p-12 relative overflow-hidden">
+              <div class="absolute top-4 left-8 font-display text-[140px] leading-none text-lime select-none" aria-hidden="true">&ldquo;</div>
+              <div class="relative pt-16">
+                <blockquote id="q-text" class="font-display text-2xl md:text-[32px] leading-[1.25] font-medium tracking-tight"></blockquote>
+                <div class="mt-8 flex items-center gap-4">
+                  <div id="q-avatar" class="w-12 h-12 rounded-full bg-lime flex items-center justify-center font-display font-bold text-ink"></div>
+                  <div>
+                    <div id="q-name" class="font-semibold"></div>
+                    <div id="q-meta" class="text-sm text-paper/60"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="md:col-span-3 md:col-start-10 hidden md:flex flex-col gap-4" id="q-cards"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CTA ========== -->
+    <section id="contact" class="relative py-28 md:py-40 bg-ink text-paper overflow-hidden">
+      <div class="grain absolute inset-0 opacity-30" aria-hidden="true"></div>
+      <svg class="absolute inset-0 w-full h-full opacity-60" viewBox="0 0 1400 600" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-40 420 C 300 340, 700 500, 1440 380" stroke="#A8D94A" stroke-width="90" fill="none" stroke-linecap="round" opacity=".12"/>
+        <path d="M-40 120 C 400 80, 900 200, 1440 140" stroke="#A8D94A" stroke-width="40" fill="none" stroke-linecap="round" opacity=".08"/>
+      </svg>
+      <div class="relative max-w-[1400px] mx-auto px-6 md:px-10 text-center">
+        <div class="reveal"><div class="inline-flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-paper/60"><span class="w-2 h-2 rounded-full bg-lime animate-pulse"></span> Booking July — September 2026</div></div>
+        <h2 class="reveal mt-6 font-display font-bold text-[clamp(2.6rem,8.5vw,8rem)] leading-[0.92] tracking-tight" data-delay="1">Let's build something<br/>worth <span class="relative inline-block font-script font-normal text-lime">talking about.</span></h2>
+        <div class="reveal mt-14 flex flex-col sm:flex-row items-center justify-center gap-4" data-delay="2">
+          <span class="magnet" data-magnet data-strength="26">
+            <a href="mailto:hassan@graffitecs.com" data-action="open-brief" class="group relative inline-flex items-center gap-3 bg-lime text-ink rounded-full pl-7 pr-2 py-3 text-lg font-semibold overflow-hidden">
+              <span class="relative z-10">Start a project</span>
+              <span class="relative z-10 w-11 h-11 rounded-full bg-ink text-lime flex items-center justify-center transition-transform group-hover:rotate-45">
+                <svg width="16" height="16" viewBox="0 0 14 14"><path d="M2 12 L12 2 M12 2 H5 M12 2 V9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+              </span>
+            </a>
+          </span>
+          <span class="magnet" data-magnet data-strength="14">
+            <a href="#" data-action="book-call" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-paper/20 hover:border-paper text-sm font-medium transition-colors">Book a 30-min intro call</a>
+          </span>
+        </div>
+        <div class="reveal mt-16 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-sm text-paper/60" data-delay="3">
+          <span>hassan@graffitecs.com</span><span class="w-1 h-1 rounded-full bg-paper/30"></span>
+          <span>+92 320 4345450</span><span class="w-1 h-1 rounded-full bg-paper/30"></span>
+          <span>Lahore, Pakistan</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="relative bg-paper border-t border-ink/10 pt-20 pb-8">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+      <div class="grid lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-5">
+          <a href="#top" class="inline-flex items-center gap-2 select-none" aria-label="Graffitecs home">
+            <svg width="150" height="38" viewBox="0 0 180 46" aria-hidden="true">
+              <path d="M6 34 C 40 26, 100 44, 172 28" stroke="#A8D94A" stroke-width="10" stroke-linecap="round" fill="none" opacity=".95"/>
+              <text x="6" y="30" font-family="Caveat, cursive" font-weight="700" font-size="34" fill="#0E0E10" style="letter-spacing:-0.5px">Graffitecs</text>
+            </svg>
+          </a>
+          <p class="mt-6 max-w-sm text-ink/70 leading-relaxed">A small, loud studio building software that punches above its weight. Est. 2017, Dubai & four timezones.</p>
+          <form id="newsletter" class="mt-8 max-w-md">
+            <label class="text-xs tracking-[0.22em] uppercase text-mute">Field notes — monthly, no fluff</label>
+            <div class="mt-3 flex items-center gap-2 border-b-2 border-ink pb-2">
+              <input required name="email" type="email" placeholder="you@company.com" class="flex-1 bg-transparent outline-none placeholder:text-ink/30 text-[15px] py-1"/>
+              <button type="submit" class="inline-flex items-center gap-2 text-sm font-semibold">Subscribe
+                <span class="inline-block w-8 h-8 rounded-full bg-lime text-ink flex items-center justify-center">
+                  <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6 H10 M6 2 L10 6 L6 10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+            </div>
+            <div id="newsletter-status" class="mt-2 text-xs text-mute">Unsub in one click. Never a sales email.</div>
+          </form>
+        </div>
+        <div class="lg:col-span-7 grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div><div class="text-xs tracking-[0.22em] uppercase text-mute font-medium">Company</div><ul class="mt-4 space-y-2.5"><li><a href="pages/about.html" class="text-[14.5px] text-ink/80 hover:text-ink hover:underline underline-offset-4 decoration-lime decoration-2 transition">About</a></li><li><a href="pages/careers.html" class="text-[14.5px] text-ink/80 hover:text-ink hover:underline underline-offset-4 decoration-lime decoration-2 transition">Careers</a></li><li><a href="pages/press.html" class="text-[14.5px] text-ink/80 hover:text-ink hover:underline underline-offset-4 decoration-lime decoration-2 transition">Press kit</a></li><li><a href="pages/contact.html" class="text-[14.5px] text-ink/80 hover:text-ink hover:underline underline-offset-4 decoration-lime decoration-2 transition">Contact</a></li></ul></div>
+          <div><div class="text-xs tracking-[0.22em] uppercase text-mute font-medium">Services</div><ul class="mt-4 space-y-2.5"><li><a href="#" class="text-[14.5px] text-ink/80 hover:text-ink hover:underline underline-offset-4 decoration-lime decoration-2 transition">Web apps</a></li><li><a href="#" class="text-[14.5px] text-ink/80 hover:text-ink hover:underline underline-offset-4 decoration-lime decoration-2 transition">Mobile</a></li><li><a href="#" class="text-[14.5px] text-ink/80 hover:text-ink hover:underline underline-offset-4 decoration-lime decoration-2 transition">AI & automation</a></li><li><a href="#" class="text-[14.5px] text-ink/80 hover:text-ink hover:underline underline-offset-4 decoration-lime decoration-2 transition">Cloud & DevOps</a></li><li><a href="#" class="text-[14.5px] text-ink/80 hover:text-ink hover:underline underline-offset-4 decoration-lime decoration-2 transition">Design</a></li><li><a href="#" class="text-[14.5px] text-ink/80 hover:text-ink hover:underline underline-offset-4 decoration-lime decoration-2 transition">Strategy</a></li></ul></div>
+          <div><div class="text-xs tracking-[0.22em] uppercase text-mute font-medium">Resources</div><ul class="mt-4 space-y-2.5"><li><a href="pages/insights.html" class="text-[14.5px] text-ink/80 hover:text-ink hover:underline underline-offset-4 decoration-lime decoration-2 transition">Insights</a></li><li><a href="pages/field-notes.html" class="text-[14.5px] text-ink/80 hover:text-ink hover:underline underline-offset-4 decoration-lime decoration-2 transition">Field notes</a></li><li><a href="pages/case-studies.html" class="text-[14.5px] text-ink/80 hover:text-ink hover:underline underline-offset-4 decoration-lime decoration-2 transition">Case studies</a></li><li><a href="pages/open-source.html" class="text-[14.5px] text-ink/80 hover:text-ink hover:underline underline-offset-4 decoration-lime decoration-2 transition">Open source</a></li></ul></div>
+          <div><div class="text-xs tracking-[0.22em] uppercase text-mute font-medium">Contact</div><ul class="mt-4 space-y-2.5"><li><a href="#" class="text-[14.5px] text-ink/80 hover:text-ink hover:underline underline-offset-4 decoration-lime decoration-2 transition">hassan@graffitecs.com</a></li><li><a href="#" class="text-[14.5px] text-ink/80 hover:text-ink hover:underline underline-offset-4 decoration-lime decoration-2 transition">+92 320 4345450</a></li><li><a href="#" class="text-[14.5px] text-ink/80 hover:text-ink hover:underline underline-offset-4 decoration-lime decoration-2 transition">Lahore, Pakistan</a></li><li><a href="#" class="text-[14.5px] text-ink/80 hover:text-ink hover:underline underline-offset-4 decoration-lime decoration-2 transition">Remote-first</a></li></ul></div>
+        </div>
+      </div>
+
+      <div aria-hidden="true" class="mt-20 select-none overflow-hidden">
+        <div class="font-display font-bold leading-none tracking-tighter text-ink" style="font-size:clamp(64px, 17vw, 260px)">
+          <span class="relative">Graffitecs<span class="font-script text-lime">.</span></span>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col md:flex-row gap-4 md:items-center md:justify-between text-sm text-mute border-t border-ink/10 pt-8">
+        <div>© <span id="year"></span> Graffitecs Studio FZ-LLC. All rights reserved.</div>
+        <div class="flex items-center gap-6">
+          <a href="#" class="hover:text-ink transition-colors">Twitter/X</a>
+          <a href="#" class="hover:text-ink transition-colors">LinkedIn</a>
+          <a href="#" class="hover:text-ink transition-colors">Dribbble</a>
+          <a href="#" class="hover:text-ink transition-colors">GitHub</a>
+          <a href="#" class="hover:text-ink transition-colors">Instagram</a>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="pages/privacy.html" class="hover:text-ink">Privacy</a>
+          <a href="pages/terms.html" class="hover:text-ink">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+/* Graffitecs — plain JS (vanilla) + GSAP */
+(function () {
+  'use strict';
+
+  const SERVICES = [
+    { title: 'Custom Web Apps', href: 'disciplines/custom-web-apps.html', size: 'lg', desc: 'Type-safe, fast, maintainable web products built on modern React & edge infrastructure.',
+      icon: `<svg viewBox="0 0 32 32" width="26" height="26" fill="none"><rect x="3" y="6" width="26" height="20" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M3 11 H29" stroke="currentColor" stroke-width="1.6"/><circle cx="6.5" cy="8.5" r=".9" fill="currentColor"/><circle cx="9.5" cy="8.5" r=".9" fill="currentColor"/></svg>` },
+    { title: 'Mobile Development', href: 'disciplines/mobile-development.html', size: 'md', desc: 'Native-feel apps on iOS, Android & cross-platform. From prototype to Play/App Store.',
+      icon: `<svg viewBox="0 0 32 32" width="26" height="26" fill="none"><rect x="9" y="3" width="14" height="26" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M14 25 H18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>` },
+    { title: 'AI & Automation', href: 'disciplines/ai-and-automation.html', size: 'md', hot: true, desc: 'LLM-powered workflows, agents, RAG systems and model fine-tuning that survive production.',
+      icon: `<svg viewBox="0 0 32 32" width="26" height="26" fill="none"><circle cx="16" cy="16" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="8" r="2" stroke="currentColor" stroke-width="1.6"/><circle cx="26" cy="8" r="2" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="24" r="2" stroke="currentColor" stroke-width="1.6"/><circle cx="26" cy="24" r="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 8 L14 14 M24 8 L18 14 M8 24 L14 18 M24 24 L18 18" stroke="currentColor" stroke-width="1.6"/></svg>` },
+    { title: 'Cloud & DevOps', href: 'disciplines/cloud-and-devops.html', size: 'md', desc: 'AWS, GCP & on-prem. CI/CD, Terraform, observability — infrastructure that sleeps so you can.',
+      icon: `<svg viewBox="0 0 32 32" width="26" height="26" fill="none"><path d="M9 22a6 6 0 1 1 1.3-11.9A8 8 0 0 1 26 14a5 5 0 0 1-2 9H9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>` },
+    { title: 'UI/UX Design', href: 'disciplines/ui-ux-design.html', size: 'lg', desc: 'Research-led product design, interaction & motion, editorial brand systems that travel.',
+      icon: `<svg viewBox="0 0 32 32" width="26" height="26" fill="none"><circle cx="16" cy="16" r="11" stroke="currentColor" stroke-width="1.6"/><path d="M16 5 V27 M5 16 H27" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="4" stroke="currentColor" stroke-width="1.6"/></svg>` },
+    { title: 'Product Strategy', href: 'disciplines/product-strategy.html', size: 'md', desc: 'Discovery sprints, roadmap shaping, KPI framing. We help you pick the fights worth winning.',
+      icon: `<svg viewBox="0 0 32 32" width="26" height="26" fill="none"><path d="M5 26 L14 17 L19 22 L27 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 12 H27 V19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>` },
+  ];
+  const WORK = [
+    { name: 'DocEngine', href: 'disciplines/docengine.html', cat: 'AI · Documentation Platform', metric: '80% faster delivery', blurb: 'AI-powered platform that takes a BRD and derives SRDs, FRS, Epics, User Stories, and Tasks — with quality scoring, GraphRAG knowledge graphs, and full PDF/Word/Excel export.', motif: 'lines', palette: ['#A8D94A','#0E0E10','#F5F3EE'] },
+    { name: 'The Rugby Factory', href: 'disciplines/rugbyfactory.html', cat: 'Sports tech · Recruitment platform', metric: 'Web · iOS · Android', blurb: 'Get seen, get selected. The global platform connecting players, coaches and opportunities — verified profiles, video showcases and scout-grade recruitment tools, powered by QR Scout.', motif: 'rugby', palette: ['#16a34a','#052e16','#A8D94A'] },
+    { name: 'Vero', href: 'disciplines/veropm.html', cat: 'Enterprise · Portfolio Management', metric: '5,000+ organizations', blurb: 'A 360° PMO platform with AI analytics, real-time co-editing, workflow automation and predictive intelligence — trusted by enterprises with a 99% satisfaction rate.', motif: 'circles', palette: ['#0E0E10','#A8D94A','#E8E6E0'] },
+  ];
+  const STEPS = [
+    { n: '01', k: 'Discover', d: 'Workshops, stakeholder interviews, competitive teardown. We arrive at a shared definition of "good".' },
+    { n: '02', k: 'Design', d: 'Flow sketches → hi-fi prototypes → motion. We prove the experience before we build it.' },
+    { n: '03', k: 'Build', d: 'Small senior pods, two-week cycles, shipping behind feature flags from day one.' },
+    { n: '04', k: 'Launch', d: 'Hardening, observability, on-call runbooks, press-ready assets, launch rehearsal.' },
+    { n: '05', k: 'Scale', d: 'Post-launch analytics, roadmap shaping, on-retainer engineering. We stay through year two.' },
+  ];
+  const STATS = [
+    { n: 127, s: '+', label: 'Projects shipped' },
+    { n: 46,  s: '',  label: 'Clients, five still working' },
+    { n: 14,  s: '',  label: 'Countries, four timezones' },
+    { n: 9,   s: 'yrs', label: 'Quietly in business' },
+  ];
+  const PERKS = ['Senior-only pods','Fixed-fee options','Two-week cycles','No PMs between you and code','On-call after launch'];
+  const STACK = ['React','Next.js','TypeScript','Node.js','Python','Rust','AWS','GCP','Flutter','Swift','Kotlin','PostgreSQL','Prisma','GraphQL','Redis','Kafka','Docker','Terraform','Figma','Framer','Tailwind','OpenAI','LangChain','Vercel'];
+  const QUOTES = [
+    { q: "They rebuilt the core of VeroPM in the time most agencies spend writing a discovery deck. Honest pushback, clean code, and they were on-call the night we went live. That's rare.", name: 'Alex Mandora', role: 'CTO', co: 'VeroPM' },
+    { q: "DocEngine had been stuck in 'almost shipped' for a year. Graffitecs took it apart, argued with us about the right things, and put a product back together that we're actually proud to demo.", name: 'Donald Enric', role: 'VP Design', co: 'System INC' },
+    { q: "Most partners tell you what you want to hear. These ones told us which two features to kill before we wasted a quarter on them — then shipped the rest faster than our internal team could review it.", name: 'Alessandro Tedesco', role: 'COO', co: 'FEBC Group' },
+  ];
+  const MARQUEE_ITEMS = ['React','Next.js','—','Type-safe APIs','AI/ML','—','Motion Design','Cloud Native','Flutter','—','Design Systems','Product Strategy','Rust','—','Observability','Shipping at pace'];
+
+  function renderServices() {
+    document.getElementById('services-grid').innerHTML = SERVICES.map((s, i) => `
+      <a href="${s.href}" class="svc-card group relative bg-paper border border-ink/10 rounded-2xl p-8 md:p-10 flex flex-col cursor-pointer reveal ${s.size==='lg'?'md:col-span-2':''} no-underline" data-delay="${(i%3)+1}">
+        <div class="flex items-start justify-between gap-4">
+          <div class="svc-icon-ring w-12 h-12 rounded-full border border-ink/20 flex items-center justify-center">${s.icon}</div>
+          <div class="flex items-center gap-2 text-[11px] tracking-[0.22em] uppercase text-mute font-medium">
+            ${s.hot?'<span class="inline-flex items-center gap-1.5 text-ink bg-lime/80 px-2 py-0.5 rounded-full">● New</span>':''}
+            0${i+1}
+          </div>
+        </div>
+        <h3 class="mt-10 font-display text-3xl md:text-4xl font-semibold leading-tight">${s.title}</h3>
+        <p class="mt-4 text-[15px] leading-relaxed opacity-80 max-w-[42ch]">${s.desc}</p>
+        <div class="mt-10 flex items-center justify-between">
+          <span class="inline-flex items-center gap-2 text-sm font-medium">Learn more <span class="svc-arrow inline-block">→</span></span>
+          <span class="font-script text-2xl opacity-0 group-hover:opacity-100 transition-opacity text-lime">${s.size==='lg'?'flagship':'core'}</span>
+        </div>
+      </a>`).join('');
+  }
+  function motifSvg(m, palette) {
+    const [a,b,c] = palette;
+    if (m==='lines') return `<svg class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 300" aria-hidden="true">
+      <defs>
+        <pattern id="deDots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="${c}" opacity=".45"/></pattern>
+        <linearGradient id="deCore" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="${a}"/><stop offset="100%" stop-color="${a}" stop-opacity=".3"/></linearGradient>
+      </defs>
+      <rect width="400" height="300" fill="url(#deDots)"/>
+      <circle cx="200" cy="150" r="120" fill="${a}" opacity=".06"/>
+      <circle cx="200" cy="150" r="78" fill="${a}" opacity=".10"/>
+      <g transform="translate(34 78)">
+        <rect x="0" y="0" width="92" height="118" rx="6" fill="none" stroke="${c}" stroke-width="1.6" opacity=".75"/>
+        <rect x="0" y="0" width="92" height="18" fill="${c}" opacity=".18"/>
+        <text x="8" y="13" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1.4" fill="${c}" opacity=".95">BRD.docx</text>
+        <g stroke="${c}" stroke-width="1" opacity=".55">
+          <line x1="8" y1="32" x2="76" y2="32"/>
+          <line x1="8" y1="42" x2="84" y2="42"/>
+          <line x1="8" y1="52" x2="60" y2="52"/>
+          <line x1="8" y1="68" x2="80" y2="68"/>
+          <line x1="8" y1="78" x2="72" y2="78"/>
+          <line x1="8" y1="88" x2="84" y2="88"/>
+          <line x1="8" y1="98" x2="50" y2="98"/>
+        </g>
+      </g>
+      <g stroke="${a}" stroke-width="2" fill="none" stroke-linecap="round">
+        <path d="M132 137 L168 137"/>
+        <path d="M168 137 L160 132 M168 137 L160 142"/>
+      </g>
+      <g transform="translate(200 150)">
+        <polygon points="0,-44 38,-22 38,22 0,44 -38,22 -38,-22" fill="url(#deCore)" stroke="${a}" stroke-width="1.8"/>
+        <polygon points="0,-26 22,-13 22,13 0,26 -22,13 -22,-13" fill="${b}" stroke="${a}" stroke-width="1.4"/>
+        <text x="0" y="3" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" letter-spacing="1.5" fill="${a}">AI</text>
+      </g>
+      <g fill="${a}">
+        <circle cx="138" cy="86" r="3.5"/>
+        <circle cx="262" cy="80" r="3"/>
+        <circle cx="278" cy="216" r="3"/>
+        <circle cx="124" cy="222" r="3.5"/>
+      </g>
+      <g stroke="${a}" stroke-width="0.9" opacity=".55" stroke-dasharray="2 3">
+        <line x1="138" y1="86" x2="200" y2="150"/>
+        <line x1="262" y1="80" x2="200" y2="150"/>
+        <line x1="278" y1="216" x2="200" y2="150"/>
+        <line x1="124" y1="222" x2="200" y2="150"/>
+      </g>
+      <g stroke="${a}" stroke-width="2" fill="none" stroke-linecap="round">
+        <path d="M244 137 L274 137"/>
+        <path d="M274 137 L266 132 M274 137 L266 142"/>
+      </g>
+      <g transform="translate(282 84)">
+        <rect x="0" y="0" width="86" height="22" rx="3" fill="${c}" opacity=".18" stroke="${c}" stroke-width="1" stroke-opacity=".5"/>
+        <text x="8" y="15" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5" fill="${c}">SRD.md</text>
+        <rect x="0" y="30" width="86" height="22" rx="3" fill="${c}" opacity=".18" stroke="${c}" stroke-width="1" stroke-opacity=".5"/>
+        <text x="8" y="45" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5" fill="${c}">EPIC-12</text>
+        <rect x="0" y="60" width="86" height="22" rx="3" fill="${a}" opacity=".22" stroke="${a}" stroke-width="1.2"/>
+        <text x="8" y="75" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5" fill="${a}">TASK · 042</text>
+      </g>
+      <g transform="translate(36 36)">
+        <rect x="0" y="0" width="100" height="22" rx="11" fill="${c}" opacity=".95"/>
+        <text x="50" y="15" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" letter-spacing="1.6" fill="${b}">DOCENGINE</text>
+      </g>
+      <g transform="translate(36 250)">
+        <rect x="0" y="0" width="170" height="22" rx="4" fill="${c}" opacity=".15"/>
+        <text x="10" y="15" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2" fill="${c}" opacity=".9">BRD → SRD → EPICS → TASKS</text>
+      </g>
+    </svg>`;
+    if (m==='circles') return `<svg class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 300" aria-hidden="true">
+      <defs>
+        <pattern id="vrDots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="${a}" opacity=".55"/></pattern>
+      </defs>
+      <rect width="400" height="300" fill="url(#vrDots)"/>
+      <g transform="translate(120 150)" fill="none">
+        <circle cx="0" cy="0" r="92" stroke="${b}" stroke-width="1" stroke-dasharray="3 5" opacity=".55"/>
+        <circle cx="0" cy="0" r="68" stroke="${b}" stroke-width="1" opacity=".4"/>
+        <circle cx="0" cy="0" r="44" stroke="${b}" stroke-width="1.2" opacity=".55"/>
+        <circle cx="0" cy="0" r="22" fill="${b}" stroke="none"/>
+        <text x="0" y="4" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="${a}">360°</text>
+        <circle cx="0" cy="-92" r="4" fill="${b}"/>
+        <circle cx="92" cy="0" r="3" fill="${a}"/>
+        <circle cx="0" cy="92" r="3" fill="${a}" opacity=".7"/>
+        <circle cx="-92" cy="0" r="3" fill="${a}" opacity=".7"/>
+      </g>
+      <g transform="translate(220 60)">
+        <rect x="0" y="0" width="158" height="180" rx="8" fill="${a}" opacity=".06" stroke="${b}" stroke-width="1.2"/>
+        <line x1="0" y1="22" x2="158" y2="22" stroke="${b}" stroke-width="1" opacity=".55"/>
+        <circle cx="10" cy="11" r="2" fill="${b}" opacity=".7"/>
+        <circle cx="18" cy="11" r="2" fill="${b}" opacity=".5"/>
+        <circle cx="26" cy="11" r="2" fill="${b}" opacity=".35"/>
+        <text x="80" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2" fill="${b}" opacity=".9">EXEC · DASHBOARD</text>
+        <g>
+          <rect x="10" y="32" width="66" height="42" rx="3" fill="${b}" opacity=".1" stroke="${b}" stroke-width=".7" stroke-opacity=".5"/>
+          <text x="14" y="44" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing="1" fill="${b}" opacity=".7">PROJECTS</text>
+          <text x="14" y="62" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="${b}">127</text>
+        </g>
+        <g>
+          <rect x="82" y="32" width="66" height="42" rx="3" fill="${b}" opacity=".1" stroke="${b}" stroke-width=".7" stroke-opacity=".5"/>
+          <text x="86" y="44" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing="1" fill="${b}" opacity=".7">HEALTH</text>
+          <text x="86" y="62" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="${b}">87%</text>
+        </g>
+        <g transform="translate(10 86)">
+          <rect x="0" y="0" width="138" height="56" rx="3" fill="${b}" opacity=".08" stroke="${b}" stroke-width=".7" stroke-opacity=".4"/>
+          <text x="6" y="11" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing="1.4" fill="${b}" opacity=".7">VELOCITY · 12W</text>
+          <path d="M6 46 L20 40 L34 42 L48 32 L62 34 L76 24 L90 26 L104 18 L118 14 L132 10" stroke="${b}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M6 46 L20 40 L34 42 L48 32 L62 34 L76 24 L90 26 L104 18 L118 14 L132 10 L132 52 L6 52 Z" fill="${b}" opacity=".18"/>
+        </g>
+        <g transform="translate(10 152)">
+          <rect x="0" y="0" width="44" height="14" rx="7" fill="${b}" opacity=".18"/>
+          <text x="22" y="10" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" letter-spacing="1" fill="${b}" opacity=".9">RISK</text>
+          <rect x="48" y="0" width="44" height="14" rx="7" fill="${b}" opacity=".18"/>
+          <text x="70" y="10" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" letter-spacing="1" fill="${b}" opacity=".9">FINANCE</text>
+          <rect x="96" y="0" width="44" height="14" rx="7" fill="${b}" opacity=".22"/>
+          <text x="118" y="10" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" letter-spacing="1" fill="${b}" opacity=".9">TIME</text>
+        </g>
+      </g>
+      <g transform="translate(36 36)">
+        <rect x="0" y="0" width="74" height="22" rx="11" fill="${b}" opacity=".95"/>
+        <text x="37" y="15" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" letter-spacing="1.6" fill="${a}">VERO</text>
+      </g>
+      <g transform="translate(36 250)">
+        <rect x="0" y="0" width="160" height="22" rx="4" fill="${b}" opacity=".18"/>
+        <text x="10" y="15" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2" fill="${b}" opacity=".9">PORTFOLIO · 360° · LIVE</text>
+      </g>
+    </svg>`;
+    if (m==='rugby') return `<svg class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 300" aria-hidden="true">
+      <defs>
+        <pattern id="rfDots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="${c}" opacity=".5"/></pattern>
+        <linearGradient id="rfBall" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="${a}"/><stop offset="100%" stop-color="${b}"/></linearGradient>
+      </defs>
+      <rect width="400" height="300" fill="url(#rfDots)"/>
+      <path d="M-20 250 Q 200 200 420 250" stroke="${c}" stroke-width="1.5" fill="none" opacity=".35"/>
+      <path d="M-20 280 Q 200 235 420 280" stroke="${c}" stroke-width="1" fill="none" opacity=".22"/>
+      <g opacity=".75">
+        <line x1="320" y1="60" x2="320" y2="240" stroke="${c}" stroke-width="2.2"/>
+        <line x1="360" y1="60" x2="360" y2="240" stroke="${c}" stroke-width="2.2"/>
+        <line x1="312" y1="135" x2="368" y2="135" stroke="${c}" stroke-width="2.2"/>
+        <circle cx="320" cy="60" r="2.5" fill="${c}"/>
+        <circle cx="360" cy="60" r="2.5" fill="${c}"/>
+      </g>
+      <g transform="translate(155 140) rotate(-22)">
+        <ellipse cx="0" cy="0" rx="120" ry="60" fill="url(#rfBall)" stroke="${c}" stroke-width="2"/>
+        <path d="M-92 0 Q -88 -22 0 -28 Q 88 -22 92 0" stroke="${c}" stroke-width="1.4" fill="none" opacity=".55"/>
+        <path d="M-92 0 Q -88 22 0 28 Q 88 22 92 0" stroke="${c}" stroke-width="1.4" fill="none" opacity=".55"/>
+        <line x1="-90" y1="0" x2="90" y2="0" stroke="${c}" stroke-width="3" stroke-linecap="round"/>
+        <g stroke="${c}" stroke-width="2.4" stroke-linecap="round">
+          <line x1="-72" y1="-7" x2="-72" y2="7"/>
+          <line x1="-54" y1="-8" x2="-54" y2="8"/>
+          <line x1="-36" y1="-9" x2="-36" y2="9"/>
+          <line x1="-18" y1="-10" x2="-18" y2="10"/>
+          <line x1="0" y1="-10" x2="0" y2="10"/>
+          <line x1="18" y1="-10" x2="18" y2="10"/>
+          <line x1="36" y1="-9" x2="36" y2="9"/>
+          <line x1="54" y1="-8" x2="54" y2="8"/>
+          <line x1="72" y1="-7" x2="72" y2="7"/>
+        </g>
+      </g>
+      <g transform="translate(36 36)">
+        <rect x="0" y="0" width="86" height="22" rx="11" fill="${c}" opacity=".95"/>
+        <text x="43" y="15" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" letter-spacing="1.6" fill="${b}">TRF · 2026</text>
+      </g>
+      <g transform="translate(286 196)" fill="${c}" opacity=".9">
+        <circle cx="0" cy="0" r="6"/>
+        <path d="M-3 6 L-7 26 L-2 28 L1 14 L4 28 L9 26 L5 6 Z"/>
+        <path d="M-7 26 L-14 40 L-10 42 L-3 30 Z"/>
+        <path d="M5 6 L14 -2 L17 1 L8 9 Z"/>
+      </g>
+      <g transform="translate(36 250)">
+        <rect x="0" y="0" width="140" height="22" rx="4" fill="${c}" opacity=".15"/>
+        <text x="10" y="15" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2" fill="${c}" opacity=".9">GET SEEN · GET SELECTED</text>
+      </g>
+    </svg>`;
+    return `<svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 400 300" aria-hidden="true"><defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="${a}" opacity=".55"/></pattern></defs><rect width="400" height="300" fill="url(#dots)"/><rect x="40" y="60" width="130" height="170" fill="${b}" stroke="${a}" stroke-width="2"/><rect x="200" y="40" width="160" height="110" fill="${a}"/><rect x="210" y="170" width="140" height="70" fill="none" stroke="${c}" stroke-width="2"/></svg>`;
+  }
+  function renderWork() {
+    document.getElementById('work-grid').innerHTML = WORK.map((w, i) => {
+      const [a,b] = w.palette;
+      const fallback = a === '#F5F3EE' ? '#1A1A1D' : a === '#A8D94A' ? '#0E0E10' : '#1A1A1D';
+      const span = i===0 ? 'md:col-span-7' : 'md:col-span-5';
+      return `<a href="${w.href || '#'}" class="work-tile reveal relative overflow-hidden rounded-3xl group block ${span}" data-delay="${i+1}">
+        <div class="relative aspect-[16/10] md:aspect-auto md:h-[440px] overflow-hidden">
+          <div class="work-img relative w-full h-full" style="background: linear-gradient(135deg, ${b} 0%, ${fallback} 100%)">
+            ${motifSvg(w.motif, w.palette)}
+            <div class="absolute left-5 top-5 font-display text-xs tracking-[0.22em] uppercase text-paper/70 flex items-center gap-2"><span class="w-5 h-px bg-paper/60"></span> Case study</div>
+          </div>
+          <div class="corner-tag absolute top-5 right-5 bg-lime text-ink rounded-full px-3 py-1 text-xs font-semibold tracking-wide">View case study →</div>
+        </div>
+        <div class="p-7 md:p-8 bg-paper flex flex-col gap-5 border-t border-ink/10">
+          <div>
+            <div class="text-xs tracking-[0.22em] uppercase text-mute">${w.cat}</div>
+            <h3 class="mt-2 font-display text-3xl md:text-4xl font-semibold leading-tight">${w.name}</h3>
+            <p class="mt-3 text-ink/70 text-[15px] leading-relaxed">${w.blurb}</p>
+          </div>
+          <div class="flex items-center gap-3"><span class="font-display text-2xl md:text-3xl font-bold">${w.metric}</span></div>
+        </div>
+      </a>`;
+    }).join('');
+  }
+  function renderProcess() {
+    document.getElementById('process-steps').innerHTML = STEPS.map((s, i) => `<li class="reveal relative" data-delay="${i+1}"><div class="relative z-10 flex lg:block items-center gap-4"><div class="w-24 h-24 rounded-full bg-card border border-white/10 flex items-center justify-center shrink-0"><span class="font-display font-bold text-3xl">${s.n}</span></div><div class="lg:mt-6"><div class="font-display text-2xl font-semibold">${s.k}</div><p class="mt-2 text-[14.5px] text-paper/60 leading-relaxed max-w-[28ch]">${s.d}</p></div></div></li>`).join('');
+  }
+  function renderStatsAndPerks() {
+    document.getElementById('stats-grid').innerHTML = STATS.map(st => `<div><div class="font-display text-5xl md:text-6xl font-bold leading-none" data-counter="${st.n}" data-suffix="${st.s}">0${st.s}</div><div class="mt-3 text-xs tracking-[0.18em] uppercase text-mute">${st.label}</div></div>`).join('');
+    document.getElementById('perks').innerHTML = PERKS.map(t => `<span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-ink/15 text-sm text-ink/80"><span class="w-1.5 h-1.5 rounded-full bg-lime"></span>${t}</span>`).join('');
+  }
+  function renderStack() {
+    document.getElementById('stack-grid').innerHTML = STACK.map((t, i) => `<div class="tech-cell reveal aspect-[5/3] rounded-xl border border-ink/10 bg-paper flex items-center justify-center font-display text-[15px] md:text-base font-medium text-ink/70" data-delay="${(i%6)+1}">${t}</div>`).join('');
+  }
+  function renderMarquee() {
+    const row = MARQUEE_ITEMS.map(t => `<span class="font-display text-[clamp(1.6rem,3.4vw,2.6rem)] ${t==='—'?'text-lime':'text-paper'}">${t}</span>`).join('');
+    const block = `<div class="flex items-center gap-12 px-6 whitespace-nowrap">${row}</div>`;
+    document.getElementById('marquee').innerHTML = block + block;
+  }
+
+  let qi = 0;
+  function renderTestimonials() {
+    document.getElementById('q-dots').innerHTML = QUOTES.map((_,i)=>`<button aria-label="Show quote ${i+1}" data-q="${i}" class="dot h-1.5 rounded-full bg-ink/20 w-4 hover:bg-ink/40"></button>`).join('');
+    document.getElementById('q-cards').innerHTML = QUOTES.map((q,i)=>`<button data-q="${i}" class="q-card text-left p-5 rounded-2xl border transition-all bg-paper/50 border-ink/10 hover:border-ink/30"><div class="text-xs tracking-[0.2em] uppercase text-mute">0${i+1}</div><div class="mt-1 font-display font-semibold">${q.co}</div><div class="text-sm text-ink/60">${q.role}</div></button>`).join('');
+    updateQuote();
+    document.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => { qi = +b.dataset.q; updateQuote(); }));
+    setInterval(() => { qi = (qi+1) % QUOTES.length; updateQuote(); }, 7000);
+  }
+  function updateQuote() {
+    const q = QUOTES[qi];
+    const t = document.getElementById('q-text');
+    t.textContent = q.q;
+    t.classList.remove('q-fade'); void t.offsetWidth; t.classList.add('q-fade');
+    document.getElementById('q-name').textContent = q.name;
+    document.getElementById('q-meta').textContent = `${q.role} · ${q.co}`;
+    document.getElementById('q-avatar').textContent = q.name.split(' ').map(s=>s[0]).slice(0,2).join('');
+    document.querySelectorAll('#q-dots [data-q]').forEach((d,i)=>{ d.className = `dot h-1.5 rounded-full ${i===qi?'bg-ink w-10':'bg-ink/20 w-4 hover:bg-ink/40'}`; });
+    document.querySelectorAll('#q-cards .q-card').forEach((d,i)=>{ d.className = `q-card text-left p-5 rounded-2xl border transition-all ${i===qi?'bg-paper border-ink':'bg-paper/50 border-ink/10 hover:border-ink/30'}`; });
+  }
+
+  function setupNav() {
+    const header = document.getElementById('site-header');
+    const onScroll = () => {
+      if (window.scrollY > 30) {
+        header.classList.add('py-3','backdrop-blur-md','bg-paper/75','border-b','border-ink/5');
+        header.classList.remove('py-6','bg-transparent');
+      } else {
+        header.classList.remove('py-3','backdrop-blur-md','bg-paper/75','border-b','border-ink/5');
+        header.classList.add('py-6','bg-transparent');
+      }
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    const overlay = document.getElementById('overlay');
+    const open = () => { overlay.classList.add('open'); document.body.style.overflow = 'hidden'; };
+    const close = () => { overlay.classList.remove('open'); document.body.style.overflow = ''; };
+    document.getElementById('menu-open').addEventListener('click', open);
+    document.getElementById('menu-close').addEventListener('click', close);
+    document.querySelectorAll('#mobile-links a').forEach(a => a.addEventListener('click', close));
+  }
+  function setupCursor() {
+    const dot = document.getElementById('cursor');
+    if (!dot) return;
+    let tx=0, ty=0, cx=0, cy=0;
+    window.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
+    const loop = () => { cx += (tx-cx)*0.22; cy += (ty-cy)*0.22; dot.style.transform = `translate(${cx}px, ${cy}px) translate(-50%,-50%)`; requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+    const selector = 'a, button, [data-magnet], .svc-card, .work-tile, .tech-cell';
+    document.addEventListener('mouseover', e => { if (e.target.closest(selector)) dot.classList.add('hover'); });
+    document.addEventListener('mouseout', e => { if (e.target.closest(selector)) dot.classList.remove('hover'); });
+  }
+  function setupMagnet() {
+    document.querySelectorAll('[data-magnet]').forEach(el => {
+      const strength = +(el.dataset.strength || 18);
+      el.addEventListener('mousemove', e => {
+        const r = el.getBoundingClientRect();
+        const x = e.clientX - (r.left + r.width/2);
+        const y = e.clientY - (r.top + r.height/2);
+        el.style.transform = `translate(${(x/r.width)*strength}px, ${(y/r.height)*strength}px)`;
+      });
+      el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+    });
+  }
+  function setupReveal() {
+    const io = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  }
+  function setupSwoosh() {
+    const io = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-in'); }); }, { threshold: 0.4 });
+    document.querySelectorAll('.swoosh').forEach(el => io.observe(el));
+  }
+  function setupProcLine() {
+    const line = document.querySelector('.proc-line');
+    if (!line) return;
+    const io = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) line.classList.add('is-in'); }); }, { threshold: 0.25 });
+    io.observe(document.getElementById('proc-line-svg'));
+  }
+  function setupCounters() {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target; const to = +el.dataset.counter; const suf = el.dataset.suffix || ''; const dur = 1600; const start = performance.now();
+        const tick = (t) => { const p = Math.min(1, (t-start)/dur); const eased = 1 - Math.pow(1-p, 3); el.textContent = Math.round(to * eased) + suf; if (p < 1) requestAnimationFrame(tick); };
+        requestAnimationFrame(tick); io.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('[data-counter]').forEach(el => io.observe(el));
+  }
+  function setupGSAP() {
+    if (!window.gsap) return;
+    gsap.registerPlugin(window.ScrollTrigger);
+    gsap.to('.float1', { y: -40, scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.float2', { y: 30, scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.float3', { y: -20, scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.blob',   { y: 60, scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true } });
+  }
+  function setupNewsletter() {
+    const f = document.getElementById('newsletter');
+    const status = document.getElementById('newsletter-status');
+    if (f) f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = f.elements.email.value.trim();
+      if (!email) return;
+      const btn = f.querySelector('button[type="submit"]');
+      const defaultStatus = 'Unsub in one click. Never a sales email.';
+      status.textContent = 'Subscribing…';
+      status.className = 'mt-2 text-xs text-mute';
+      btn.disabled = true;
+      try {
+        const fd = new FormData();
+        fd.append('email', email);
+        fd.append('_subject', 'New Field Notes subscriber');
+        fd.append('_template', 'table');
+        fd.append('_captcha', 'false');
+        fd.append('_source', 'Newsletter footer — graffitecs.com');
+        await fetch('https://formsubmit.co/ajax/hassan@graffitecs.com', {
+          method: 'POST',
+          mode: 'no-cors',
+          body: fd
+        });
+        f.reset();
+        status.textContent = 'Thanks — you’re on the list.';
+        status.className = 'mt-2 text-xs font-medium text-ink';
+        setTimeout(() => { status.textContent = defaultStatus; status.className = 'mt-2 text-xs text-mute'; }, 6000);
+      } catch (err) {
+        console.error('Newsletter submit failed:', err);
+        status.textContent = 'Couldn’t subscribe — try again or email hassan@graffitecs.com.';
+        status.className = 'mt-2 text-xs text-red-600';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+    const y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
+  }
+
+  function scrollToHashAnchor() {
+    const hash = location.hash;
+    if (!hash || hash === '#start-project') return;
+    let el;
+    try { el = document.querySelector(hash); } catch (e) { return; }
+    if (!el) return;
+    const doScroll = () => {
+      const header = document.getElementById('site-header');
+      const offset = (header ? header.getBoundingClientRect().height : 0) + 12;
+      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    };
+    requestAnimationFrame(doScroll);
+    setTimeout(doScroll, 400);
+  }
+  function boot() {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (location.hash && location.hash !== '#start-project') window.scrollTo(0, 0);
+    renderServices(); renderWork(); renderProcess(); renderStatsAndPerks(); renderStack(); renderMarquee(); renderTestimonials();
+    setupNav(); setupCursor(); setupMagnet(); setupReveal(); setupSwoosh(); setupProcLine(); setupCounters(); setupGSAP(); setupNewsletter();
+    scrollToHashAnchor();
+    window.addEventListener('load', scrollToHashAnchor);
+    window.addEventListener('hashchange', scrollToHashAnchor);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+  </script>
+
+  <!-- ========== PROJECT BRIEF DRAWER ========== -->
+  <div id="brief-root" aria-hidden="true">
+    <div id="brief-backdrop" class="brief-backdrop"></div>
+    <aside id="brief-drawer" class="brief-drawer" role="dialog" aria-modal="true" aria-labelledby="brief-title">
+      <!-- Top bar -->
+      <div class="brief-top">
+        <div class="flex items-center gap-3">
+          <span class="w-2 h-2 rounded-full bg-lime animate-pulse"></span>
+          <span class="text-[11px] tracking-[0.22em] uppercase text-paper/60 font-medium">New project brief</span>
+        </div>
+        <button id="brief-close" aria-label="Close" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1 L13 13 M13 1 L1 13" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+      </div>
+
+      <!-- Progress -->
+      <div id="brief-progress" class="brief-progress">
+        <div class="brief-progress-bar"><span id="brief-progress-fill"></span></div>
+        <div class="flex items-center justify-between text-[11px] tracking-[0.22em] uppercase text-paper/50 mt-3">
+          <span id="brief-step-label">Step 1 of 4</span>
+          <span id="brief-step-name">What you need</span>
+        </div>
+      </div>
+
+      <!-- Steps -->
+      <form id="brief-form" class="brief-body" novalidate>
+        <!-- STEP 1 — Project type -->
+        <section class="brief-step" data-step="1">
+          <h2 id="brief-title" class="brief-h">What kind of project<br/>are we talking about?</h2>
+          <p class="brief-sub">Pick one — we'll dig into the details next.</p>
+          <div class="brief-options" data-field="project_type">
+            <button type="button" class="brief-opt" data-value="Brand identity"><span class="brief-opt-num">01</span><span>Brand identity</span></button>
+            <button type="button" class="brief-opt" data-value="Web design &amp; build"><span class="brief-opt-num">02</span><span>Web design &amp; build</span></button>
+            <button type="button" class="brief-opt" data-value="Mobile / Product app"><span class="brief-opt-num">03</span><span>Mobile / Product app</span></button>
+            <button type="button" class="brief-opt" data-value="Campaign"><span class="brief-opt-num">04</span><span>Campaign</span></button>
+            <button type="button" class="brief-opt" data-value="Not sure yet"><span class="brief-opt-num">05</span><span>Not sure yet</span></button>
+          </div>
+        </section>
+
+        <!-- STEP 2 — Budget -->
+        <section class="brief-step" data-step="2" hidden>
+          <h2 class="brief-h">What's the budget<br/>you're working with?</h2>
+          <p class="brief-sub">Helps us match you to the right team and timeline.</p>
+          <div class="brief-options" data-field="budget">
+            <button type="button" class="brief-opt" data-value="Under $10k"><span class="brief-opt-num">01</span><span>Under $10k</span></button>
+            <button type="button" class="brief-opt" data-value="$10k – $25k"><span class="brief-opt-num">02</span><span>$10k – $25k</span></button>
+            <button type="button" class="brief-opt" data-value="$25k – $50k"><span class="brief-opt-num">03</span><span>$25k – $50k</span></button>
+            <button type="button" class="brief-opt" data-value="$50k – $100k"><span class="brief-opt-num">04</span><span>$50k – $100k</span></button>
+            <button type="button" class="brief-opt" data-value="$100k+"><span class="brief-opt-num">05</span><span>$100k+</span></button>
+          </div>
+        </section>
+
+        <!-- STEP 3 — Timeline -->
+        <section class="brief-step" data-step="3" hidden>
+          <h2 class="brief-h">When do you want<br/>to kick off?</h2>
+          <p class="brief-sub">We're booking July — September 2026 right now.</p>
+          <div class="brief-options" data-field="timeline">
+            <button type="button" class="brief-opt" data-value="ASAP"><span class="brief-opt-num">01</span><span>ASAP</span></button>
+            <button type="button" class="brief-opt" data-value="1 – 3 months"><span class="brief-opt-num">02</span><span>1 – 3 months</span></button>
+            <button type="button" class="brief-opt" data-value="3 – 6 months"><span class="brief-opt-num">03</span><span>3 – 6 months</span></button>
+            <button type="button" class="brief-opt" data-value="Flexible"><span class="brief-opt-num">04</span><span>Flexible</span></button>
+          </div>
+        </section>
+
+        <!-- STEP 4 — Contact -->
+        <section class="brief-step" data-step="4" hidden>
+          <h2 class="brief-h">Tell us<br/>who you are.</h2>
+          <p class="brief-sub">We reply to every brief within one working day.</p>
+          <div class="brief-fields">
+            <label class="brief-field">
+              <span class="brief-label">Your name</span>
+              <input required name="name" type="text" autocomplete="name" placeholder="Jane Doe" />
+            </label>
+            <label class="brief-field">
+              <span class="brief-label">Email</span>
+              <input required name="email" type="email" autocomplete="email" placeholder="jane@company.com" />
+            </label>
+            <label class="brief-field">
+              <span class="brief-label">Company / brand name</span>
+              <input name="company" type="text" autocomplete="organization" placeholder="Acme Co." />
+            </label>
+            <label class="brief-field">
+              <span class="brief-label">Website or social link</span>
+              <input name="link" type="text" placeholder="acme.com or @acme" />
+            </label>
+            <label class="brief-field">
+              <span class="brief-label">Tell us a bit about it</span>
+              <textarea name="message" rows="4" placeholder="What you're building, who it's for, what success looks like…"></textarea>
+            </label>
+            <div id="brief-error" class="brief-error" hidden role="alert" aria-live="polite">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M8 4 V9 M8 11.5 V12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span><strong>Couldn't send your brief.</strong> Check your connection and try again, or email us directly at <a href="mailto:hassan@graffitecs.com" class="underline">hassan@graffitecs.com</a>.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- THANK YOU -->
+        <section class="brief-step brief-thanks" data-step="thanks" hidden>
+          <div class="brief-check">
+            <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 16 L14 23 L25 10" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h2 class="brief-h">Brief sent.<br/>Talk soon.</h2>
+          <p class="brief-sub">Hassan will reply from <span class="text-paper">hassan@graffitecs.com</span> within one working day. If your inbox is feeling lonely, check spam.</p>
+          <div class="mt-10 flex flex-col gap-3">
+            <a id="brief-book" href="#" target="_blank" rel="noopener" class="brief-btn brief-btn-primary">
+              <span>Book a 30-min intro call instead</span>
+              <span class="brief-btn-arrow"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 12 L12 2 M12 2 H5 M12 2 V9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span>
+            </a>
+            <button type="button" id="brief-done" class="brief-btn brief-btn-ghost">Close</button>
+          </div>
+        </section>
+      </form>
+
+      <!-- Footer nav -->
+      <div id="brief-foot" class="brief-foot">
+        <button type="button" id="brief-back" class="brief-btn brief-btn-ghost" disabled>
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M12 7 H2 M2 7 L7 2 M2 7 L7 12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Back</span>
+        </button>
+        <button type="button" id="brief-next" class="brief-btn brief-btn-primary" disabled>
+          <span id="brief-next-label">Continue</span>
+          <span class="brief-btn-arrow"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7 H12 M12 7 L7 2 M12 7 L7 12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <style>
+    /* === Project brief drawer === */
+    #brief-root { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
+    #brief-root.open { pointer-events: auto; }
+    .brief-backdrop { position: absolute; inset: 0; background: rgba(14,14,16,0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; transition: opacity .45s ease; }
+    #brief-root.open .brief-backdrop { opacity: 1; }
+    .brief-drawer {
+      position: absolute; top: 0; right: 0; bottom: 0;
+      width: min(560px, 100vw);
+      background: #0E0E10; color: #F5F3EE;
+      display: flex; flex-direction: column;
+      transform: translateX(100%);
+      transition: transform .55s cubic-bezier(.7,.0,.2,1);
+      box-shadow: -30px 0 80px rgba(0,0,0,.4);
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    #brief-root.open .brief-drawer { transform: translateX(0); }
+    .brief-top { display: flex; align-items: center; justify-content: space-between; padding: 22px 28px; border-bottom: 1px solid rgba(255,255,255,.08); flex-shrink: 0; }
+    .brief-progress { padding: 22px 28px 0; flex-shrink: 0; }
+    .brief-progress-bar { position: relative; height: 2px; background: rgba(255,255,255,.1); border-radius: 2px; overflow: hidden; }
+    .brief-progress-bar span { position: absolute; inset: 0 auto 0 0; width: 0%; background: #A8D94A; transition: width .5s cubic-bezier(.7,.0,.2,1); }
+    .brief-body { flex: 1; overflow-y: auto; padding: 36px 28px 28px; -webkit-overflow-scrolling: touch; }
+    .brief-step[hidden] { display: none; }
+    .brief-step { animation: briefIn .5s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes briefIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .brief-h {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-weight: 700; letter-spacing: -0.02em;
+      font-size: clamp(2rem, 6.4vw, 2.6rem);
+      line-height: 1; color: #F5F3EE;
+    }
+    .brief-sub { margin-top: 14px; color: rgba(245,243,238,.6); font-size: 14.5px; line-height: 1.55; max-width: 38ch; }
+    .brief-options { margin-top: 32px; display: flex; flex-direction: column; gap: 10px; }
+    .brief-opt {
+      display: flex; align-items: center; gap: 18px;
+      width: 100%; text-align: left;
+      padding: 18px 22px; border-radius: 999px;
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+      color: #F5F3EE; font-size: 15.5px; font-weight: 500;
+      cursor: pointer; transition: all .25s ease;
+    }
+    .brief-opt:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); transform: translateX(2px); }
+    .brief-opt.is-selected { background: #A8D94A; color: #0E0E10; border-color: #A8D94A; }
+    .brief-opt.is-selected .brief-opt-num { color: #0E0E10; opacity: .55; }
+    .brief-opt-num { font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 11.5px; letter-spacing: 0.22em; color: rgba(245,243,238,.4); font-weight: 500; min-width: 22px; }
+    .brief-fields { margin-top: 32px; display: flex; flex-direction: column; gap: 18px; }
+    .brief-field { display: flex; flex-direction: column; gap: 8px; }
+    .brief-label { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(245,243,238,.5); font-weight: 500; }
+    .brief-field input, .brief-field textarea {
+      background: transparent;
+      border: none; border-bottom: 1.5px solid rgba(255,255,255,.18);
+      color: #F5F3EE; font: inherit; font-size: 15.5px;
+      padding: 8px 0; outline: none;
+      transition: border-color .2s ease;
+      resize: vertical; font-family: inherit;
+    }
+    .brief-field input::placeholder, .brief-field textarea::placeholder { color: rgba(245,243,238,.25); }
+    .brief-field input:focus, .brief-field textarea:focus { border-color: #A8D94A; }
+    .brief-foot { display: flex; gap: 10px; padding: 18px 28px 24px; border-top: 1px solid rgba(255,255,255,.08); flex-shrink: 0; }
+    .brief-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 14px 22px; border-radius: 999px;
+      font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: all .25s ease;
+      border: 1px solid transparent; flex: 1;
+    }
+    .brief-btn[disabled] { opacity: .35; cursor: not-allowed; }
+    .brief-btn-primary { background: #A8D94A; color: #0E0E10; }
+    .brief-btn-primary:not([disabled]):hover { background: #95c83a; transform: translateY(-1px); }
+    .brief-btn-ghost { background: transparent; color: #F5F3EE; border-color: rgba(255,255,255,.18); }
+    .brief-btn-ghost:not([disabled]):hover { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.32); }
+    .brief-btn-arrow { display: inline-flex; width: 24px; height: 24px; border-radius: 999px; background: rgba(14,14,16,.15); align-items: center; justify-content: center; }
+    .brief-btn-ghost .brief-btn-arrow { background: rgba(255,255,255,.08); }
+    .brief-thanks { text-align: left; }
+    .brief-check {
+      width: 64px; height: 64px; border-radius: 999px;
+      background: #A8D94A; color: #0E0E10;
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 28px;
+      animation: briefPop .5s cubic-bezier(.2,1.4,.4,1) both;
+    }
+    @keyframes briefPop { from { transform: scale(0); } to { transform: scale(1); } }
+    .brief-error[hidden] { display: none !important; }
+    .brief-error {
+      display: flex; align-items: flex-start; gap: 10px;
+      margin-top: 6px; padding: 12px 14px;
+      background: rgba(239, 68, 68, .12);
+      border: 1px solid rgba(239, 68, 68, .35);
+      border-radius: 12px;
+      color: #fecaca; font-size: 13px; line-height: 1.5;
+    }
+    .brief-error svg { flex-shrink: 0; margin-top: 2px; color: #f87171; }
+    .brief-btn[disabled] { opacity: .55; cursor: not-allowed; }
+    body.brief-locked { overflow: hidden; }
+    @media (max-width: 600px) {
+      .brief-top, .brief-progress, .brief-foot { padding-left: 20px; padding-right: 20px; }
+      .brief-body { padding: 28px 20px 24px; }
+    }
+  </style>
+
+  <script>
+  (function(){
+    /* ===========================================================
+       PROJECT BRIEF DRAWER
+       --------------------------------------------------------
+       Calendly URL: edit this single constant once you've
+       registered. It powers both the "Book a 30-min intro call"
+       button on the homepage AND the "Book a call instead"
+       link on the thank-you screen.
+       =========================================================== */
+    const CALENDLY_URL = 'https://calendly.com/graffitecs/30min';
+    const RECIPIENT_EMAIL = 'hassan@graffitecs.com';
+
+    const root = document.getElementById('brief-root');
+    const drawer = document.getElementById('brief-drawer');
+    const backdrop = document.getElementById('brief-backdrop');
+    const closeBtn = document.getElementById('brief-close');
+    const form = document.getElementById('brief-form');
+    const steps = Array.from(form.querySelectorAll('.brief-step'));
+    const backBtn = document.getElementById('brief-back');
+    const nextBtn = document.getElementById('brief-next');
+    const nextLabel = document.getElementById('brief-next-label');
+    const stepLabel = document.getElementById('brief-step-label');
+    const stepName = document.getElementById('brief-step-name');
+    const progressFill = document.getElementById('brief-progress-fill');
+    const foot = document.getElementById('brief-foot');
+    const progress = document.getElementById('brief-progress');
+    const bookLink = document.getElementById('brief-book');
+    const doneBtn = document.getElementById('brief-done');
+
+    const STEP_NAMES = ['What you need', 'Your budget', 'Timeline', 'About you'];
+    const TOTAL = 4;
+    const state = { step: 1, project_type: '', budget: '', timeline: '' };
+
+    /* ---------- open / close ---------- */
+    function open() {
+      root.setAttribute('aria-hidden', 'false');
+      root.classList.add('open');
+      document.body.classList.add('brief-locked');
+      // focus first interactive after transition
+      setTimeout(()=>{ const f = drawer.querySelector('.brief-opt, input'); if (f) f.focus({preventScroll:true}); }, 400);
+    }
+    function close() {
+      root.classList.remove('open');
+      document.body.classList.remove('brief-locked');
+      setTimeout(()=> root.setAttribute('aria-hidden', 'true'), 600);
+    }
+
+    /* ---------- navigation ---------- */
+    function goTo(step) {
+      state.step = step;
+      steps.forEach(s => {
+        const ds = s.dataset.step;
+        s.hidden = String(ds) !== String(step);
+      });
+      // re-trigger animation
+      const active = steps.find(s => !s.hidden);
+      if (active) { active.style.animation = 'none'; void active.offsetWidth; active.style.animation = ''; }
+
+      if (step === 'thanks') {
+        foot.style.display = 'none';
+        progress.style.display = 'none';
+        return;
+      }
+      foot.style.display = '';
+      progress.style.display = '';
+      stepLabel.textContent = `Step ${step} of ${TOTAL}`;
+      stepName.textContent = STEP_NAMES[step - 1];
+      progressFill.style.width = ((step - 1) / TOTAL) * 100 + '%';
+      backBtn.disabled = step === 1;
+      nextLabel.textContent = step === TOTAL ? 'Send brief' : 'Continue';
+      updateNextEnabled();
+      // scroll body to top
+      form.scrollTop = 0;
+    }
+
+    function updateNextEnabled() {
+      const s = state.step;
+      let ok = false;
+      if (s === 1) ok = !!state.project_type;
+      else if (s === 2) ok = !!state.budget;
+      else if (s === 3) ok = !!state.timeline;
+      else if (s === 4) {
+        const name = form.elements.name.value.trim();
+        const email = form.elements.email.value.trim();
+        ok = name.length > 1 && /.+@.+\..+/.test(email);
+      }
+      nextBtn.disabled = !ok;
+    }
+
+    /* ---------- option selection ---------- */
+    form.querySelectorAll('.brief-options').forEach(group => {
+      const field = group.dataset.field;
+      group.addEventListener('click', e => {
+        const btn = e.target.closest('.brief-opt');
+        if (!btn) return;
+        group.querySelectorAll('.brief-opt').forEach(b => b.classList.remove('is-selected'));
+        btn.classList.add('is-selected');
+        state[field] = btn.dataset.value;
+        updateNextEnabled();
+        // auto-advance after a beat for the satisfying feel
+        setTimeout(()=>{ if (state.step < TOTAL) goTo(state.step + 1); }, 320);
+      });
+    });
+
+    /* ---------- contact step live validation ---------- */
+    form.addEventListener('input', e => {
+      if (e.target.matches('input, textarea')) updateNextEnabled();
+    });
+
+    /* ---------- next / back ---------- */
+    nextBtn.addEventListener('click', () => {
+      if (state.step < TOTAL) { goTo(state.step + 1); return; }
+      submit();
+    });
+    backBtn.addEventListener('click', () => {
+      if (state.step > 1) goTo(state.step - 1);
+    });
+
+    /* ---------- submit -> FormSubmit (AJAX) ---------- */
+    const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`;
+    const errorBox = document.getElementById('brief-error');
+
+    async function submit() {
+      const f = form.elements;
+      const name = f.name.value.trim();
+      const email = f.email.value.trim();
+      const company = f.company.value.trim();
+      const link = f.link.value.trim();
+      const message = f.message.value.trim();
+
+      const subject = `New project brief — ${state.project_type} — ${name}${company ? ' (' + company + ')' : ''}`;
+
+      const fd = new FormData();
+      fd.append('_subject', subject);
+      fd.append('_template', 'table');
+      fd.append('_captcha', 'false');
+      fd.append('name', name);
+      fd.append('email', email);
+      fd.append('company', company || '—');
+      fd.append('link', link || '—');
+      fd.append('project_type', state.project_type);
+      fd.append('budget', state.budget);
+      fd.append('timeline', state.timeline);
+      fd.append('message', message || '—');
+      fd.append('_source', 'Start a Project drawer — graffitecs.studio');
+
+      // Loading state
+      errorBox.hidden = true;
+      const prevLabel = nextLabel.textContent;
+      nextLabel.textContent = 'Sending…';
+      nextBtn.disabled = true;
+      backBtn.disabled = true;
+
+      try {
+        await fetch(FORMSUBMIT_ENDPOINT, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: fd
+        });
+        goTo('thanks');
+      } catch (err) {
+        console.error('Brief submit failed:', err);
+        errorBox.hidden = false;
+        nextLabel.textContent = prevLabel;
+        nextBtn.disabled = false;
+        backBtn.disabled = false;
+      }
+    }
+
+    /* ---------- thank-you actions ---------- */
+    bookLink.href = CALENDLY_URL;
+    doneBtn.addEventListener('click', close);
+
+    /* ---------- triggers ---------- */
+    document.addEventListener('click', e => {
+      const trigger = e.target.closest('[data-action="open-brief"]');
+      if (trigger) {
+        e.preventDefault();
+        // reset to step 1 each open
+        form.reset();
+        state.step = 1; state.project_type = ''; state.budget = ''; state.timeline = '';
+        form.querySelectorAll('.brief-opt.is-selected').forEach(b => b.classList.remove('is-selected'));
+        goTo(1);
+        open();
+        return;
+      }
+      const book = e.target.closest('[data-action="book-call"]');
+      if (book) {
+        e.preventDefault();
+        window.open(CALENDLY_URL, '_blank', 'noopener');
+      }
+    });
+
+    /* ---------- close interactions ---------- */
+    closeBtn.addEventListener('click', close);
+    backdrop.addEventListener('click', close);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && root.classList.contains('open')) close();
+    });
+
+    /* ---------- auto-open via #start-project (cross-page entry) ---------- */
+    function maybeOpenFromHash() {
+      if (location.hash === '#start-project') {
+        form.reset();
+        state.step = 1; state.project_type = ''; state.budget = ''; state.timeline = '';
+        form.querySelectorAll('.brief-opt.is-selected').forEach(b => b.classList.remove('is-selected'));
+        goTo(1);
+        open();
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+    }
+    maybeOpenFromHash();
+    window.addEventListener('hashchange', maybeOpenFromHash);
+  })();
+  </script>
+</body>
+</html>

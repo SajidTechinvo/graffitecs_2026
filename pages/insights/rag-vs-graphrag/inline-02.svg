@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0E0E10" stroke-opacity="0.05"></path></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#F5F3EE"></rect>
+  <rect width="1600" height="900" fill="url(#g)"></rect>
+  <g stroke="#0E0E10" stroke-opacity="0.3" stroke-width="1.5" fill="none">
+    <path d="M 28 46 L 28 28 L 46 28"></path><path d="M 1572 46 L 1572 28 L 1554 28"></path>
+    <path d="M 28 854 L 28 872 L 46 872"></path><path d="M 1572 854 L 1572 872 L 1554 872"></path>
+  </g>
+  <text x="46" y="50" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" font-weight="500" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">INLINE · GraphRAG · structural retrieval</text>
+  <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0E0E10" fill-opacity="0.7"></path></marker></defs>
+  <text x="800" y="140" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="34" font-weight="700" fill="#0E0E10">GraphRAG · retrieve a subgraph, not a top-K list</text>
+  <text x="800" y="180" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">EXTRACT ENTITIES · BUILD TYPED EDGES · QUERY THE STRUCTURE</text>
+
+  
+  <text x="80" y="260" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">INDEX-TIME · 6–8× COST OF FLAT RAG</text>
+  <g><rect x="80" y="280" width="200" height="80" rx="12" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="180" y="315" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="18" font-weight="700" fill="#0E0E10">Docs</text>
+    <text x="180" y="338" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.55">120k chunks</text></g>
+  <line x1="280" y1="320" x2="350" y2="320" stroke="#0E0E10" stroke-opacity="0.7" stroke-width="1.8" marker-end="url(#a2)"></line>
+  <g><rect x="350" y="280" width="240" height="80" rx="12" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="470" y="315" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="18" font-weight="700" fill="#0E0E10">Entity extraction</text>
+    <text x="470" y="338" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.55">LLM pass · per chunk</text></g>
+  <line x1="590" y1="320" x2="660" y2="320" stroke="#0E0E10" stroke-opacity="0.7" stroke-width="1.8" marker-end="url(#a2)"></line>
+  <g><rect x="660" y="280" width="240" height="80" rx="12" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="780" y="315" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="18" font-weight="700" fill="#0E0E10">Edge inference</text>
+    <text x="780" y="338" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.55">typed: derives · cites · refs</text></g>
+  <line x1="900" y1="320" x2="970" y2="320" stroke="#0E0E10" stroke-opacity="0.7" stroke-width="1.8" marker-end="url(#a2)"></line>
+  <g><rect x="970" y="280" width="220" height="80" rx="12" fill="#A8D94A" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="1080" y="315" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="18" font-weight="700" fill="#0E0E10">Property graph</text>
+    <text x="1080" y="338" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.7">~480k edges</text></g>
+  <g><rect x="1230" y="280" width="290" height="80" rx="12" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="1375" y="315" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="18" font-weight="700" fill="#0E0E10">+ vector index</text>
+    <text x="1375" y="338" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.55">used for entry-point lookup</text></g>
+
+  
+  <g transform="translate(0,400)">
+    <text x="80" y="0" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">QUERY-TIME · &#34;WHICH RISKS DEPEND ON THE NEW VENDOR&#39;S COMPLIANCE GAP?&#34;</text>
+    <g stroke="#0E0E10" stroke-opacity="0.4" fill="none" stroke-width="1.5">
+      <line x1="200" y1="120" x2="380" y2="80"></line><line x1="380" y1="80" x2="560" y2="140"></line>
+      <line x1="380" y1="80" x2="380" y2="220"></line><line x1="200" y1="120" x2="220" y2="280"></line>
+      <line x1="220" y1="280" x2="380" y2="220"></line><line x1="380" y1="220" x2="560" y2="140"></line>
+      <line x1="560" y1="140" x2="700" y2="240"></line><line x1="380" y1="220" x2="700" y2="240"></line>
+    </g>
+    <g>
+      <circle cx="200" cy="120" r="40" fill="#A8D94A" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="2"></circle>
+      <text x="200" y="125" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="13" font-weight="700" fill="#0E0E10">vendor</text>
+      <text x="200" y="180" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="10" fill="#0E0E10" fill-opacity="0.55">[entry point]</text>
+      <circle cx="380" cy="80" r="32" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="2"></circle>
+      <text x="380" y="85" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10">contract</text>
+      <circle cx="380" cy="220" r="32" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="2"></circle>
+      <text x="380" y="225" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10">policy</text>
+      <circle cx="560" cy="140" r="36" fill="#A8D94A" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="2"></circle>
+      <text x="560" y="145" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="13" font-weight="700" fill="#0E0E10">gap</text>
+      <circle cx="220" cy="280" r="28" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="2"></circle>
+      <text x="220" y="285" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="10" fill="#0E0E10">audit</text>
+      <circle cx="700" cy="240" r="40" fill="#A8D94A" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="2"></circle>
+      <text x="700" y="245" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="13" font-weight="700" fill="#0E0E10">risk</text>
+    </g>
+    <text x="380" y="60" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="10" fill="#0E0E10" fill-opacity="0.55">references</text>
+    <text x="500" y="115" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="10" fill="#0E0E10" fill-opacity="0.55">violates</text>
+    <text x="640" y="195" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="10" fill="#0E0E10" fill-opacity="0.55">causes</text>
+
+    
+    <g transform="translate(880,0)">
+      <rect x="0" y="40" width="640" height="280" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+      <text x="20" y="80" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">RETURNED SUBGRAPH (3 HOPS)</text>
+      <text x="20" y="115" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="20" font-weight="700" fill="#0E0E10">3 entities · 4 typed edges · 11 evidence chunks</text>
+      <line x1="20" y1="135" x2="620" y2="135" stroke="#0E0E10" stroke-opacity="0.18"></line>
+      <text x="20" y="170" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.7">vendor —[references]→ contract</text>
+      <text x="20" y="195" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.7">contract —[violates]→ gap</text>
+      <text x="20" y="220" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.7">gap —[causes]→ risk · [HIGH]</text>
+      <text x="20" y="245" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.7">policy —[supersedes]→ contract</text>
+      <line x1="20" y1="270" x2="620" y2="270" stroke="#0E0E10" stroke-opacity="0.18"></line>
+      <text x="20" y="300" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55">Plain RAG would return 5 disjoint chunks. The structure is the answer.</text>
+    </g>
+  </g></svg>

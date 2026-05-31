@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0E0E10" stroke-opacity="0.05"></path></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#F5F3EE"></rect>
+  <rect width="1600" height="900" fill="url(#g)"></rect>
+  <g stroke="#0E0E10" stroke-opacity="0.3" stroke-width="1.5" fill="none">
+    <path d="M 28 46 L 28 28 L 46 28"></path><path d="M 1572 46 L 1572 28 L 1554 28"></path>
+    <path d="M 28 854 L 28 872 L 46 872"></path><path d="M 1572 854 L 1572 872 L 1554 872"></path>
+  </g>
+  <text x="46" y="50" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" font-weight="500" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">DIAGRAM · Decision tree</text>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0E0E10" fill-opacity="0.7"></path></marker></defs>
+  <text x="800" y="140" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="34" font-weight="700" fill="#0E0E10">Which retrieval pattern?</text>
+  <g><rect x="640" y="200" width="320" height="90" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="800" y="243" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Start</text>
+    <text x="800" y="267" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">answer one question first</text>
+  </g>
+  <g><rect x="640" y="360" width="320" height="80" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="800" y="398" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Multi-hop reasoning?</text>
+    <text x="800" y="422" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">do queries cross 2+ entities?</text>
+  </g>
+  <g stroke="#0E0E10" stroke-opacity="0.7" stroke-width="1.8" fill="none"><path d="M 800 290 L 800 360" marker-end="url(#arr)"></path></g>
+  <g><rect x="280" y="520" width="360" height="80" rx="14" fill="#fff" stroke="#6B6B70" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="460" y="558" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Plain RAG</text>
+    <text x="460" y="582" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">independent docs · top-k similar</text>
+  </g>
+  <g><rect x="700" y="520" width="320" height="80" rx="14" fill="#fff" stroke="#6B6B70" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="860" y="558" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Hybrid RAG</text>
+    <text x="860" y="582" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">vector + keyword + filter</text>
+  </g>
+  <g><rect x="1080" y="520" width="360" height="80" rx="14" fill="#fff" stroke="#A8D94A" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="1260" y="558" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">GraphRAG</text>
+    <text x="1260" y="582" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">typed edges · subgraph queries</text>
+  </g>
+  <g stroke="#0E0E10" stroke-opacity="0.7" stroke-width="1.8" fill="none"><path d="M 700 440 L 460 520" marker-end="url(#arr)"></path></g>
+  <g stroke="#0E0E10" stroke-opacity="0.7" stroke-width="1.8" fill="none"><path d="M 800 440 L 820 520" marker-end="url(#arr)"></path></g>
+  <g stroke="#0E0E10" stroke-opacity="0.7" stroke-width="1.8" fill="none"><path d="M 900 440 L 1180 520" marker-end="url(#arr)"></path></g>
+  <text x="500" y="500" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55">no</text>
+  <text x="820" y="500" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55">sometimes</text>
+  <text x="1140" y="500" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55">yes &amp; structural</text>
+  
+  <text x="800" y="700" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.6">RELATIVE COST (vs flat RAG = 1×)</text>
+  <g><rect x="280" y="730" width="360" height="90" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="460" y="773" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">1× index · 1× query</text>
+    <text x="460" y="797" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">2 weeks to ship</text>
+  </g>
+  <g><rect x="700" y="730" width="320" height="90" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="860" y="773" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">1.1× / 1.2×</text>
+    <text x="860" y="797" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">4 weeks to ship</text>
+  </g>
+  <g><rect x="1080" y="730" width="360" height="90" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="1260" y="773" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">6–8× index · 3× store</text>
+    <text x="1260" y="797" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">10–14 weeks to ship</text>
+  </g></svg>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0E0E10" stroke-opacity="0.05"></path></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#F5F3EE"></rect>
+  <rect width="1600" height="900" fill="url(#g)"></rect>
+  <g stroke="#0E0E10" stroke-opacity="0.3" stroke-width="1.5" fill="none">
+    <path d="M 28 46 L 28 28 L 46 28"></path><path d="M 1572 46 L 1572 28 L 1554 28"></path>
+    <path d="M 28 854 L 28 872 L 46 872"></path><path d="M 1572 854 L 1572 872 L 1554 872"></path>
+  </g>
+  <text x="46" y="50" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" font-weight="500" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">DIAGRAM · DocEngine pipeline</text>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0E0E10" fill-opacity="0.7"></path></marker></defs>
+  <text x="800" y="160" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="36" font-weight="700" fill="#0E0E10">A single BRD → an entire backlog</text>
+  <text x="800" y="200" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="14" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">3–5 WEEKS  →  ~7 MINUTES</text>
+  <g><rect x="100" y="360" width="200" height="160" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="200" y="438" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">BRD</text>
+    <text x="200" y="462" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">business intent</text>
+  </g><circle cx="270" cy="390" r="16" fill="#A8D94A"></circle><text x="270" y="396" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="16" font-weight="700" fill="#0E0E10">A</text><g><rect x="340" y="360" width="200" height="160" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="440" y="438" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">SRD</text>
+    <text x="440" y="462" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">derives from BRD</text>
+  </g><circle cx="510" cy="390" r="16" fill="#A8D94A"></circle><text x="510" y="396" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="16" font-weight="700" fill="#0E0E10">A</text><g><rect x="580" y="360" width="200" height="160" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="680" y="438" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">FRS</text>
+    <text x="680" y="462" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">functional spec</text>
+  </g><circle cx="750" cy="390" r="16" fill="#A8D94A"></circle><text x="750" y="396" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="16" font-weight="700" fill="#0E0E10">B</text><g><rect x="820" y="360" width="200" height="160" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="920" y="438" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Epics</text>
+    <text x="920" y="462" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">feature buckets</text>
+  </g><circle cx="990" cy="390" r="16" fill="#A8D94A"></circle><text x="990" y="396" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="16" font-weight="700" fill="#0E0E10">A</text><g><rect x="1060" y="360" width="200" height="160" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="1160" y="438" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Stories</text>
+    <text x="1160" y="462" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">user-sized</text>
+  </g><circle cx="1230" cy="390" r="16" fill="#A8D94A"></circle><text x="1230" y="396" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="16" font-weight="700" fill="#0E0E10">C</text><g><rect x="1300" y="360" width="200" height="160" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="1400" y="438" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Tasks</text>
+    <text x="1400" y="462" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">dev-ready</text>
+  </g><circle cx="1470" cy="390" r="16" fill="#A8D94A"></circle><text x="1470" y="396" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="16" font-weight="700" fill="#0E0E10">B</text><g stroke="#0E0E10" stroke-opacity="0.7" stroke-width="1.8" fill="none"><path d="M 304 440 L 336 440" marker-end="url(#arr)"></path></g><g stroke="#0E0E10" stroke-opacity="0.7" stroke-width="1.8" fill="none"><path d="M 544 440 L 576 440" marker-end="url(#arr)"></path></g><g stroke="#0E0E10" stroke-opacity="0.7" stroke-width="1.8" fill="none"><path d="M 784 440 L 816 440" marker-end="url(#arr)"></path></g><g stroke="#0E0E10" stroke-opacity="0.7" stroke-width="1.8" fill="none"><path d="M 1024 440 L 1056 440" marker-end="url(#arr)"></path></g><g stroke="#0E0E10" stroke-opacity="0.7" stroke-width="1.8" fill="none"><path d="M 1264 440 L 1296 440" marker-end="url(#arr)"></path></g>
+  <text x="800" y="600" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.6">each node carries a self-graded quality score · A/B = ship · C/D/F = human review</text>
+  <text x="800" y="700" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="20" font-weight="600" fill="#0E0E10">Export → PDF · Word · Excel · Markdown</text>
+  <line x1="200" y1="745" x2="1400" y2="745" stroke="#0E0E10" stroke-opacity="0.15"></line>
+  <text x="800" y="800" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.5">graphRAG retrieves a SUBGRAPH between stages — derives-from · implements · tests · references</text></svg>

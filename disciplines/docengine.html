@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GBQH12X4MY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-GBQH12X4MY');
+    </script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<title>DocEngine — AI document generation: BRD → SRD → FRS → backlog | Graffitecs</title>
+<meta name="description" content="DocEngine turns a single brief into a full project plan in minutes. Multi-provider AI (OpenAI, Claude, Azure, OpenRouter), per-section quality grades, governance-ready." />
+<meta name="keywords" content="DocEngine, AI document generation, BRD to backlog, SRD generator, FRS generator, AI requirements, requirements automation, AI project planning" />
+<meta name="author" content="Graffitecs" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://graffitecs.com/disciplines/docengine.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Graffitecs" />
+<meta property="og:title" content="DocEngine — AI document generation, BRD to backlog | Graffitecs" />
+<meta property="og:description" content="Turn a single brief into a full project plan in minutes. Multi-provider AI, per-section quality grades, governance-ready." />
+<meta property="og:url" content="https://graffitecs.com/disciplines/docengine.html" />
+<meta property="og:image" content="https://graffitecs.com/og-default.jpg" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="DocEngine — AI document generation | Graffitecs" />
+<meta name="twitter:description" content="BRD → SRD → FRS → Epics → Stories → Tasks. Multi-provider AI, governance-ready." />
+<meta name="twitter:image" content="https://graffitecs.com/og-default.jpg" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "DocEngine",
+  "url": "https://graffitecs.com/disciplines/docengine.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web",
+  "description": "DocEngine — a guided AI pipeline from BRD to SRD to FRS to Epics to Stories to Tasks, with A-F quality grades per section.",
+  "publisher": {
+  "@type": "Organization",
+  "name": "Graffitecs",
+  "url": "https://graffitecs.com/",
+  "logo": "https://graffitecs.com/favicon.svg",
+  "description": "A Dubai-based software studio building custom web apps, AI products and developer tools for enterprises across the GCC.",
+  "foundingDate": "2017",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Dubai",
+    "addressRegion": "DMCC",
+    "addressCountry": "AE"
+  },
+  "sameAs": [
+    "https://linkedin.com/company/graffitecs",
+    "https://github.com/graffitecs"
+  ]
+},
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          lime: { DEFAULT: '#A8D94A', 500: '#A8D94A', 600: '#95c83a' },
+          ink: '#0E0E10', card: '#1A1A1D', mute: '#6B6B70',
+          divider: '#E8E6E0', paper: '#F5F3EE',
+          brand: '#16163a',
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+          body: ['Inter', 'system-ui', 'sans-serif'],
+          script: ['Caveat', 'cursive'],
+          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        },
+      },
+    },
+  };
+</script>
+<link rel="stylesheet" href="../src/styles.css" />
+<link rel="stylesheet" href="_shared.css" />
+<style>
+  :root { --accent: #A8D94A; --brand: #16163a; }
+  .accent-fill { background: var(--accent); }
+  .accent-text { color: var(--accent); }
+  .brand-bg { background: var(--brand); }
+  .brand-text { color: var(--brand); }
+  .shot-frame {
+    background: linear-gradient(135deg, #1f1f4a 0%, #0b0b22 100%);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 30px 80px -20px rgba(22,22,58,.55), 0 0 0 1px rgba(168,217,74,.04) inset;
+  }
+  .pipe-step {
+    transition: transform .35s, border-color .35s, background-color .35s;
+  }
+  .pipe-step:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .doc-row { transition: background .25s, padding-left .25s; }
+  .doc-row:hover { background: rgba(168,217,74,.08); padding-left: 12px; }
+  .grade-pill { font-family: 'JetBrains Mono', monospace; }
+</style>
+</head>
+<body class="paper">
+  <div id="cursor" class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- ========== NAV ========== -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-6 bg-transparent">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 flex items-center justify-between gap-6">
+      <a href="../index.html" class="inline-flex items-center gap-2 select-none" aria-label="Graffitecs home">
+        <svg width="150" height="38" viewBox="0 0 180 46" aria-hidden="true">
+          <path d="M6 34 C 40 26, 100 44, 172 28" stroke="#A8D94A" stroke-width="10" stroke-linecap="round" fill="none" opacity=".95"/>
+          <text x="6" y="30" font-family="Caveat, cursive" font-weight="700" font-size="34" fill="#0E0E10" style="letter-spacing:-0.5px">Graffitecs</text>
+        </svg>
+      </a>
+      <nav class="hidden lg:flex items-center gap-1 text-[13.5px] font-medium">
+        <a href="../index.html#services" class="relative px-4 py-2 text-ink/80 hover:text-ink transition-colors group"><span>Services</span><span class="nav-underline"></span></a>
+        <a href="../index.html#work" class="relative px-4 py-2 text-ink/80 hover:text-ink transition-colors group"><span>Work</span><span class="nav-underline"></span></a>
+        <a href="../index.html#process" class="relative px-4 py-2 text-ink/80 hover:text-ink transition-colors group"><span>Process</span><span class="nav-underline"></span></a>
+        <a href="../index.html#why" class="relative px-4 py-2 text-ink/80 hover:text-ink transition-colors group"><span>About</span><span class="nav-underline"></span></a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <span class="magnet" data-magnet>
+          <a href="https://app.docengine.dev/login" target="_blank" rel="noopener" class="hidden md:inline-flex group relative items-center gap-2 bg-ink text-paper rounded-full pl-5 pr-2 py-2 text-[13.5px] font-medium overflow-hidden whitespace-nowrap">
+            <span class="relative z-10 transition-colors group-hover:text-ink whitespace-nowrap">Visit DocEngine</span>
+            <span class="relative z-10 w-7 h-7 rounded-full bg-lime text-ink flex items-center justify-center transition-transform group-hover:rotate-45">
+              <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 10 L10 2 M10 2 H4 M10 2 V8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+            </span>
+            <span class="absolute inset-0 bg-lime scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500"></span>
+          </a>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HERO ========== -->
+    <section id="top" class="relative pt-32 md:pt-40 pb-20 overflow-hidden">
+      <div aria-hidden="true" class="absolute inset-0 pointer-events-none">
+        <div class="absolute -right-40 -top-20 w-[560px] h-[560px] blob" style="background: radial-gradient(closest-side, var(--accent) 0%, rgba(168,217,74,.30) 55%, transparent 75%); filter:blur(8px); opacity:.5"></div>
+        <div class="absolute right-[18%] top-[42%] w-24 h-24 brand-bg float1" style="border-radius: 28% 72% 54% 46% / 46% 44% 56% 54%"></div>
+        <div class="absolute right-[6%] top-[26%] w-10 h-10 rotate-12 border-2 border-ink float2"></div>
+        <div class="absolute right-[26%] top-[68%] w-14 h-14 rounded-full border-[5px] border-ink float3"></div>
+        <div class="hero-grid"></div>
+      </div>
+
+      <div class="relative max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="reveal crumb flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-mute font-medium">
+          <a href="../index.html">Graffitecs</a>
+          <span>/</span>
+          <a href="../index.html#work">Work</a>
+          <span>/</span>
+          <span class="text-ink">DocEngine</span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10 items-end mt-10">
+          <div class="lg:col-span-9">
+            <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium" data-delay="1">
+              <span class="h-px w-8 bg-ink/30"></span>Case study · AI &amp; Documentation
+            </div>
+            <h1 class="reveal mt-7 font-display font-bold text-[clamp(2.4rem,7.5vw,7rem)] leading-[0.95] tracking-tight" data-delay="2">
+              From a single BRD<br/>
+              to a
+              <span class="relative inline-block">
+                <span class="relative z-10">whole project</span>
+                <svg class="swoosh absolute left-0 -bottom-3 w-full" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="swoosh-path scribble-stroke" d="M10 28 C 120 10, 260 38, 400 18 S 570 14, 592 24" stroke="#A8D94A" stroke-width="14" stroke-linecap="round" fill="none"/>
+                </svg>
+              </span>
+              <br/>plan — in minutes.
+            </h1>
+            <p class="reveal mt-8 max-w-[60ch] text-lg md:text-xl text-ink/70 leading-relaxed" data-delay="3">
+              <strong class="text-ink">DocEngine</strong> is an AI-powered platform that generates a Business Requirements Document from plain-text input, then derives SRDs, FRS, Epics, User Stories, and Tasks from it — with quality scoring, GraphRAG knowledge graphs, and PDF / Word / Excel / Markdown export.
+            </p>
+            <div class="reveal mt-10 flex flex-wrap items-center gap-4" data-delay="4">
+              <span class="magnet" data-magnet data-strength="22">
+                <a href="https://app.docengine.dev/signup" target="_blank" rel="noopener" class="group relative inline-flex items-center gap-3 bg-ink text-paper rounded-full pl-6 pr-2 py-2.5 text-[15px] font-medium overflow-hidden">
+                  <span class="relative z-10 transition-colors group-hover:text-ink">Try DocEngine</span>
+                  <span class="relative z-10 w-9 h-9 rounded-full bg-lime text-ink flex items-center justify-center transition-transform group-hover:rotate-45">
+                    <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 12 L12 2 M12 2 H5 M12 2 V9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+                  </span>
+                  <span class="absolute inset-0 bg-lime scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500"></span>
+                </a>
+              </span>
+              <span class="magnet" data-magnet data-strength="14">
+                <a href="https://docengine.dev/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 text-[15px] font-medium border border-ink/20 rounded-full hover:border-ink transition-colors">
+                  <span class="w-2 h-2 rounded-full bg-lime"></span>docengine.dev ↗
+                </a>
+              </span>
+            </div>
+          </div>
+          <div class="lg:col-span-3 flex lg:justify-end">
+            <div class="reveal max-w-xs" data-delay="5">
+              <div class="font-script text-3xl text-ink/90 leading-tight -rotate-2">"You focus on<br/>decisions —<br/>AI handles<br/>the documents."</div>
+              <p class="mt-4 text-sm text-mute">Multi-provider AI: OpenAI, Anthropic Claude, Azure OpenAI, OpenRouter — pick the engine that matches your governance.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI strip -->
+        <div class="reveal mt-20 grid grid-cols-2 md:grid-cols-4 gap-3" data-delay="6">
+          <div class="kpi-tile p-6 rounded-2xl bg-paper border border-ink/10">
+            <div class="font-display text-4xl md:text-5xl font-bold leading-none">80<span class="text-lime">%</span></div>
+            <div class="mt-3 text-xs tracking-[0.18em] uppercase text-mute">Faster doc creation</div>
+          </div>
+          <div class="kpi-tile p-6 rounded-2xl bg-paper border border-ink/10">
+            <div class="font-display text-4xl md:text-5xl font-bold leading-none">5<span class="text-lime">+</span></div>
+            <div class="mt-3 text-xs tracking-[0.18em] uppercase text-mute">Document types derived</div>
+          </div>
+          <div class="kpi-tile p-6 rounded-2xl bg-paper border border-ink/10">
+            <div class="font-display text-4xl md:text-5xl font-bold leading-none">4</div>
+            <div class="mt-3 text-xs tracking-[0.18em] uppercase text-mute">Export formats</div>
+          </div>
+          <div class="kpi-tile p-6 rounded-2xl bg-paper border border-ink/10">
+            <div class="font-display text-4xl md:text-5xl font-bold leading-none">A&ndash;F</div>
+            <div class="mt-3 text-xs tracking-[0.18em] uppercase text-mute">Per-section quality grades</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SHOWCASE 1 — AI Generation ========== -->
+    <section class="relative py-24 md:py-32 bg-ink text-paper overflow-hidden">
+      <div class="grain absolute inset-0 opacity-30" aria-hidden="true"></div>
+      <div class="relative max-w-[1400px] mx-auto px-6 md:px-10 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5">
+          <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-paper/60 font-medium">
+            <span class="h-px w-8 bg-paper/30"></span>AI generation
+          </div>
+          <h2 class="reveal mt-5 font-display text-4xl md:text-5xl font-bold leading-[1.0] tracking-tight" data-delay="1">
+            From requirements to<br/>complete documents<br/>in minutes.
+          </h2>
+          <p class="reveal mt-6 text-paper/70 text-lg leading-relaxed" data-delay="2">
+            Upload a structured BRD. From that BRD, DocEngine derives SRDs, FRS, Epics, User Stories, and Tasks — then refine section-by-section until every detail is right.
+          </p>
+          <ul class="reveal mt-8 space-y-3" data-delay="3">
+            <li class="doc-row flex items-start gap-3 py-2 -mx-3 px-3 rounded-lg"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-lime shrink-0"></span><span>Multi-provider AI — OpenAI, Claude, Azure OpenAI, OpenRouter</span></li>
+            <li class="doc-row flex items-start gap-3 py-2 -mx-3 px-3 rounded-lg"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-lime shrink-0"></span><span>Template-driven document generation</span></li>
+            <li class="doc-row flex items-start gap-3 py-2 -mx-3 px-3 rounded-lg"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-lime shrink-0"></span><span>Section-by-section refinement &amp; editing</span></li>
+            <li class="doc-row flex items-start gap-3 py-2 -mx-3 px-3 rounded-lg"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-lime shrink-0"></span><span>Automatic structure with table of contents</span></li>
+          </ul>
+        </div>
+        <div class="lg:col-span-7">
+          <div class="reveal shot-frame rounded-3xl p-3 md:p-4" data-delay="2">
+            <div class="rounded-2xl overflow-hidden bg-[#0b0b22]">
+              <img src="https://docengine.dev/assets/images/generation-overview.png" alt="DocEngine — AI document generation, real-time progress tracking with BRD analysis and document generation steps" class="w-full block" loading="lazy" />
+            </div>
+          </div>
+          <div class="reveal mt-4 flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-paper/50 font-mono" data-delay="3">
+            <span class="w-2 h-2 rounded-full bg-lime"></span>docengine — ai generator
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PIPELINE ========== -->
+    <section class="relative py-24 md:py-32 bg-paper">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="grid md:grid-cols-12 gap-8 items-end mb-14">
+          <div class="md:col-span-6">
+            <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium">
+              <span class="h-px w-8 bg-ink/30"></span>The pipeline
+            </div>
+            <h2 class="reveal mt-5 font-display text-5xl md:text-6xl font-bold leading-[0.95] tracking-tight" data-delay="1">
+              One BRD in.<br/>
+              <span class="relative inline-block">A project plan out.
+                <svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 8 C 120 -2, 260 14, 396 4" stroke="#A8D94A" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+              </span>
+            </h2>
+          </div>
+          <div class="md:col-span-5 md:col-start-8">
+            <p class="reveal text-lg text-ink/70 leading-relaxed" data-delay="2">Each derivation step uses the upstream document as grounded context. Sections are scored, gaps are flagged, and weak passages can be regenerated without losing the rest.</p>
+          </div>
+        </div>
+
+        <ol class="grid md:grid-cols-5 gap-4">
+          <li class="pipe-step reveal p-6 rounded-2xl border border-ink/10 bg-paper">
+            <div class="font-mono text-xs text-mute">01</div>
+            <div class="mt-4 font-display text-xl font-semibold">BRD</div>
+            <p class="mt-2 text-[14px] text-ink/70 leading-relaxed">Business Requirements Document — generated from your plain text input.</p>
+          </li>
+          <li class="pipe-step reveal p-6 rounded-2xl border border-ink/10 bg-paper" data-delay="1">
+            <div class="font-mono text-xs text-mute">02</div>
+            <div class="mt-4 font-display text-xl font-semibold">SRD</div>
+            <p class="mt-2 text-[14px] text-ink/70 leading-relaxed">Software Requirements — derived directly from the BRD context.</p>
+          </li>
+          <li class="pipe-step reveal p-6 rounded-2xl border border-ink/10 bg-paper" data-delay="2">
+            <div class="font-mono text-xs text-mute">03</div>
+            <div class="mt-4 font-display text-xl font-semibold">FRS</div>
+            <p class="mt-2 text-[14px] text-ink/70 leading-relaxed">Functional Requirements Spec — formal, structured, traceable.</p>
+          </li>
+          <li class="pipe-step reveal p-6 rounded-2xl border border-ink/10 bg-paper" data-delay="3">
+            <div class="font-mono text-xs text-mute">04</div>
+            <div class="mt-4 font-display text-xl font-semibold">Epics &amp; Stories</div>
+            <p class="mt-2 text-[14px] text-ink/70 leading-relaxed">Agile work breakdown, ready for the backlog.</p>
+          </li>
+          <li class="pipe-step reveal p-6 rounded-2xl bg-ink text-paper" data-delay="4">
+            <div class="font-mono text-xs text-paper/60">05</div>
+            <div class="mt-4 font-display text-xl font-semibold text-lime">Tasks</div>
+            <p class="mt-2 text-[14px] text-paper/70 leading-relaxed">One-click conversion to Milestones &amp; Tasks on your project board.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== SHOWCASE 2 — Quality scoring ========== -->
+    <section class="relative py-24 md:py-32 bg-paper border-t border-ink/10">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 order-2 lg:order-1">
+          <div class="reveal shot-frame rounded-3xl p-3 md:p-4" style="background: linear-gradient(135deg, #1a1a3a 0%, #0b0b22 100%);">
+            <div class="rounded-2xl overflow-hidden">
+              <img src="https://docengine.dev/assets/images/ai-brain-dashboard.png" alt="DocEngine — AI Brain Dashboard with BRD Quality Score, Validation, and Enhancement features" class="w-full block" loading="lazy" />
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-5 order-1 lg:order-2">
+          <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium">
+            <span class="h-px w-8 bg-ink/30"></span>Quality intelligence
+          </div>
+          <h2 class="reveal mt-5 font-display text-4xl md:text-5xl font-bold leading-[1.0] tracking-tight" data-delay="1">
+            Every doc<br/>
+            <span class="relative inline-block">graded.
+              <svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 8 C 60 -2, 140 14, 196 4" stroke="#A8D94A" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+            </span>
+            Section by section.
+          </h2>
+          <p class="reveal mt-6 text-ink/70 text-lg leading-relaxed" data-delay="2">
+            Every document is analysed for completeness, clarity and consistency. You get an overall score from 0&ndash;100 and per-section A&ndash;F grades, plus AI-powered suggestions to fill the gaps.
+          </p>
+
+          <div class="reveal mt-8 p-6 rounded-2xl bg-ink text-paper" data-delay="3">
+            <div class="flex items-center justify-between text-xs tracking-[0.22em] uppercase text-paper/60">
+              <span>SRD Validation</span>
+              <span>Overall</span>
+            </div>
+            <div class="mt-2 flex items-baseline justify-between">
+              <div class="font-display text-2xl font-semibold">Document Score</div>
+              <div class="font-display text-4xl font-bold text-lime">87<span class="text-paper/50 text-lg">/100</span> <span class="grade-pill ml-2 px-2 py-0.5 text-sm rounded bg-lime text-ink">A</span></div>
+            </div>
+            <ul class="mt-6 divide-y divide-white/10">
+              <li class="flex items-center justify-between py-3"><span>Executive Summary</span><span class="grade-pill text-sm px-2 py-0.5 rounded bg-lime/20 text-lime">A</span></li>
+              <li class="flex items-center justify-between py-3"><span>Architecture Overview</span><span class="grade-pill text-sm px-2 py-0.5 rounded bg-lime/10 text-lime">B</span></li>
+              <li class="flex items-center justify-between py-3"><span>Database Design</span><span class="grade-pill text-sm px-2 py-0.5 rounded bg-white/10 text-paper/80">C</span></li>
+              <li class="flex items-center justify-between py-3"><span class="text-paper/60">Security &amp; Compliance</span><span class="grade-pill text-sm px-2 py-0.5 rounded bg-red-500/15 text-red-300">Missing</span></li>
+            </ul>
+            <div class="mt-4 text-sm text-paper/60">AI suggestion: <span class="text-lime">Auto-generate Security &amp; Compliance from your BRD context →</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SHOWCASE 3 — Knowledge Graph ========== -->
+    <section class="relative py-24 md:py-32 brand-bg text-paper overflow-hidden">
+      <svg class="absolute inset-0 w-full h-full opacity-[0.06]" aria-hidden="true">
+        <defs><pattern id="dg" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#F5F3EE" stroke-width="1"/></pattern></defs>
+        <rect width="100%" height="100%" fill="url(#dg)"/>
+      </svg>
+      <div class="relative max-w-[1400px] mx-auto px-6 md:px-10 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5">
+          <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-paper/60 font-medium">
+            <span class="h-px w-8 bg-paper/30"></span>GraphRAG knowledge graph
+          </div>
+          <h2 class="reveal mt-5 font-display text-4xl md:text-5xl font-bold leading-[1.0] tracking-tight" data-delay="1">
+            Connect every requirement<br/>to every <span class="font-script font-normal text-lime">outcome</span>.
+          </h2>
+          <p class="reveal mt-6 text-paper/75 text-lg leading-relaxed" data-delay="2">
+            DocEngine extracts entities and relationships from your documents to build a living knowledge graph. Trace requirements through to tasks — and instantly understand the impact of any change across your entire project.
+          </p>
+          <div class="reveal mt-8 grid grid-cols-2 gap-3" data-delay="3">
+            <div class="p-4 rounded-xl border border-white/10"><div class="text-xs tracking-[0.18em] uppercase text-paper/50">Entities</div><div class="mt-1 font-display text-xl">Auto-extracted</div></div>
+            <div class="p-4 rounded-xl border border-white/10"><div class="text-xs tracking-[0.18em] uppercase text-paper/50">Traceability</div><div class="mt-1 font-display text-xl">End-to-end</div></div>
+            <div class="p-4 rounded-xl border border-white/10"><div class="text-xs tracking-[0.18em] uppercase text-paper/50">Impact</div><div class="mt-1 font-display text-xl">Real-time</div></div>
+            <div class="p-4 rounded-xl border border-white/10"><div class="text-xs tracking-[0.18em] uppercase text-paper/50">Visualisation</div><div class="mt-1 font-display text-xl">Knowledge graph</div></div>
+          </div>
+        </div>
+        <div class="lg:col-span-7">
+          <div class="reveal shot-frame rounded-3xl p-3 md:p-4">
+            <div class="rounded-2xl overflow-hidden">
+              <img src="https://docengine.dev/assets/images/knowledge-hub-overview.png" alt="DocEngine — Knowledge Hub with graph visualization, entity nodes, relationships, and traceability metrics" class="w-full block" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== EXPORT ========== -->
+    <section class="relative py-24 md:py-32 bg-paper">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7">
+          <div class="reveal shot-frame rounded-3xl p-3 md:p-4" style="background: linear-gradient(135deg, #1a1a3a 0%, #0b0b22 100%);">
+            <div class="rounded-2xl overflow-hidden">
+              <img src="https://docengine.dev/assets/images/download-generated-document.png" alt="DocEngine — Download document format selection with PDF and DOCX export options" class="w-full block" loading="lazy" />
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium">
+            <span class="h-px w-8 bg-ink/30"></span>Sharing &amp; export
+          </div>
+          <h2 class="reveal mt-5 font-display text-4xl md:text-5xl font-bold leading-[1.0] tracking-tight" data-delay="1">
+            Share, export,<br/>and ship — same day.
+          </h2>
+          <p class="reveal mt-6 text-ink/70 text-lg leading-relaxed" data-delay="2">
+            Generate secure share links with expiration controls. Export to PDF, Word, Excel or Markdown. Full Arabic &amp; RTL language support, ready for stakeholders, clients, or your next steering committee.
+          </p>
+          <div class="reveal mt-8 flex flex-wrap gap-2" data-delay="3">
+            <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full bg-lime"></span>PDF</span>
+            <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full bg-lime"></span>Word (.docx)</span>
+            <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full bg-lime"></span>Excel</span>
+            <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full bg-lime"></span>Markdown</span>
+            <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full bg-lime"></span>Arabic / RTL</span>
+            <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full bg-lime"></span>Secure share links</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== WITH / WITHOUT ========== -->
+    <section class="relative py-24 md:py-32 bg-ink text-paper overflow-hidden">
+      <div class="grain absolute inset-0 opacity-30" aria-hidden="true"></div>
+      <div class="relative max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-paper/60 font-medium">
+          <span class="h-px w-8 bg-paper/30"></span>Real-life scenario
+        </div>
+        <h2 class="reveal mt-5 font-display text-5xl md:text-6xl font-bold leading-[0.95] tracking-tight" data-delay="1">
+          Same project. Two <span class="font-script font-normal text-lime">timelines</span>.
+        </h2>
+
+        <div class="reveal mt-12 grid md:grid-cols-2 gap-6" data-delay="2">
+          <div class="p-8 rounded-2xl border border-white/10 bg-white/5">
+            <div class="text-xs tracking-[0.22em] uppercase text-paper/50">Without DocEngine</div>
+            <ul class="mt-4 space-y-3 text-paper/80">
+              <li class="flex items-start gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-paper/40 shrink-0"></span>Weeks to prepare documents</li>
+              <li class="flex items-start gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-paper/40 shrink-0"></span>Manual content creation</li>
+              <li class="flex items-start gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-paper/40 shrink-0"></span>Multiple review cycles</li>
+              <li class="flex items-start gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-paper/40 shrink-0"></span>Inconsistent outputs</li>
+            </ul>
+          </div>
+          <div class="p-8 rounded-2xl bg-lime text-ink relative overflow-hidden">
+            <div class="absolute -right-6 -top-6 font-display text-7xl font-bold opacity-20">80%</div>
+            <div class="text-xs tracking-[0.22em] uppercase text-ink/60 relative">With DocEngine — 80% faster</div>
+            <ul class="mt-4 space-y-3 relative">
+              <li class="flex items-start gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-ink shrink-0"></span>Documents generated in hours</li>
+              <li class="flex items-start gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-ink shrink-0"></span>AI-powered automation</li>
+              <li class="flex items-start gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-ink shrink-0"></span>Minimal review effort</li>
+              <li class="flex items-start gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-ink shrink-0"></span>Consistent &amp; standardized output</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ECOSYSTEM ========== -->
+    <section class="relative py-24 md:py-32 bg-paper">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="grid md:grid-cols-12 gap-8 items-end mb-12">
+          <div class="md:col-span-7">
+            <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium">
+              <span class="h-px w-8 bg-ink/30"></span>Ecosystem
+            </div>
+            <h2 class="reveal mt-5 font-display text-5xl md:text-6xl font-bold leading-[0.95]" data-delay="1">Pluggable AI,<br/>format-agnostic.</h2>
+          </div>
+          <div class="md:col-span-4 md:col-start-9">
+            <p class="reveal text-ink/70 text-[15px] leading-relaxed" data-delay="2">Bring your own model, work in the formats your team already uses, and stay inside your governance boundary.</p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="reveal p-8 rounded-2xl border border-ink/10 bg-paper">
+            <div class="text-xs tracking-[0.22em] uppercase text-mute font-medium">AI providers</div>
+            <div class="mt-6 grid grid-cols-2 gap-3">
+              <div class="tech-cell aspect-[5/2] rounded-xl border border-ink/10 flex items-center justify-center font-display text-base font-medium text-ink/80">OpenAI</div>
+              <div class="tech-cell aspect-[5/2] rounded-xl border border-ink/10 flex items-center justify-center font-display text-base font-medium text-ink/80">Anthropic Claude</div>
+              <div class="tech-cell aspect-[5/2] rounded-xl border border-ink/10 flex items-center justify-center font-display text-base font-medium text-ink/80">Azure OpenAI</div>
+              <div class="tech-cell aspect-[5/2] rounded-xl border border-ink/10 flex items-center justify-center font-display text-base font-medium text-ink/80">OpenRouter</div>
+            </div>
+          </div>
+          <div class="reveal p-8 rounded-2xl border border-ink/10 bg-paper" data-delay="1">
+            <div class="text-xs tracking-[0.22em] uppercase text-mute font-medium">Export formats</div>
+            <div class="mt-6 grid grid-cols-2 gap-3">
+              <div class="tech-cell aspect-[5/2] rounded-xl border border-ink/10 flex items-center justify-center font-display text-base font-medium text-ink/80">PDF</div>
+              <div class="tech-cell aspect-[5/2] rounded-xl border border-ink/10 flex items-center justify-center font-display text-base font-medium text-ink/80">Word (.docx)</div>
+              <div class="tech-cell aspect-[5/2] rounded-xl border border-ink/10 flex items-center justify-center font-display text-base font-medium text-ink/80">Excel</div>
+              <div class="tech-cell aspect-[5/2] rounded-xl border border-ink/10 flex items-center justify-center font-display text-base font-medium text-ink/80">Markdown · RTL</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CTA ========== -->
+    <section class="relative py-24 md:py-36 bg-ink text-paper overflow-hidden">
+      <div class="grain absolute inset-0 opacity-30" aria-hidden="true"></div>
+      <svg class="absolute inset-0 w-full h-full opacity-60" viewBox="0 0 1400 600" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-40 420 C 300 340, 700 500, 1440 380" stroke="#A8D94A" stroke-width="90" fill="none" stroke-linecap="round" opacity=".12"/>
+      </svg>
+      <div class="relative max-w-[1400px] mx-auto px-6 md:px-10 text-center">
+        <div class="reveal"><div class="inline-flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-paper/60"><span class="w-2 h-2 rounded-full bg-lime animate-pulse"></span> Live · docengine.dev</div></div>
+        <h2 class="reveal mt-6 font-display font-bold text-[clamp(2.4rem,7vw,6rem)] leading-[0.95] tracking-tight" data-delay="1">Transform your<br/>document <span class="font-script font-normal text-lime">workflow.</span></h2>
+        <div class="reveal mt-12 flex flex-col sm:flex-row items-center justify-center gap-4" data-delay="2">
+          <span class="magnet" data-magnet data-strength="22">
+            <a href="https://app.docengine.dev/signup" target="_blank" rel="noopener" class="group relative inline-flex items-center gap-3 bg-lime text-ink rounded-full pl-7 pr-2 py-3 text-lg font-semibold overflow-hidden">
+              <span class="relative z-10">Get started free</span>
+              <span class="relative z-10 w-11 h-11 rounded-full bg-ink text-lime flex items-center justify-center transition-transform group-hover:rotate-45">
+                <svg width="16" height="16" viewBox="0 0 14 14"><path d="M2 12 L12 2 M12 2 H5 M12 2 V9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+              </span>
+            </a>
+          </span>
+          <span class="magnet" data-magnet data-strength="14">
+            <a href="https://docengine.dev/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-paper/20 hover:border-paper text-sm font-medium transition-colors">Visit docengine.dev ↗</a>
+          </span>
+        </div>
+        <div class="reveal mt-12 text-sm text-paper/50" data-delay="3">A Graffitecs build · case study 01</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="relative bg-paper border-t border-ink/10 pt-20 pb-8">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+      <div class="grid lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-5">
+          <a href="../index.html" class="inline-flex items-center gap-2 select-none" aria-label="Graffitecs home">
+            <svg width="150" height="38" viewBox="0 0 180 46" aria-hidden="true">
+              <path d="M6 34 C 40 26, 100 44, 172 28" stroke="#A8D94A" stroke-width="10" stroke-linecap="round" fill="none" opacity=".95"/>
+              <text x="6" y="30" font-family="Caveat, cursive" font-weight="700" font-size="34" fill="#0E0E10" style="letter-spacing:-0.5px">Graffitecs</text>
+            </svg>
+          </a>
+          <p class="mt-6 max-w-sm text-ink/70 leading-relaxed">A small, loud studio building software that punches above its weight. Est. 2017, Dubai &amp; four timezones.</p>
+        </div>
+        <div class="lg:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-8">
+          <div><div class="text-xs tracking-[0.22em] uppercase text-mute font-medium">Other case studies</div><ul class="mt-4 space-y-2.5"><li><a href="veropm.html" class="text-[14.5px] text-ink/80 hover:text-ink transition">Vero · PMO</a></li><li><a href="../index.html#work" class="text-[14.5px] text-ink/80 hover:text-ink transition">Full archive</a></li></ul></div>
+          <div><div class="text-xs tracking-[0.22em] uppercase text-mute font-medium">DocEngine</div><ul class="mt-4 space-y-2.5"><li><a href="https://docengine.dev/" target="_blank" rel="noopener" class="text-[14.5px] text-ink/80 hover:text-ink transition">Marketing site ↗</a></li><li><a href="https://app.docengine.dev/login" target="_blank" rel="noopener" class="text-[14.5px] text-ink/80 hover:text-ink transition">Sign in ↗</a></li><li><a href="https://docengine.dev/user-manual.html" target="_blank" rel="noopener" class="text-[14.5px] text-ink/80 hover:text-ink transition">User manual ↗</a></li></ul></div>
+          <div><div class="text-xs tracking-[0.22em] uppercase text-mute font-medium">Contact</div><ul class="mt-4 space-y-2.5"><li><a href="mailto:hassan@graffitecs.com" class="text-[14.5px] text-ink/80 hover:text-ink transition">hassan@graffitecs.com</a></li><li><span class="text-[14.5px] text-ink/80">Lahore, Pakistan</span></li></ul></div>
+        </div>
+      </div>
+      <div class="mt-10 flex flex-col md:flex-row gap-4 md:items-center md:justify-between text-sm text-mute border-t border-ink/10 pt-8">
+        <div>© <span id="year"></span> Graffitecs Studio FZ-LLC. DocEngine and its assets © DocEngine.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="_template.js"></script>
+</body>
+</html>

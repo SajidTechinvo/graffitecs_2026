@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GBQH12X4MY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-GBQH12X4MY');
+    </script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<title>Insights — Engineering, AI and product writing from Graffitecs</title>
+<meta name="description" content="Field reports from production: agentic AI, RAG vs GraphRAG, multi-tenant Postgres, real-time co-editing, AI governance in the GCC, LLM evals in CI, and more." />
+<meta name="keywords" content="software engineering blog, AI insights, agentic AI, RAG GraphRAG, multi-tenant Postgres, LLM evals, AI governance GCC, product engineering" />
+<meta name="author" content="Graffitecs" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://graffitecs.com/pages/insights.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Graffitecs" />
+<meta property="og:title" content="Insights — Engineering, AI and product writing from Graffitecs" />
+<meta property="og:description" content="Field reports from production: agentic AI, RAG vs GraphRAG, multi-tenant Postgres, real-time co-editing, AI governance, and more." />
+<meta property="og:url" content="https://graffitecs.com/pages/insights.html" />
+<meta property="og:image" content="https://graffitecs.com/og-default.jpg" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Insights — Graffitecs" />
+<meta name="twitter:description" content="Engineering, AI and product writing from production." />
+<meta name="twitter:image" content="https://graffitecs.com/og-default.jpg" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "Graffitecs Insights",
+  "url": "https://graffitecs.com/pages/insights.html",
+  "description": "Engineering, AI and product writing from the Graffitecs studio.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Graffitecs",
+    "url": "https://graffitecs.com/",
+    "logo": "https://graffitecs.com/favicon.svg"
+  },
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Graffitecs", "item": "https://graffitecs.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Insights", "item": "https://graffitecs.com/pages/insights.html" }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { lime: { DEFAULT: '#A8D94A' }, ink: '#0E0E10', card: '#1A1A1D', mute: '#6B6B70', divider: '#E8E6E0', paper: '#F5F3EE' },
+    fontFamily: { display: ['"Space Grotesk"','system-ui','sans-serif'], body: ['Inter','system-ui','sans-serif'], script: ['Caveat','cursive'], mono: ['"JetBrains Mono"','ui-monospace','monospace'] },
+  }}};
+</script>
+<link rel="stylesheet" href="../src/styles.css" />
+<link rel="stylesheet" href="_shared.css" />
+<style>
+  .insight-img-real { width:100%; height:100%; object-fit: cover; display:block; transition: transform .6s ease; }
+  .insight-card:hover .insight-img-real { transform: scale(1.03); }
+</style>
+</head>
+<body class="paper">
+  <div id="cursor" class="cursor-dot" aria-hidden="true"></div>
+  <div id="header-mount" data-active="insights"></div>
+
+  <main>
+    <section class="relative pt-32 md:pt-40 pb-16 overflow-hidden">
+      <div aria-hidden="true" class="absolute inset-0 pointer-events-none">
+        <div class="absolute -right-32 top-0 w-[460px] h-[460px] blob" style="background: radial-gradient(closest-side, #A8D94A 0%, rgba(168,217,74,.30) 55%, transparent 75%); filter:blur(8px); opacity:.45"></div>
+        <div class="hero-grid"></div>
+      </div>
+      <div class="relative max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="reveal crumb flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-mute font-medium">
+          <a href="../index.html">Graffitecs</a><span>/</span><span class="text-ink">Insights</span>
+        </div>
+        <div class="grid lg:grid-cols-12 gap-10 items-end mt-10">
+          <div class="lg:col-span-9">
+            <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium" data-delay="1">
+              <span class="h-px w-8 bg-ink/30"></span>Insights · Long-form, occasional
+            </div>
+            <h1 class="reveal mt-7 font-display font-bold text-[clamp(2.4rem,7.5vw,7rem)] leading-[0.95] tracking-tight" data-delay="2">
+              Things we've<br/>
+              <span class="font-script text-[0.85em] text-ink/85">learned the hard way,</span><br/>
+              written down.
+            </h1>
+            <p class="reveal mt-8 max-w-2xl text-lg md:text-xl text-ink/75 leading-relaxed" data-delay="3">
+              We publish when we have something to say. Usually a 7&ndash;11 minute read. Always on the back of real client work, never theoretical. No "5 trends to watch" lists.
+            </p>
+          </div>
+        </div>
+
+        <!-- filter tabs -->
+        <div class="reveal mt-12 flex flex-wrap gap-2" data-delay="4" data-chip-group>
+          <button class="chip-toggle is-on px-4 py-2 rounded-full border border-ink/20 text-sm font-medium">All &middot; 10</button>
+          <button class="chip-toggle px-4 py-2 rounded-full border border-ink/20 text-sm font-medium">AI</button>
+          <button class="chip-toggle px-4 py-2 rounded-full border border-ink/20 text-sm font-medium">Engineering</button>
+          <button class="chip-toggle px-4 py-2 rounded-full border border-ink/20 text-sm font-medium">Design</button>
+          <button class="chip-toggle px-4 py-2 rounded-full border border-ink/20 text-sm font-medium">Strategy</button>
+          <button class="chip-toggle px-4 py-2 rounded-full border border-ink/20 text-sm font-medium">Studio</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED -->
+    <section class="pb-12">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <a href="insights/vero-ai-pmo-platform.html" class="reveal insight-card grid lg:grid-cols-12 gap-8 group">
+          <div class="lg:col-span-7 overflow-hidden rounded-3xl">
+            <div class="aspect-[16/10] overflow-hidden bg-divider">
+              <img src="insights/vero-ai-pmo-platform/hero.jpg" alt="Vero — AI-native PMO" width="1920" height="1080" fetchpriority="high" decoding="async" class="insight-img-real" />
+            </div>
+          </div>
+          <div class="lg:col-span-5 flex flex-col justify-center">
+            <div class="flex items-center gap-3 text-xs tracking-[0.2em] uppercase text-mute font-mono">
+              <span class="text-lime">FEATURED</span><span>&middot;</span><span>AI</span><span>&middot;</span><span>9 min read</span>
+            </div>
+            <h2 class="mt-5 font-display font-bold text-4xl md:text-5xl leading-[1] tracking-tight">Why we built an AI-native PMO instead of bolting AI onto a Gantt chart.</h2>
+            <p class="mt-5 text-ink/70 leading-relaxed text-[15.5px]">Most PMO tools added a chat box and called it AI. Vero was rebuilt around the model — knowledge graph at the core, sub-500ms collaboration, and an AI engine that touches every workflow.</p>
+            <div class="mt-6 flex items-center gap-3 text-sm">
+              <img src="insights/_authors/rania-khalil.svg" alt="Rania Khalil" class="w-8 h-8 rounded-full"/>
+              <span class="text-ink/70">By <span class="font-semibold text-ink">Rania Khalil</span></span>
+              <span class="text-mute">&middot; 09 May 2026</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- GRID -->
+    <section class="py-16 border-t border-ink/10">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
+
+          <!-- 11 -->
+          <a href="insights/mcp-shift-tools-over-models.html" class="reveal insight-card group">
+            <div class="overflow-hidden rounded-2xl bg-divider">
+              <div class="aspect-[5/4] overflow-hidden">
+                <img src="insights/mcp-shift-tools-over-models/card.jpg" alt="The MCP shift" width="1200" height="960" loading="lazy" decoding="async" class="insight-img-real"/>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>AI</span><span>&middot;</span><span>6 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">The MCP shift: why your team's tools matter more than your model.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">A year of building agentic systems on the Model Context Protocol. The model is a commodity; the toolbox isn't &mdash; and it's where projects actually win or lose.</p>
+            <div class="mt-4 text-xs text-mute">Jonas Eberle &middot; 15 May 2026</div>
+          </a>
+
+          <!-- 12 -->
+          <a href="insights/clients-ask-vs-need.html" class="reveal insight-card group" data-delay="1">
+            <div class="overflow-hidden rounded-2xl bg-divider">
+              <div class="aspect-[5/4] overflow-hidden">
+                <img src="insights/clients-ask-vs-need/card.jpg" alt="Clients ask vs need" width="1200" height="960" loading="lazy" decoding="async" class="insight-img-real"/>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>Studio</span><span>&middot;</span><span>6 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">What clients ask for vs. what they actually need.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">Five patterns from 40 engagements this year. The brief is the wish; the job is one layer underneath &mdash; and naming the gap upfront saves a quarter of wasted scope.</p>
+            <div class="mt-4 text-xs text-mute">Jonas Eberle &middot; 15 May 2026</div>
+          </a>
+
+          <!-- 02 -->
+          <a href="insights/docengine-brd-to-backlog.html" class="reveal insight-card group">
+            <div class="overflow-hidden rounded-2xl bg-divider">
+              <div class="aspect-[5/4] overflow-hidden">
+                <img src="insights/docengine-brd-to-backlog/card.jpg" alt="DocEngine BRD to backlog" width="1200" height="960" loading="lazy" decoding="async" class="insight-img-real"/>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>AI</span><span>&middot;</span><span>8 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">From a single BRD to an entire project plan in 7 minutes.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">Most teams spend 3&ndash;5 weeks turning a BRD into something developers can pick up. DocEngine collapses that into a guided AI pipeline.</p>
+            <div class="mt-4 text-xs text-mute">Tarek Saade &middot; 25 Apr 2026</div>
+          </a>
+
+          <!-- 03 -->
+          <a href="insights/rag-vs-graphrag.html" class="reveal insight-card group" data-delay="1">
+            <div class="overflow-hidden rounded-2xl bg-divider">
+              <div class="aspect-[5/4] overflow-hidden">
+                <img src="insights/rag-vs-graphrag/card.jpg" alt="RAG vs GraphRAG" width="1200" height="960" loading="lazy" decoding="async" class="insight-img-real"/>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>AI</span><span>&middot;</span><span>7 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">RAG vs GraphRAG: when a knowledge graph actually pays off.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">GraphRAG is the buzzword of 2026, and most teams reaching for it shouldn't. Decision framework with cost graphs from production deployments.</p>
+            <div class="mt-4 text-xs text-mute">Tarek Saade &middot; 18 Apr 2026</div>
+          </a>
+
+          <!-- 04 -->
+          <a href="insights/agentic-ai-enterprise-2026.html" class="reveal insight-card group" data-delay="2">
+            <div class="overflow-hidden rounded-2xl bg-divider">
+              <div class="aspect-[5/4] overflow-hidden">
+                <img src="insights/agentic-ai-enterprise-2026/card.jpg" alt="Agentic AI 2026" width="1200" height="960" loading="lazy" decoding="async" class="insight-img-real"/>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>AI</span><span>&middot;</span><span>10 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">Agentic AI in the enterprise: what shipped, what didn't.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">Every enterprise we worked with in late 2025 wanted an agent. Most didn't ship one. The two patterns that quietly outperform every multi-agent framework.</p>
+            <div class="mt-4 text-xs text-mute">Asma Pillai &middot; 10 Apr 2026</div>
+          </a>
+
+          <!-- 05 -->
+          <a href="insights/llm-evals-in-ci.html" class="reveal insight-card group">
+            <div class="overflow-hidden rounded-2xl bg-divider">
+              <div class="aspect-[5/4] overflow-hidden">
+                <img src="insights/llm-evals-in-ci/card.jpg" alt="LLM evals in CI" width="1200" height="960" loading="lazy" decoding="async" class="insight-img-real"/>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>AI</span><span>&middot;</span><span>9 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">LLM evals in CI: stop shipping AI features on vibes.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">If you can't tell whether a prompt change made the product better or worse, you're shipping on vibes. The eval architecture we run on every LLM feature.</p>
+            <div class="mt-4 text-xs text-mute">Tarek Saade &middot; 02 Apr 2026</div>
+          </a>
+
+          <!-- 06 -->
+          <a href="insights/designing-ai-native-interfaces.html" class="reveal insight-card group" data-delay="1">
+            <div class="overflow-hidden rounded-2xl bg-divider">
+              <div class="aspect-[5/4] overflow-hidden">
+                <img src="insights/designing-ai-native-interfaces/card.jpg" alt="Designing AI-native interfaces" width="1200" height="960" loading="lazy" decoding="async" class="insight-img-real"/>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>Design</span><span>&middot;</span><span>8 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">Designing for AI-native interfaces: prompts, previews, trust.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">The chatbox-as-UI moment is over. AI-native products in 2026 are won and lost on three things: how the prompt feels, how the preview is shown, and how trust is earned.</p>
+            <div class="mt-4 text-xs text-mute">Mariam Toure &middot; 24 Mar 2026</div>
+          </a>
+
+          <!-- 07 -->
+          <a href="insights/multi-tenant-postgres.html" class="reveal insight-card group" data-delay="2">
+            <div class="overflow-hidden rounded-2xl bg-divider">
+              <div class="aspect-[5/4] overflow-hidden">
+                <img src="insights/multi-tenant-postgres/card.jpg" alt="Multi-tenant Postgres" width="1200" height="960" loading="lazy" decoding="async" class="insight-img-real"/>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>Engineering</span><span>&middot;</span><span>11 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">Multi-tenant SaaS on Postgres: the patterns that survive.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">Three multi-tenancy strategies, eight years of production, one set of patterns that hold up. With migration mistakes you really don't want at 110M rows.</p>
+            <div class="mt-4 text-xs text-mute">Kenji Aoyama &middot; 15 Mar 2026</div>
+          </a>
+
+          <!-- 08 -->
+          <a href="insights/realtime-coediting-under-500ms.html" class="reveal insight-card group">
+            <div class="overflow-hidden rounded-2xl bg-divider">
+              <div class="aspect-[5/4] overflow-hidden">
+                <img src="insights/realtime-coediting-under-500ms/card.jpg" alt="Real-time coediting" width="1200" height="960" loading="lazy" decoding="async" class="insight-img-real"/>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>Engineering</span><span>&middot;</span><span>10 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">Real-time co-editing under 500ms: what it actually takes.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">Sub-500ms collaborative editing is now baseline, not a feature. CRDTs, WebSocket fan-out, conflict-free presence, and the trade-offs nobody mentions.</p>
+            <div class="mt-4 text-xs text-mute">Devansh Rao &middot; 06 Mar 2026</div>
+          </a>
+
+          <!-- 09 -->
+          <a href="insights/ai-governance-gcc.html" class="reveal insight-card group" data-delay="1">
+            <div class="overflow-hidden rounded-2xl bg-divider">
+              <div class="aspect-[5/4] overflow-hidden">
+                <img src="insights/ai-governance-gcc/card.jpg" alt="AI governance GCC" width="1200" height="960" loading="lazy" decoding="async" class="insight-img-real"/>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>Strategy</span><span>&middot;</span><span>9 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">AI governance for regulated enterprises in the GCC.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">From the UAE's AI Charter to Saudi's PDPL and Bahrain's emerging AI guidance, GCC regulators have moved fast. A practical guide for CIOs and CISOs.</p>
+            <div class="mt-4 text-xs text-mute">Asma Pillai &middot; 26 Feb 2026</div>
+          </a>
+
+          <!-- 10 -->
+          <a href="insights/small-studio-vs-global-saas.html" class="reveal insight-card group" data-delay="2">
+            <div class="overflow-hidden rounded-2xl bg-divider">
+              <div class="aspect-[5/4] overflow-hidden">
+                <img src="insights/small-studio-vs-global-saas/card.jpg" alt="Studio vs global SaaS" width="1200" height="960" loading="lazy" decoding="async" class="insight-img-real"/>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>Studio</span><span>&middot;</span><span>7 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">Why a small Dubai studio still beats global SaaS in 2026.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">Every category has a Salesforce-shaped 800-pound gorilla. Six reasons enterprises still pick a 30-person studio in Dubai over a NASDAQ-listed SaaS.</p>
+            <div class="mt-4 text-xs text-mute">Jonas Eberle &middot; 18 Feb 2026</div>
+          </a>
+
+        </div>
+
+        <div class="text-center mt-16">
+          <a href="#" class="inline-flex items-center gap-2 border-2 border-ink rounded-full px-6 py-3 text-sm font-semibold">More posts soon &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER CTA -->
+    <section class="py-20 md:py-28 band">
+      <div class="max-w-[1100px] mx-auto px-6 md:px-10 reveal grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7">
+          <div class="font-mono text-[11px] tracking-[0.22em] uppercase text-paper/55">Field Notes &middot; monthly</div>
+          <h2 class="mt-4 font-display font-bold text-4xl md:text-5xl tracking-tight leading-[0.95]">Get the long-reads in your inbox.</h2>
+          <p class="mt-5 text-paper/70 max-w-lg">Once a month, the new essays plus a few links worth reading. We don't sell or bundle. <a href="field-notes.html" class="underline decoration-lime decoration-2 underline-offset-4">See past issues &rarr;</a></p>
+        </div>
+        <div class="lg:col-span-5">
+          <form id="newsletter" class="max-w-md">
+            <div class="flex items-center gap-2 border-b-2 border-paper pb-2">
+              <input required name="email" type="email" placeholder="you@company.com" class="flex-1 bg-transparent outline-none placeholder:text-paper/40 text-paper text-[15px] py-1"/>
+              <button type="submit" class="inline-flex items-center gap-2 text-sm font-semibold text-paper">Subscribe
+                <span class="inline-block w-8 h-8 rounded-full bg-lime text-ink flex items-center justify-center">
+                  <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6 H10 M6 2 L10 6 L6 10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </span>
+              </button>
+            </div>
+            <div id="newsletter-status" class="mt-2 text-xs text-paper/55">Unsub in one click. Never a sales email.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-mount"></div>
+  <script src="_header.js"></script>
+  <script src="_footer.js"></script>
+  <script src="_partials.js"></script>
+
+  <!-- ================ NEWSLETTER → FormSubmit ================ -->
+  <script>
+    (function () {
+      const f = document.getElementById('newsletter');
+      const status = document.getElementById('newsletter-status');
+      if (!f || !status) return;
+      const defaultText = 'Unsub in one click. Never a sales email.';
+      const defaultClass = 'mt-2 text-xs text-paper/55';
+
+      f.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = f.elements.email.value.trim();
+        if (!email) return;
+        const btn = f.querySelector('button[type="submit"]');
+        status.textContent = 'Subscribing…';
+        status.className = defaultClass;
+        btn.disabled = true;
+        try {
+          const fd = new FormData();
+          fd.append('email', email);
+          fd.append('_subject', 'New Field Notes subscriber');
+          fd.append('_template', 'table');
+          fd.append('_captcha', 'false');
+          fd.append('_source', 'Newsletter footer — insights page');
+          await fetch('https://formsubmit.co/ajax/hassan@graffitecs.com', {
+            method: 'POST', mode: 'no-cors', body: fd
+          });
+          f.reset();
+          status.textContent = 'Thanks — you’re on the list.';
+          status.className = 'mt-2 text-xs font-medium text-lime';
+          setTimeout(() => { status.textContent = defaultText; status.className = defaultClass; }, 6000);
+        } catch (err) {
+          console.error('Newsletter submit failed:', err);
+          status.textContent = 'Couldn’t subscribe — try again or email hassan@graffitecs.com.';
+          status.className = 'mt-2 text-xs text-red-300';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

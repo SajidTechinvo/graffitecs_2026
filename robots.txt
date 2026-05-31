@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /v3/
+Disallow: /uploads/
+Disallow: /articles/
+
+Sitemap: https://graffitecs.com/sitemap.xml

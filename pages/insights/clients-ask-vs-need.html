@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GBQH12X4MY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-GBQH12X4MY');
+    </script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+<title>What clients ask for vs. what they actually need — Graffitecs</title>
+
+<meta name="description" content="Five patterns from 40 software projects this year — the gap between the client brief and the real job. Reframes we use in studio kickoffs to save wasted scope." />
+<meta name="keywords" content="software studio, client kickoff, project scoping, software consulting, requirements gathering, Dubai software studio, custom software, scope management, software project planning, discovery phase" />
+<meta name="author" content="Jonas Eberle" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="googlebot" content="index, follow" />
+<link rel="canonical" href="https://graffitecs.com/pages/insights/clients-ask-vs-need.html" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Graffitecs" />
+<meta property="og:title" content="What clients ask for vs. what they actually need: 5 patterns from 40 projects" />
+<meta property="og:description" content="The brief is never the job — it's one layer underneath. Five patterns from 40 engagements this year, and the reframes we use in every studio kickoff." />
+<meta property="og:url" content="https://graffitecs.com/pages/insights/clients-ask-vs-need.html" />
+<meta property="og:image" content="https://graffitecs.com/pages/insights/clients-ask-vs-need/hero.jpg" />
+<meta property="og:image:width" content="1920" />
+<meta property="og:image:height" content="1080" />
+<meta property="og:image:alt" content="Wall of sticky notes from a studio kickoff workshop — capturing what clients ask for vs. what they actually need." />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-05-15T08:00:00+04:00" />
+<meta property="article:modified_time" content="2026-05-15T08:00:00+04:00" />
+<meta property="article:author" content="Jonas Eberle" />
+<meta property="article:section" content="Studio" />
+<meta property="article:tag" content="Client kickoff" />
+<meta property="article:tag" content="Project scoping" />
+<meta property="article:tag" content="Software consulting" />
+<meta property="article:tag" content="Studio strategy" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="What clients ask for vs. what they actually need: 5 patterns from 40 projects" />
+<meta name="twitter:description" content="The brief is never the job — it's one layer underneath. Five reframes we use in every studio kickoff." />
+<meta name="twitter:image" content="https://graffitecs.com/pages/insights/clients-ask-vs-need/hero.jpg" />
+<meta name="twitter:image:alt" content="Wall of sticky notes from a studio kickoff workshop." />
+
+<!-- JSON-LD Article schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://graffitecs.com/pages/insights/clients-ask-vs-need.html"
+  },
+  "headline": "What clients ask for vs. what they actually need: 5 patterns from 40 projects this year",
+  "description": "The brief is never the job — it's one layer underneath. Five patterns from 40 engagements this year, and the reframes we use in every studio kickoff.",
+  "image": [
+    "https://graffitecs.com/pages/insights/clients-ask-vs-need/hero.jpg",
+    "https://graffitecs.com/pages/insights/clients-ask-vs-need/card.jpg"
+  ],
+  "datePublished": "2026-05-15T08:00:00+04:00",
+  "dateModified": "2026-05-15T08:00:00+04:00",
+  "author": {
+    "@type": "Person",
+    "name": "Jonas Eberle",
+    "jobTitle": "Studio Director",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Graffitecs"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Graffitecs",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://graffitecs.com/favicon.svg"
+    }
+  },
+  "articleSection": "Studio",
+  "keywords": "software studio, client kickoff, project scoping, software consulting, scope management",
+  "wordCount": "1100",
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Graffitecs", "item": "https://graffitecs.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Insights", "item": "https://graffitecs.com/pages/insights.html" },
+    { "@type": "ListItem", "position": 3, "name": "Ask vs need", "item": "https://graffitecs.com/pages/insights/clients-ask-vs-need.html" }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { lime: { DEFAULT: '#A8D94A' }, ink: '#0E0E10', card: '#1A1A1D', mute: '#6B6B70', divider: '#E8E6E0', paper: '#F5F3EE' },
+    fontFamily: { display: ['"Space Grotesk"','system-ui','sans-serif'], body: ['Inter','system-ui','sans-serif'], script: ['Caveat','cursive'], mono: ['"JetBrains Mono"','ui-monospace','monospace'], serif: ['"Source Serif 4"','Georgia','serif'] },
+  }}};
+</script>
+<link rel="stylesheet" href="../../src/styles.css" />
+<link rel="stylesheet" href="../_shared.css" />
+
+<style>
+  .article-body { font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; line-height: 1.72; color: rgba(14,14,16,.86); }
+  .article-body > p { margin: 0 0 1.4em; }
+  .article-body > p.lead { font-size: 24px; line-height: 1.55; color:#0E0E10; font-weight: 400; margin-bottom: 1.6em; }
+  .article-body > p.lead::first-letter { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 4.4em; float: left; line-height: .9; padding: 8px 14px 0 0; color:#0E0E10; }
+  .article-body h2 { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; color:#0E0E10; margin: 2.4em 0 .7em; scroll-margin-top: 100px; }
+  .article-body h3 { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 21px; line-height: 1.25; color:#0E0E10; margin: 2em 0 .5em; }
+  .article-body a { border-bottom: 2px solid #A8D94A; transition: background-color .2s, color .2s; }
+  .article-body a:hover { background:#A8D94A; color:#0E0E10; }
+  .article-body strong { color:#0E0E10; font-weight:600; }
+  .article-body em { font-style: italic; }
+  .article-body ul, .article-body ol { margin: 0 0 1.4em 1.3em; }
+  .article-body ul li { list-style: disc; margin-bottom: .5em; }
+  .article-body ol li { list-style: decimal; margin-bottom: .55em; padding-left: .25em; }
+  .article-body blockquote.pull {
+    margin: 2em 0; padding: 0 0 0 1.5rem; border-left: 4px solid #A8D94A;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 28px; line-height: 1.25; color:#0E0E10; letter-spacing: -0.01em;
+  }
+  .article-body blockquote.pull cite { display:block; margin-top: .8em; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(14,14,16,.55); font-style: normal; }
+  .article-body figure { margin: 2.2em 0; }
+  .article-body figure figcaption { margin-top: .9em; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: rgba(14,14,16,.55); letter-spacing: .03em; }
+  .article-body code:not(pre code) { background: rgba(14,14,16,.06); padding: 1px 6px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: .82em; color:#0E0E10; }
+  .article-body .callout {
+    display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start;
+    background: #fff; border: 1px solid rgba(14,14,16,.08); border-radius: 16px;
+    padding: 1.25rem 1.4rem; margin: 2em 0;
+    font-family: 'Inter', sans-serif; font-size: 15.5px; color: rgba(14,14,16,.78); line-height: 1.6;
+  }
+  .article-body .callout .ico { width: 28px; height: 28px; border-radius: 999px; background:#A8D94A; color:#0E0E10; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk'; font-weight:700; font-size:13px; }
+  .article-body .callout strong { display:block; margin-bottom: .25em; }
+
+  /* ask / need two-column reframe — the signature visual of this piece */
+  .reframe { display: grid; grid-template-columns: 1fr; gap: 0; margin: 1.8em 0 2.2em; border: 1px solid rgba(14,14,16,.1); border-radius: 18px; overflow: hidden; background: #fff; }
+  @media (min-width: 720px) { .reframe { grid-template-columns: 1fr 1fr; } }
+  .reframe > div { padding: 22px 24px; font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.55; color: rgba(14,14,16,.78); }
+  .reframe .ask { background: rgba(14,14,16,.04); border-bottom: 1px solid rgba(14,14,16,.08); }
+  @media (min-width: 720px) { .reframe .ask { border-bottom: 0; border-right: 1px solid rgba(14,14,16,.08); } }
+  .reframe .lbl { display:inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: rgba(14,14,16,.5); margin-bottom: 10px; }
+  .reframe .need .lbl { color:#0E0E10; }
+  .reframe .need .lbl::before { content: ""; display:inline-block; width: 8px; height: 8px; border-radius: 999px; background:#A8D94A; margin-right: 8px; vertical-align: 1px; }
+  .reframe .quote { font-family: 'Space Grotesk', sans-serif; font-size: 18.5px; font-weight: 600; color:#0E0E10; line-height: 1.3; letter-spacing: -0.005em; }
+  .reframe .body { margin-top: 10px; }
+
+  /* pattern number marker */
+  .pat-num { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .pat-num span { display:inline-flex; align-items:center; justify-content:center; width: 32px; height: 32px; border-radius: 999px; background: #0E0E10; color: #A8D94A; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; }
+  .pat-num em { font-family: 'JetBrains Mono', monospace; font-style: normal; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(14,14,16,.55); }
+
+  .progress-bar { position: fixed; top:0; left:0; height: 3px; background: #A8D94A; width: 0%; z-index: 60; transition: width .08s linear; }
+
+  .toc-link { display:block; padding: 6px 0 6px 14px; border-left: 2px solid rgba(14,14,16,.1); font-size: 13px; color: rgba(14,14,16,.55); transition: color .2s, border-color .2s; line-height: 1.45; }
+  .toc-link:hover { color:#0E0E10; }
+  .toc-link.is-active { color:#0E0E10; border-left-color:#0E0E10; font-weight: 500; }
+
+  .share-btn { width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(14,14,16,.15); display:inline-flex; align-items:center; justify-content:center; transition: background .2s, border-color .2s, color .2s; }
+  .share-btn:hover { background:#0E0E10; color:#F5F3EE; border-color:#0E0E10; }
+
+  .feedback-btn { padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(14,14,16,.18); font-size: 14px; font-weight: 500; transition: background .2s, color .2s, border-color .2s; }
+  .feedback-btn:hover { background:#0E0E10; color:#F5F3EE; border-color:#0E0E10; }
+  .feedback-btn.is-on { background:#A8D94A; border-color:#A8D94A; color:#0E0E10; }
+
+  .tag { display:inline-flex; align-items:center; padding: 6px 12px; border-radius: 999px; background: rgba(14,14,16,.06); font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color: rgba(14,14,16,.7); transition: background .2s, color .2s; }
+  .tag:hover { background:#0E0E10; color:#F5F3EE; }
+
+  @media (max-width: 1023px) {
+    .article-body { font-size: 17.5px; }
+    .article-body > p.lead { font-size: 21px; }
+    .article-body > p.lead::first-letter { font-size: 3.6em; }
+    .article-body h2 { font-size: 26px; }
+  }
+</style>
+</head>
+<body class="paper">
+  <div id="progress" class="progress-bar"></div>
+
+  <div id="cursor" class="cursor-dot" aria-hidden="true"></div>
+  <div id="header-mount" data-active="insights" data-root="../.." data-pages=".."></div>
+
+  <main>
+    <article>
+
+      <section class="pt-32 md:pt-40 pb-10">
+        <div class="max-w-[1100px] mx-auto px-6 md:px-10">
+          <div class="reveal crumb flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-mute font-medium">
+            <a href="../../index.html">Graffitecs</a><span>/</span>
+            <a href="../insights.html">Insights</a><span>/</span>
+            <a href="../insights.html?cat=studio">Studio</a><span>/</span>
+            <span class="text-ink">Ask vs need</span>
+          </div>
+
+          <div class="reveal mt-10 flex flex-wrap items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute" data-delay="1">
+            <span class="text-lime font-semibold">Studio</span>
+            <span>·</span>
+            <span class="text-mute">Strategy</span>
+            <span>·</span>
+            <span>6 min read</span>
+            <span>·</span>
+            <time datetime="2026-05-15">Published 15 May 2026</time>
+          </div>
+
+          <h1 class="reveal mt-6 font-display font-bold text-[clamp(2.2rem,5.6vw,4.8rem)] leading-[1] tracking-tight" data-delay="2">
+            What clients ask for vs. <span class="font-script text-[0.95em] text-ink/85">what they actually need.</span>
+          </h1>
+
+          <p class="reveal mt-7 max-w-3xl font-display font-medium text-xl md:text-2xl text-ink/75 leading-[1.4]" data-delay="3">
+            Five patterns from forty engagements this year. The brief is the wish; the job is one layer underneath. Naming the gap upfront saves everyone a quarter of wasted scope.
+          </p>
+
+          <div class="reveal mt-10 flex flex-wrap items-center gap-6" data-delay="4">
+            <div class="flex items-center gap-3">
+              <img src="_authors/jonas-eberle.svg" alt="Jonas Eberle" class="w-12 h-12 rounded-full"/>
+              <div class="text-sm leading-tight">
+                <div class="font-semibold">Jonas Eberle</div>
+                <div class="text-mute text-[12.5px]">Studio Director · <a href="../about.html#team" class="prose-link">bio →</a></div>
+              </div>
+            </div>
+            <div class="text-xs text-mute font-mono uppercase tracking-[0.18em]">
+              reviewed by <span class="text-ink">Mariam Toure</span> · <span class="text-ink">Asma Pillai</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pb-12">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+          <figure class="reveal">
+            <div class="aspect-[16/9] rounded-3xl overflow-hidden bg-divider"><img src="clients-ask-vs-need/hero.jpg" alt="Cover" width="1920" height="1080" fetchpriority="high" decoding="async" class="w-full h-full object-cover"/></div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="pb-20">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-10 grid lg:grid-cols-12 gap-12">
+
+          <aside class="hidden lg:block lg:col-span-3">
+            <div class="sticky top-28">
+              <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute mb-4">Five patterns</div>
+              <nav id="toc" class="space-y-0.5">
+                <a href="#ai-feature" class="toc-link lvl-2">01 — "We need AI"</a>
+                <a href="#dashboard" class="toc-link lvl-2">02 — "Build us a dashboard"</a>
+                <a href="#replace-vendor" class="toc-link lvl-2">03 — "Replace [vendor]"</a>
+                <a href="#scale" class="toc-link lvl-2">04 — "Scale to a million"</a>
+                <a href="#custom" class="toc-link lvl-2">05 — "We need it custom"</a>
+                <a href="#kickoff" class="toc-link lvl-2">06 — What we tell new clients</a>
+              </nav>
+
+              <div class="mt-10 pt-6 border-t border-ink/10">
+                <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute mb-3">Cited internally</div>
+                <ul class="space-y-2 text-[13px]">
+                  <li><a href="../case-studies.html" class="prose-link">All case studies →</a></li>
+                  <li><a href="../about.html#approach" class="prose-link">How we run kickoffs →</a></li>
+                  <li><a href="mcp-shift-tools-over-models.html" class="prose-link">The MCP shift →</a></li>
+                </ul>
+              </div>
+
+              <div class="mt-10 pt-6 border-t border-ink/10">
+                <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute mb-3">Share</div>
+                <div class="flex items-center gap-2">
+                  <button class="share-btn" aria-label="Copy link" data-copy>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07L11 5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07L13 19"/></svg>
+                  </button>
+                  <a href="#" class="share-btn" aria-label="Share on LinkedIn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6 0h3.8v1.6h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.4c0-1.3-.03-3-1.85-3-1.85 0-2.13 1.4-2.13 2.9V21H9V9.5z"/></svg>
+                  </a>
+                  <a href="#" class="share-btn" aria-label="Share on X">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2H21.5l-7.46 8.52L23 22h-6.83l-5.34-6.97L4.7 22H1.44l7.96-9.1L1 2h7l4.83 6.39L18.24 2zm-2.39 18h1.85L7.21 4H5.27l10.58 16z"/></svg>
+                  </a>
+                  <a href="#" class="share-btn" aria-label="Email">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                  </a>
+                </div>
+                <div id="copy-hint" class="mt-2 text-[11px] text-mute font-mono opacity-0 transition-opacity">link copied ✓</div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="lg:col-span-8 lg:col-start-5 article-body" id="article-body">
+
+            <p class="lead">
+              A studio brief is a wish written in the language the client thinks we want to hear. It is rarely a description of the problem. Across roughly 40 engagements in the last year — enterprise, mid-market, government, and a few well-funded startups — we kept a small note pinned to the wall: <em>what they asked for / what they needed</em>. The two columns are almost never the same. Five patterns showed up over and over.
+            </p>
+
+            <h2 id="ai-feature">01 — "We need an AI feature"</h2>
+            <div class="pat-num"><span>01</span><em>Most common brief of 2026</em></div>
+
+            <div class="reframe" aria-label="Ask vs need reframe">
+              <div class="ask">
+                <div class="lbl">What they asked for</div>
+                <div class="quote">"We want to add AI to X."</div>
+                <div class="body">A feature. A model. Usually a chat box.</div>
+              </div>
+              <div class="need">
+                <div class="lbl">What they needed</div>
+                <div class="quote">A workflow you've never written down.</div>
+                <div class="body">Inputs, decisions, owners, exceptions, escalation paths — on paper before any model touches it.</div>
+              </div>
+            </div>
+
+            <p>
+              By a large margin, the most common brief in 2026 starts with "we want to add AI to X." When we sit down with the team that actually owns X, the first hour is usually spent discovering that X is not a workflow — it's a folder of inherited habits, three Excel files, and one heroic person who knows the exceptions. No model in the world fixes that.
+            </p>
+
+            <p>
+              What the client needs first is the workflow written down: inputs, decisions, owners, exceptions, escalation paths. Once that exists, the AI feature is often a two-week build. Without it, the AI feature is a two-quarter project that ships something nobody trusts. We now budget the first sprint of every "AI feature" engagement for workflow archaeology, and we have stopped apologising for it.
+            </p>
+
+            <h2 id="dashboard">02 — "Build us a dashboard"</h2>
+            <div class="pat-num"><span>02</span><em>Universal request, universal disappointment</em></div>
+
+            <div class="reframe">
+              <div class="ask">
+                <div class="lbl">What they asked for</div>
+                <div class="quote">"Build us a dashboard."</div>
+                <div class="body">A wall of charts. Usually 14 of them.</div>
+              </div>
+              <div class="need">
+                <div class="lbl">What they needed</div>
+                <div class="quote">Three decisions made on a cadence.</div>
+                <div class="body">A weekly one-pager, a single threshold alert, or a meeting that forces the call.</div>
+              </div>
+            </div>
+
+            <p>
+              Dashboards are the universal client request and the universal disappointment. A dashboard is what gets asked for when the real ask — "I don't know what's happening in my business" — is too uncomfortable to say out loud.
+            </p>
+
+            <p>
+              In nearly every dashboard engagement, the actual need turns out to be three to five decisions the leadership team is failing to make on a regular cadence. The right artefact is usually not a dashboard at all. It's a weekly one-page report, a single alert when one number crosses a threshold, or a meeting structure that forces those decisions. We've delivered "the dashboard" as a Slack bot, a Monday-morning email, and once as a printed sheet of paper. Each one outperformed the dashboard the client originally asked for.
+            </p>
+
+            <h2 id="replace-vendor">03 — "We want to replace [vendor]"</h2>
+            <div class="pat-num"><span>03</span><em>The rip-and-replace urge</em></div>
+
+            <div class="reframe">
+              <div class="ask">
+                <div class="lbl">What they asked for</div>
+                <div class="quote">"Replace Salesforce / SAP / Workday."</div>
+                <div class="body">A full platform swap. 80 workflows in scope.</div>
+              </div>
+              <div class="need">
+                <div class="lbl">What they needed</div>
+                <div class="quote">Surgically replace three workflows.</div>
+                <div class="body">The two or three the incumbent handles badly. Leave the other seventy-seven alone.</div>
+              </div>
+            </div>
+
+            <p>
+              Vendor frustration is real, and the urge to rip and replace is understandable. But "replace Salesforce" or "replace SAP" is almost never the right scope. The client is unhappy with two or three specific workflows that the incumbent platform handles badly. The other eighty workflows it handles fine — and replacing those costs ten times more than the value it returns.
+            </p>
+
+            <p>
+              The honest reframe we now offer in kickoff is: which three workflows is the incumbent failing at, and what would it take to surgically replace only those? Most clients exhale when they hear this. The boardroom pitch was "replace the vendor"; the actual job to be done was "make the renewals team stop hating Mondays." Those are very different projects, and the second one ships.
+            </p>
+
+            <blockquote class="pull">
+              The boardroom pitch was "replace the vendor." The actual job was "make the renewals team stop hating Mondays."
+              <cite>— Kickoff notes, Q3 2025</cite>
+            </blockquote>
+
+            <h2 id="scale">04 — "We need it to scale to a million users"</h2>
+            <div class="pat-num"><span>04</span><em>The most expensive anxiety in software</em></div>
+
+            <div class="reframe">
+              <div class="ask">
+                <div class="lbl">What they asked for</div>
+                <div class="quote">"Design it for a million users."</div>
+                <div class="body">Abstract scalability. Hot paths everywhere. Pre-emptive sharding.</div>
+              </div>
+              <div class="need">
+                <div class="lbl">What they needed</div>
+                <div class="quote">Survive the next quarter.</div>
+                <div class="body">The next big launch. The next audit. The next ten enterprise accounts. Specific shapes — not abstract scale.</div>
+              </div>
+            </div>
+
+            <p>
+              Scale anxiety is the most expensive form of anxiety in software. We hear it from seed-stage startups with no users and from mid-market companies with predictable, bounded customer bases. In neither case is "a million users" the real constraint.
+            </p>
+
+            <p>
+              The real constraint is almost always: surviving the next major customer launch, passing a security audit, supporting a new region's regulatory regime, or onboarding the next ten enterprise accounts without the team burning out. These have concrete, near-term shapes. They demand specific engineering — not abstract scalability. A system designed for "a million users" usually serves the actual hundred users worse, costs three times more to run, and slows every feature shipped against it. We push back on scale framing every time, and we have yet to regret it.
+            </p>
+
+            <h2 id="custom">05 — "We need it custom"</h2>
+            <div class="pat-num"><span>05</span><em>The mirror image of pattern 03</em></div>
+
+            <div class="reframe">
+              <div class="ask">
+                <div class="lbl">What they asked for</div>
+                <div class="quote">"Bespoke. All of it."</div>
+                <div class="body">Custom auth, custom search, custom file uploads, custom audit log.</div>
+              </div>
+              <div class="need">
+                <div class="lbl">What they needed</div>
+                <div class="quote">80% standard, 20% genuinely custom.</div>
+                <div class="body">Mature components for the boring parts. Studio focus on the 20% that's actually their business.</div>
+              </div>
+            </div>
+
+            <p>
+              The mirror image of pattern 3. A client who has been burned by off-the-shelf software will sometimes arrive convinced that everything must be bespoke. It's an understandable overcorrection and an expensive one.
+            </p>
+
+            <p>
+              In every "fully custom" build we've shipped, the parts the client actually cared about — the parts that made the system valuable to <em>their</em> business — were a clearly identifiable 20% of the surface area. The other 80% was authentication, audit logs, file uploads, search, role management, exports: solved problems with mature, boring components. Choosing well-trodden libraries for the 80% lets us spend our budget where it matters, which is the custom 20%. Clients who let us draw that line consistently get better systems for less money. Clients who insist on artisanal versions of solved problems get worse systems for more money.
+            </p>
+
+            <h2 id="kickoff">What we tell new clients in kickoff</h2>
+
+            <p>Two things, every time.</p>
+
+            <div class="callout">
+              <div class="ico">1</div>
+              <div>
+                <strong>The brief is our starting point, not our destination.</strong>
+                Expect the scope to shift in the first two weeks once we understand the actual problem. This is the engagement working, not failing.
+              </div>
+            </div>
+
+            <div class="callout">
+              <div class="ico">2</div>
+              <div>
+                <strong>We will say no to parts of what you've asked for.</strong>
+                The reason we'll say no is that we want to ship the thing you actually need. Clients who hear this on day one ship faster, fight less, and renew at much higher rates than clients who don't.
+              </div>
+            </div>
+
+            <p>
+              The brief is never the job. The job is always one layer underneath it. The studios that thrive are the ones willing to dig the extra layer before they start cutting code.
+            </p>
+
+            <hr class="mt-16 mb-8 border-ink/15"/>
+
+            <p class="text-[15px] text-ink/65 italic">
+              Graffitecs is a small, loud studio in Lahore, Pakistan. Est. 2017. We build software, occasionally ship products of our own (<a href="../../disciplines/veropm.html">Vero</a>, <a href="../../disciplines/docengine.html">DocEngine</a>), and write things down when we have something to say.
+            </p>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="pb-20 pt-2">
+        <div class="max-w-[1100px] mx-auto px-6 md:px-10">
+
+          <div class="reveal">
+            <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute mb-3">Tagged</div>
+            <div class="flex flex-wrap gap-2">
+              <a href="../insights.html?tag=studio" class="tag">Studio</a>
+              <a href="../insights.html?tag=strategy" class="tag">Strategy</a>
+              <a href="../insights.html?tag=kickoff" class="tag">Kickoff</a>
+              <a href="../insights.html?tag=scope" class="tag">Scope</a>
+              <a href="../insights.html?tag=consulting" class="tag">Consulting</a>
+              <a href="../insights.html?tag=process" class="tag">Process</a>
+            </div>
+          </div>
+
+          <div class="reveal mt-12 pt-10 border-t border-ink/10 grid md:grid-cols-2 gap-8 items-center" data-delay="1">
+            <div>
+              <div class="font-display font-semibold text-2xl">Was this useful?</div>
+              <div class="text-mute text-sm mt-1">Goes to Jonas directly. We read every reply.</div>
+            </div>
+            <div class="flex flex-wrap gap-3 md:justify-end" data-feedback>
+              <button class="feedback-btn" data-val="yes">Yes, helpful</button>
+              <button class="feedback-btn" data-val="meh">Sort of</button>
+              <button class="feedback-btn" data-val="no">Not really</button>
+              <a href="mailto:jonas@graffitecs.com?subject=Re%3A%20Ask%20vs%20need" class="feedback-btn">Reply by email →</a>
+            </div>
+          </div>
+
+          <div class="reveal mt-14 pt-10 border-t border-ink/10 grid md:grid-cols-[120px_1fr_auto] gap-6 items-start" data-delay="2">
+            <img src="_authors/jonas-eberle.svg" alt="Jonas Eberle" class="w-[120px] h-[120px] rounded-full"/>
+            <div>
+              <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute">Written by</div>
+              <div class="mt-1 font-display font-bold text-2xl">Jonas Eberle</div>
+              <div class="text-mute text-[14px] mt-1">Studio Director · Joined Graffitecs 2018</div>
+              <p class="mt-3 text-[15px] text-ink/80 leading-relaxed max-w-xl">Jonas runs studio engagements end-to-end, from kickoff through handover. Before Graffitecs he led product engineering at two B2B SaaS scale-ups in Berlin and Dubai. He writes about scope, kickoffs, and the unglamorous middle of consulting work.</p>
+              <div class="mt-4 flex gap-2 text-[13px]">
+                <a href="../insights.html?author=jonas" class="prose-link">All posts →</a>
+                <span class="text-mute">·</span>
+                <a href="../about.html#team" class="prose-link">Bio →</a>
+              </div>
+            </div>
+            <a href="../contact.html" class="hidden md:inline-flex shrink-0 items-center gap-2 bg-ink text-paper rounded-full pl-5 pr-2 py-2 text-[13.5px] font-medium">
+              Work with Jonas
+              <span class="w-7 h-7 rounded-full bg-lime text-ink flex items-center justify-center"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 10 L10 2 M10 2 H4 M10 2 V8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <section class="py-20 border-t border-ink/10">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="reveal flex items-end justify-between gap-6 mb-12">
+          <div>
+            <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute">Read next</div>
+            <h2 class="mt-3 font-display font-bold text-3xl md:text-4xl tracking-tight">More from the studio</h2>
+          </div>
+          <a href="../insights.html" class="hidden md:inline-flex items-center gap-2 text-sm font-semibold border-b-2 border-ink pb-1">All insights →</a>
+        </div>
+        <div class="grid md:grid-cols-3 gap-x-8 gap-y-12">
+          <a href="mcp-shift-tools-over-models.html" class="reveal insight-card group">
+            <div class="overflow-hidden rounded-2xl bg-divider"><div class="aspect-[5/4] overflow-hidden"><img src="mcp-shift-tools-over-models/card.jpg" alt="MCP shift" width="1200" height="960" loading="lazy" decoding="async" class="w-full h-full object-cover"/></div></div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>AI</span><span>·</span><span>6 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">The MCP shift: tools matter more than your model.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">A year of building agentic systems on MCP. The model is the smallest variable in the equation.</p>
+            <div class="mt-4 text-xs text-mute">Jonas Eberle · 15 May 2026</div>
+          </a>
+          <a href="small-studio-vs-global-saas.html" class="reveal insight-card group" data-delay="1">
+            <div class="overflow-hidden rounded-2xl bg-divider"><div class="aspect-[5/4] overflow-hidden"><img src="small-studio-vs-global-saas/card.jpg" alt="Studio vs global SaaS" width="1200" height="960" loading="lazy" decoding="async" class="w-full h-full object-cover"/></div></div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>Studio</span><span>·</span><span>7 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">Why a small Dubai studio still beats global SaaS in 2026.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">Six reasons enterprises still pick a 30-person studio over a NASDAQ-listed SaaS.</p>
+            <div class="mt-4 text-xs text-mute">Jonas Eberle · 18 Feb 2026</div>
+          </a>
+          <a href="ai-governance-gcc.html" class="reveal insight-card group" data-delay="2">
+            <div class="overflow-hidden rounded-2xl bg-divider"><div class="aspect-[5/4] overflow-hidden"><img src="ai-governance-gcc/card.jpg" alt="AI governance GCC" width="1200" height="960" loading="lazy" decoding="async" class="w-full h-full object-cover"/></div></div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>Strategy</span><span>·</span><span>9 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">AI governance for regulated enterprises in the GCC.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">A practical guide for CIOs and CISOs navigating UAE, KSA and Bahrain AI rules.</p>
+            <div class="mt-4 text-xs text-mute">Asma Pillai · 26 Feb 2026</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 md:py-28 band">
+      <div class="max-w-[1100px] mx-auto px-6 md:px-10 reveal grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7">
+          <div class="font-mono text-[11px] tracking-[0.22em] uppercase text-paper/55">Field Notes · monthly</div>
+          <h2 class="mt-4 font-display font-bold text-4xl md:text-5xl tracking-tight leading-[0.95]">Get the long-reads in your inbox.</h2>
+          <p class="mt-5 text-paper/70 max-w-lg">Once a month, the new essays plus a few links worth reading. We don't sell or bundle. <a href="../field-notes.html" class="underline decoration-lime decoration-2 underline-offset-4">See past issues →</a></p>
+        </div>
+        <div class="lg:col-span-5">
+          <form id="art-newsletter" class="max-w-md" novalidate>
+            <div class="flex items-center gap-2 border-b-2 border-paper pb-2">
+              <input required name="email" type="email" placeholder="you@company.com" class="flex-1 bg-transparent outline-none placeholder:text-paper/40 text-paper text-[15px] py-1"/>
+              <button type="submit" class="inline-flex items-center gap-2 text-sm font-semibold text-paper">Subscribe
+                <span class="inline-block w-8 h-8 rounded-full bg-lime text-ink flex items-center justify-center">
+                  <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6 H10 M6 2 L10 6 L6 10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+            </div>
+            <div id="art-newsletter-status" class="mt-2 text-xs text-paper/55">Unsub in one click. Never a sales email.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-mount" data-root="../.." data-pages=".." data-disc="../../disciplines"></div>
+  <script src="../_header.js"></script>
+  <script src="../_footer.js"></script>
+  <script src="../_partials.js"></script>
+
+  <script>
+    (function () {
+      const bar = document.getElementById('progress');
+      const body = document.getElementById('article-body');
+      if (!bar || !body) return;
+      const update = () => {
+        const r = body.getBoundingClientRect();
+        const total = r.height - window.innerHeight + r.top + window.scrollY;
+        const start = r.top + window.scrollY - 80;
+        const p = Math.max(0, Math.min(1, (window.scrollY - start) / Math.max(1, total - start)));
+        bar.style.width = (p * 100).toFixed(2) + '%';
+      };
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+    })();
+
+    (function () {
+      const links = document.querySelectorAll('#toc .toc-link');
+      if (!links.length) return;
+      const map = new Map();
+      links.forEach(l => {
+        const id = l.getAttribute('href').slice(1);
+        const target = document.getElementById(id);
+        if (target) map.set(target, l);
+      });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          const link = map.get(e.target);
+          if (!link) return;
+          if (e.isIntersecting) {
+            links.forEach(l => l.classList.remove('is-active'));
+            link.classList.add('is-active');
+          }
+        });
+      }, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
+      map.forEach((_, target) => io.observe(target));
+    })();
+
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(location.href); } catch(_) {}
+        const hint = document.getElementById('copy-hint');
+        if (hint) { hint.style.opacity = '1'; setTimeout(() => hint.style.opacity = '0', 1800); }
+      });
+    });
+
+    document.querySelectorAll('[data-feedback]').forEach(group => {
+      group.querySelectorAll('button.feedback-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          group.querySelectorAll('button.feedback-btn').forEach(x => x.classList.remove('is-on'));
+          b.classList.add('is-on');
+          b.textContent = b.dataset.val === 'yes' ? 'Thanks ✓' : b.dataset.val === 'meh' ? 'Noted ✓' : 'Got it ✓';
+        });
+      });
+    });
+
+    /* ============ ARTICLE BAND NEWSLETTER → FormSubmit ============ */
+    (function () {
+      const f = document.getElementById('art-newsletter');
+      const status = document.getElementById('art-newsletter-status');
+      if (!f || !status) return;
+      const defaultText = 'Unsub in one click. Never a sales email.';
+      const defaultClass = 'mt-2 text-xs text-paper/55';
+      f.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = f.elements.email.value.trim();
+        if (!email) return;
+        const btn = f.querySelector('button[type="submit"]');
+        status.textContent = 'Subscribing…';
+        status.className = defaultClass;
+        btn.disabled = true;
+        try {
+          const fd = new FormData();
+          fd.append('email', email);
+          fd.append('_subject', 'New Field Notes subscriber');
+          fd.append('_template', 'table');
+          fd.append('_captcha', 'false');
+          fd.append('_source', 'Newsletter band — article page');
+          await fetch('https://formsubmit.co/ajax/hassan@graffitecs.com', {
+            method: 'POST', mode: 'no-cors', body: fd
+          });
+          f.reset();
+          status.textContent = 'Thanks — you’re on the list.';
+          status.className = 'mt-2 text-xs font-medium text-lime';
+          setTimeout(() => { status.textContent = defaultText; status.className = defaultClass; }, 6000);
+        } catch (err) {
+          console.error('Newsletter submit failed:', err);
+          status.textContent = 'Couldn’t subscribe — try again or email hassan@graffitecs.com.';
+          status.className = 'mt-2 text-xs text-red-300';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

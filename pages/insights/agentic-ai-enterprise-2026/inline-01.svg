@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0E0E10" stroke-opacity="0.05"></path></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#F5F3EE"></rect>
+  <rect width="1600" height="900" fill="url(#g)"></rect>
+  <g stroke="#0E0E10" stroke-opacity="0.3" stroke-width="1.5" fill="none">
+    <path d="M 28 46 L 28 28 L 46 28"></path><path d="M 1572 46 L 1572 28 L 1554 28"></path>
+    <path d="M 28 854 L 28 872 L 46 872"></path><path d="M 1572 854 L 1572 872 L 1554 872"></path>
+  </g>
+  <text x="46" y="50" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" font-weight="500" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">INLINE · Sales triage · a Type-2 loop that ships</text>
+  <defs><marker id="ag1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0E0E10" fill-opacity="0.7"></path></marker></defs>
+  <text x="800" y="140" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="34" font-weight="700" fill="#0E0E10">Sales triage · narrow scope · 5-step budget · clear escalation</text>
+  <text x="800" y="180" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">RUNNING IN PROD · 14 MONTHS · 84% AUTO-RESOLVED</text>
+
+  
+  <g><rect x="80" y="280" width="220" height="120" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="100" y="315" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">TRIGGER</text>
+    <text x="100" y="350" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="20" font-weight="700" fill="#0E0E10">Inbound email</text>
+    <text x="100" y="380" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55">~340/day</text></g>
+  <line x1="300" y1="340" x2="380" y2="340" stroke="#0E0E10" stroke-opacity="0.7" stroke-width="1.8" marker-end="url(#ag1)"></line>
+
+  <g><rect x="380" y="280" width="220" height="120" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="400" y="315" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">STEP 1 · CLASSIFY</text>
+    <text x="400" y="350" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="20" font-weight="700" fill="#0E0E10">Intent</text>
+    <text x="400" y="380" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55">RFP · pricing · support · spam</text></g>
+  <line x1="600" y1="340" x2="680" y2="340" stroke="#0E0E10" stroke-opacity="0.7" stroke-width="1.8" marker-end="url(#ag1)"></line>
+
+  <g><rect x="680" y="280" width="220" height="120" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="700" y="315" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">STEP 2 · ENRICH</text>
+    <text x="700" y="350" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="20" font-weight="700" fill="#0E0E10">CRM lookup</text>
+    <text x="700" y="380" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55">existing? tier? owner?</text></g>
+  <line x1="900" y1="340" x2="980" y2="340" stroke="#0E0E10" stroke-opacity="0.7" stroke-width="1.8" marker-end="url(#ag1)"></line>
+
+  <g><rect x="980" y="280" width="220" height="120" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="1000" y="315" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">STEP 3 · DRAFT</text>
+    <text x="1000" y="350" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="20" font-weight="700" fill="#0E0E10">Reply draft</text>
+    <text x="1000" y="380" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55">policy-grounded</text></g>
+  <line x1="1200" y1="340" x2="1280" y2="340" stroke="#0E0E10" stroke-opacity="0.7" stroke-width="1.8" marker-end="url(#ag1)"></line>
+
+  <g><rect x="1280" y="280" width="240" height="120" rx="14" fill="#A8D94A" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="1300" y="315" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.7">STEP 4 · ROUTE</text>
+    <text x="1300" y="350" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="20" font-weight="700" fill="#0E0E10">Suggest, not send</text>
+    <text x="1300" y="380" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.7">human approves in inbox</text></g>
+
+  
+  <text x="80" y="490" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">GUARDRAILS BAKED INTO THE LOOP</text>
+  <g><rect x="80" y="510" width="350" height="160" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="100" y="545" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="20" font-weight="700" fill="#0E0E10">Step budget</text>
+    <text x="100" y="575" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.65">max 5 tool calls per email</text>
+    <text x="100" y="600" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.65">timeout 12s · then escalate</text>
+    <text x="100" y="640" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.45">caps cost · prevents loops</text></g>
+  <g><rect x="450" y="510" width="350" height="160" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="470" y="545" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="20" font-weight="700" fill="#0E0E10">Hard fallback</text>
+    <text x="470" y="575" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.65">low-confidence → human</text>
+    <text x="470" y="600" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.65">unknown intent → human</text>
+    <text x="470" y="640" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.45">never executes a write</text></g>
+  <g><rect x="820" y="510" width="350" height="160" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="840" y="545" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="20" font-weight="700" fill="#0E0E10">Tool allowlist</text>
+    <text x="840" y="575" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.65">read CRM · read templates</text>
+    <text x="840" y="600" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.65">draft email (no send)</text>
+    <text x="840" y="640" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.45">no write tools at all</text></g>
+  <g><rect x="1190" y="510" width="330" height="160" rx="14" fill="#A8D94A" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="1210" y="545" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="20" font-weight="700" fill="#0E0E10">Full audit log</text>
+    <text x="1210" y="575" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.7">every step · every tool call</text>
+    <text x="1210" y="600" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.7">retained 24 months</text>
+    <text x="1210" y="640" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.7">passes auditor questions</text></g>
+
+  
+  <line x1="80" y1="730" x2="1520" y2="730" stroke="#0E0E10" stroke-opacity="0.15"></line>
+  <text x="200" y="785" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="48" font-weight="700" fill="#0E0E10">84%</text>
+  <text x="200" y="815" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">AUTO-DRAFTED · APPROVED ≤30s</text>
+  <text x="540" y="785" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="48" font-weight="700" fill="#0E0E10">12%</text>
+  <text x="540" y="815" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">ESCALATED CLEANLY</text>
+  <text x="880" y="785" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="48" font-weight="700" fill="#0E0E10">4%</text>
+  <text x="880" y="815" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">LOW-CONF · HUMAN OWNS</text>
+  <text x="1280" y="785" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="48" font-weight="700" fill="#0E0E10">0</text>
+  <text x="1280" y="815" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">UNAUTHORISED ACTIONS</text></svg>

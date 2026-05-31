@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GBQH12X4MY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-GBQH12X4MY');
+    </script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<title>Field Notes — A monthly newsletter from Graffitecs on building software</title>
+<meta name="description" content="An irregular newsletter on shipping software in 2026 — strategy, AI, tooling, and the boring excellence of staying in production. From the Graffitecs studio." />
+<meta name="keywords" content="Graffitecs newsletter, field notes, software newsletter, engineering essays, AI newsletter, product engineering" />
+<meta name="author" content="Graffitecs" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://graffitecs.com/pages/field-notes.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Graffitecs" />
+<meta property="og:title" content="Field Notes — A monthly newsletter from Graffitecs" />
+<meta property="og:description" content="An irregular newsletter on shipping software in 2026 — strategy, AI, tooling, and the boring excellence of staying in production." />
+<meta property="og:url" content="https://graffitecs.com/pages/field-notes.html" />
+<meta property="og:image" content="https://graffitecs.com/og-default.jpg" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Field Notes — Graffitecs newsletter" />
+<meta name="twitter:description" content="A monthly read on shipping software in 2026 — strategy, AI, tooling and boring excellence." />
+<meta name="twitter:image" content="https://graffitecs.com/og-default.jpg" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Field Notes — A monthly newsletter from Graffitecs",
+  "url": "https://graffitecs.com/pages/field-notes.html",
+  "description": "Once a month — new essays plus a few links worth reading.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Graffitecs",
+    "url": "https://graffitecs.com/"
+  }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { lime: { DEFAULT: '#A8D94A' }, ink: '#0E0E10', card: '#1A1A1D', mute: '#6B6B70', divider: '#E8E6E0', paper: '#F5F3EE' },
+    fontFamily: { display: ['"Space Grotesk"','system-ui','sans-serif'], body: ['Inter','system-ui','sans-serif'], script: ['Caveat','cursive'], mono: ['"JetBrains Mono"','ui-monospace','monospace'] },
+  }}};
+</script>
+<link rel="stylesheet" href="../src/styles.css" />
+<link rel="stylesheet" href="_shared.css" />
+</head>
+<body class="paper">
+  <div id="cursor" class="cursor-dot" aria-hidden="true"></div>
+  <div id="header-mount" data-active=""></div>
+
+  <main>
+    <section class="relative pt-32 md:pt-40 pb-16 overflow-hidden">
+      <div aria-hidden="true" class="absolute inset-0 pointer-events-none"><div class="hero-grid"></div></div>
+      <div class="relative max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="reveal crumb flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-mute font-medium">
+          <a href="../index.html">Graffitecs</a><span>/</span><a href="insights.html">Resources</a><span>/</span><span class="text-ink">Field notes</span>
+        </div>
+        <div class="grid lg:grid-cols-12 gap-10 items-end mt-10">
+          <div class="lg:col-span-8">
+            <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium" data-delay="1">
+              <span class="h-px w-8 bg-ink/30"></span>Field Notes · Issue 31 · 4,128 readers
+            </div>
+            <h1 class="reveal mt-7 font-display font-bold text-[clamp(2.4rem,7.5vw,7rem)] leading-[0.95] tracking-tight" data-delay="2">
+              Field<br/>
+              <span class="font-script text-[0.85em] text-ink/85">Notes —</span><br/>
+              monthly, no fluff.
+            </h1>
+            <p class="reveal mt-8 max-w-2xl text-lg md:text-xl text-ink/75 leading-relaxed" data-delay="3">
+              The studio's monthly letter. Two short essays, three links worth reading, one number we're tracking. Last Wednesday of every month, since March 2023.
+            </p>
+            <form id="fn-newsletter" novalidate class="reveal mt-8 max-w-md" data-delay="4">
+              <div class="flex items-center gap-2 border-b-2 border-ink pb-2">
+                <input required name="email" type="email" placeholder="you@company.com" class="flex-1 bg-transparent outline-none placeholder:text-ink/30 text-[15px] py-1"/>
+                <button type="submit" class="inline-flex items-center gap-2 text-sm font-semibold">Subscribe
+                  <span class="inline-block w-8 h-8 rounded-full bg-lime text-ink flex items-center justify-center">
+                    <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6 H10 M6 2 L10 6 L6 10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </button>
+              </div>
+            </form>
+            <div id="fn-newsletter-status" class="reveal mt-3 text-xs text-mute" data-delay="5">No spam ever · unsubscribe in one click · we read replies</div>
+          </div>
+          <div class="lg:col-span-4">
+            <div class="reveal grid grid-cols-2 gap-3" data-delay="3">
+              <div class="border border-ink/15 rounded-2xl p-4">
+                <div class="text-3xl font-display font-bold"><span data-counter="31" data-suffix="">0</span></div>
+                <div class="text-[11px] tracking-[0.18em] uppercase text-mute mt-1">Issues</div>
+              </div>
+              <div class="border border-ink/15 rounded-2xl p-4">
+                <div class="text-3xl font-display font-bold"><span data-counter="4128" data-suffix="">0</span></div>
+                <div class="text-[11px] tracking-[0.18em] uppercase text-mute mt-1">Readers</div>
+              </div>
+              <div class="border border-ink/15 rounded-2xl p-4">
+                <div class="text-3xl font-display font-bold"><span data-counter="62" data-suffix="%">0</span></div>
+                <div class="text-[11px] tracking-[0.18em] uppercase text-mute mt-1">Open rate</div>
+              </div>
+              <div class="border border-ink/15 rounded-2xl p-4">
+                <div class="text-3xl font-display font-bold">3y</div>
+                <div class="text-[11px] tracking-[0.18em] uppercase text-mute mt-1">Running</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LATEST ISSUE PREVIEW -->
+    <section class="py-12 border-t border-ink/10">
+      <div class="max-w-[1100px] mx-auto px-6 md:px-10">
+        <div class="reveal border border-ink/15 rounded-3xl bg-paper p-8 md:p-12">
+          <div class="flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span class="text-lime">LATEST</span><span>·</span><span>Issue #31</span><span>·</span><span>30 Apr 2026</span></div>
+          <h2 class="mt-4 font-display font-bold text-3xl md:text-4xl tracking-tight leading-tight">On building dashboards no one looks at</h2>
+          <p class="mt-5 text-ink/75 leading-relaxed text-[15.5px]">A shorter issue this month. We've been thinking about why analytics dashboards keep getting built and abandoned, and what one of our recent clients did instead. Plus: a Rust crate we've started using for CLI tools, a beautiful little book on Swiss type, and the number of pull requests we shipped in March (it's down — on purpose).</p>
+          <div class="mt-6 flex flex-wrap items-center gap-4">
+            <a href="#" class="inline-flex items-center gap-2 bg-ink text-paper rounded-full px-5 py-3 text-sm font-semibold">Read in browser →</a>
+            <a href="#" class="text-sm font-semibold border-b-2 border-ink pb-0.5">Forward to a colleague</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHIVE -->
+    <section class="py-16 border-t border-ink/10">
+      <div class="max-w-[1100px] mx-auto px-6 md:px-10">
+        <div class="reveal text-xs tracking-[0.22em] uppercase text-mute font-medium">Archive · 31 issues</div>
+        <h2 class="reveal mt-4 font-display font-bold text-3xl md:text-4xl tracking-tight" data-delay="1">All past issues, free to read.</h2>
+
+        <div class="mt-12">
+          <div class="text-xs tracking-[0.2em] uppercase font-mono text-mute mb-3">2026</div>
+          <div class="border-t border-b border-ink/15 divide-y divide-ink/10">
+            <a href="#" class="issue-row block py-5 -mx-3 px-3 grid grid-cols-12 items-baseline gap-4">
+              <div class="col-span-2 font-mono text-sm">#31</div>
+              <div class="col-span-7 font-display font-semibold text-lg">On building dashboards no one looks at</div>
+              <div class="col-span-3 text-right text-mute text-sm font-mono">30 Apr</div>
+            </a>
+            <a href="#" class="issue-row block py-5 -mx-3 px-3 grid grid-cols-12 items-baseline gap-4">
+              <div class="col-span-2 font-mono text-sm">#30</div>
+              <div class="col-span-7 font-display font-semibold text-lg">Three weeks with the new Anthropic models</div>
+              <div class="col-span-3 text-right text-mute text-sm font-mono">26 Mar</div>
+            </a>
+            <a href="#" class="issue-row block py-5 -mx-3 px-3 grid grid-cols-12 items-baseline gap-4">
+              <div class="col-span-2 font-mono text-sm">#29</div>
+              <div class="col-span-7 font-display font-semibold text-lg">Why our retros are 25 minutes</div>
+              <div class="col-span-3 text-right text-mute text-sm font-mono">26 Feb</div>
+            </a>
+            <a href="#" class="issue-row block py-5 -mx-3 px-3 grid grid-cols-12 items-baseline gap-4">
+              <div class="col-span-2 font-mono text-sm">#28</div>
+              <div class="col-span-7 font-display font-semibold text-lg">A studio that doesn't grow</div>
+              <div class="col-span-3 text-right text-mute text-sm font-mono">29 Jan</div>
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-12">
+          <div class="text-xs tracking-[0.2em] uppercase font-mono text-mute mb-3">2025</div>
+          <div class="border-t border-b border-ink/15 divide-y divide-ink/10">
+            <a href="#" class="issue-row block py-5 -mx-3 px-3 grid grid-cols-12 items-baseline gap-4">
+              <div class="col-span-2 font-mono text-sm">#27</div>
+              <div class="col-span-7 font-display font-semibold text-lg">When to ship the ugly version first</div>
+              <div class="col-span-3 text-right text-mute text-sm font-mono">25 Dec</div>
+            </a>
+            <a href="#" class="issue-row block py-5 -mx-3 px-3 grid grid-cols-12 items-baseline gap-4">
+              <div class="col-span-2 font-mono text-sm">#26</div>
+              <div class="col-span-7 font-display font-semibold text-lg">DocEngine, six months in</div>
+              <div class="col-span-3 text-right text-mute text-sm font-mono">27 Nov</div>
+            </a>
+            <a href="#" class="issue-row block py-5 -mx-3 px-3 grid grid-cols-12 items-baseline gap-4">
+              <div class="col-span-2 font-mono text-sm">#25</div>
+              <div class="col-span-7 font-display font-semibold text-lg">Hiring without a take-home is a trap</div>
+              <div class="col-span-3 text-right text-mute text-sm font-mono">30 Oct</div>
+            </a>
+            <a href="#" class="issue-row block py-5 -mx-3 px-3 grid grid-cols-12 items-baseline gap-4">
+              <div class="col-span-2 font-mono text-sm">#24</div>
+              <div class="col-span-7 font-display font-semibold text-lg">Six pages on consulting</div>
+              <div class="col-span-3 text-right text-mute text-sm font-mono">25 Sep</div>
+            </a>
+            <a href="#" class="issue-row block py-5 -mx-3 px-3 grid grid-cols-12 items-baseline gap-4">
+              <div class="col-span-2 font-mono text-sm">#23</div>
+              <div class="col-span-7 font-display font-semibold text-lg">The retainer that worked</div>
+              <div class="col-span-3 text-right text-mute text-sm font-mono">28 Aug</div>
+            </a>
+            <a href="#" class="issue-row block py-5 -mx-3 px-3 grid grid-cols-12 items-baseline gap-4">
+              <div class="col-span-2 font-mono text-sm">#22</div>
+              <div class="col-span-7 font-display font-semibold text-lg">Designers should commit to GitHub</div>
+              <div class="col-span-3 text-right text-mute text-sm font-mono">31 Jul</div>
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-10 text-center">
+          <a href="#" class="inline-flex items-center gap-2 border-2 border-ink rounded-full px-6 py-3 text-sm font-semibold">Show all 31 issues →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-16 border-t border-ink/10 bg-divider/40">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="reveal text-xs tracking-[0.22em] uppercase text-mute font-medium">From the inbox</div>
+        <div class="mt-10 grid md:grid-cols-3 gap-6">
+          <blockquote class="reveal bg-paper border border-ink/10 rounded-2xl p-7">
+            <p class="text-lg leading-relaxed">"I forward this to my CTO every month. It's the only newsletter I open immediately."</p>
+            <footer class="mt-5 text-sm text-mute">— S.M., Head of Product, Riyadh fintech</footer>
+          </blockquote>
+          <blockquote class="reveal bg-paper border border-ink/10 rounded-2xl p-7" data-delay="1">
+            <p class="text-lg leading-relaxed">"Refreshing to read something that isn't a sales letter pretending to be a newsletter."</p>
+            <footer class="mt-5 text-sm text-mute">— J.O., Founder, EU SaaS</footer>
+          </blockquote>
+          <blockquote class="reveal bg-paper border border-ink/10 rounded-2xl p-7" data-delay="2">
+            <p class="text-lg leading-relaxed">"You publish less than my dog grooming service. Thank you."</p>
+            <footer class="mt-5 text-sm text-mute">— Anonymous reader, somewhere in Europe</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-mount"></div>
+  <script src="_header.js"></script>
+  <script src="_footer.js"></script>
+  <script src="_partials.js"></script>
+
+  <!-- ================ HERO NEWSLETTER → FormSubmit ================ -->
+  <script>
+    (function () {
+      const f = document.getElementById('fn-newsletter');
+      const status = document.getElementById('fn-newsletter-status');
+      if (!f || !status) return;
+      const defaultText = 'No spam ever · unsubscribe in one click · we read replies';
+      const defaultClass = 'reveal mt-3 text-xs text-mute';
+      f.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = f.elements.email.value.trim();
+        if (!email) return;
+        const btn = f.querySelector('button[type="submit"]');
+        status.textContent = 'Subscribing…';
+        status.className = defaultClass;
+        btn.disabled = true;
+        try {
+          const fd = new FormData();
+          fd.append('email', email);
+          fd.append('_subject', 'New Field Notes subscriber');
+          fd.append('_template', 'table');
+          fd.append('_captcha', 'false');
+          fd.append('_source', 'Field Notes hero — graffitecs.com');
+          await fetch('https://formsubmit.co/ajax/hassan@graffitecs.com', {
+            method: 'POST', mode: 'no-cors', body: fd
+          });
+          f.reset();
+          status.textContent = 'Thanks — you’re on the list.';
+          status.className = 'mt-3 text-xs font-medium text-ink';
+          setTimeout(() => { status.textContent = defaultText; status.className = defaultClass; }, 6000);
+        } catch (err) {
+          console.error('Newsletter submit failed:', err);
+          status.textContent = 'Couldn’t subscribe — try again or email hassan@graffitecs.com.';
+          status.className = 'mt-3 text-xs text-red-600';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

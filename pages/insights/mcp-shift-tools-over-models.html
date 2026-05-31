@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GBQH12X4MY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-GBQH12X4MY');
+    </script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+<title>The MCP shift: tools matter more than your model — Graffitecs</title>
+
+<meta name="description" content="After a year building agentic systems on the Model Context Protocol, the model is the smallest variable. The tool surface is where projects win or lose." />
+<meta name="keywords" content="Model Context Protocol, MCP, agentic AI, AI tooling, LLM tools, AI architecture, Claude MCP, agent design, AI agents, tool use" />
+<meta name="author" content="Jonas Eberle" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="googlebot" content="index, follow" />
+<link rel="canonical" href="https://graffitecs.com/pages/insights/mcp-shift-tools-over-models.html" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Graffitecs" />
+<meta property="og:title" content="The MCP shift: why your team's tools matter more than your model" />
+<meta property="og:description" content="A year of building agentic systems on the Model Context Protocol. The model is a commodity. The toolbox isn't — and it's where projects actually win or lose." />
+<meta property="og:url" content="https://graffitecs.com/pages/insights/mcp-shift-tools-over-models.html" />
+<meta property="og:image" content="https://graffitecs.com/pages/insights/mcp-shift-tools-over-models/hero.jpg" />
+<meta property="og:image:width" content="1920" />
+<meta property="og:image:height" content="1080" />
+<meta property="og:image:alt" content="Workbench laid out with hand tools — a metaphor for an agent's tool surface." />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-05-15T08:00:00+04:00" />
+<meta property="article:modified_time" content="2026-05-15T08:00:00+04:00" />
+<meta property="article:author" content="Jonas Eberle" />
+<meta property="article:section" content="AI" />
+<meta property="article:tag" content="Model Context Protocol" />
+<meta property="article:tag" content="Agentic AI" />
+<meta property="article:tag" content="AI Tooling" />
+<meta property="article:tag" content="AI Architecture" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The MCP shift: why your team's tools matter more than your model" />
+<meta name="twitter:description" content="A year of building agentic systems on the Model Context Protocol. The model is a commodity. The toolbox isn't — and it's where projects win or lose." />
+<meta name="twitter:image" content="https://graffitecs.com/pages/insights/mcp-shift-tools-over-models/hero.jpg" />
+<meta name="twitter:image:alt" content="Workbench laid out with hand tools — a metaphor for an agent's tool surface." />
+
+<!-- JSON-LD Article schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://graffitecs.com/pages/insights/mcp-shift-tools-over-models.html"
+  },
+  "headline": "The MCP shift: why your team's tools matter more than your model",
+  "description": "A year of building agentic systems on the Model Context Protocol. The model is a commodity. The toolbox isn't — and it's where projects actually win or lose.",
+  "image": [
+    "https://graffitecs.com/pages/insights/mcp-shift-tools-over-models/hero.jpg",
+    "https://graffitecs.com/pages/insights/mcp-shift-tools-over-models/card.jpg"
+  ],
+  "datePublished": "2026-05-15T08:00:00+04:00",
+  "dateModified": "2026-05-15T08:00:00+04:00",
+  "author": {
+    "@type": "Person",
+    "name": "Jonas Eberle",
+    "jobTitle": "Studio Director",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Graffitecs"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Graffitecs",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://graffitecs.com/favicon.svg"
+    }
+  },
+  "articleSection": "AI",
+  "keywords": "Model Context Protocol, MCP, agentic AI, AI tooling, LLM tools, AI architecture, Claude MCP",
+  "wordCount": "650",
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Graffitecs", "item": "https://graffitecs.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Insights", "item": "https://graffitecs.com/pages/insights.html" },
+    { "@type": "ListItem", "position": 3, "name": "The MCP shift", "item": "https://graffitecs.com/pages/insights/mcp-shift-tools-over-models.html" }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { lime: { DEFAULT: '#A8D94A' }, ink: '#0E0E10', card: '#1A1A1D', mute: '#6B6B70', divider: '#E8E6E0', paper: '#F5F3EE' },
+    fontFamily: { display: ['"Space Grotesk"','system-ui','sans-serif'], body: ['Inter','system-ui','sans-serif'], script: ['Caveat','cursive'], mono: ['"JetBrains Mono"','ui-monospace','monospace'], serif: ['"Source Serif 4"','Georgia','serif'] },
+  }}};
+</script>
+<link rel="stylesheet" href="../../src/styles.css" />
+<link rel="stylesheet" href="../_shared.css" />
+
+<style>
+  /* ============ ARTICLE-SPECIFIC TYPOGRAPHY ============ */
+  .article-body { font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; line-height: 1.72; color: rgba(14,14,16,.86); }
+  .article-body > p { margin: 0 0 1.4em; }
+  .article-body > p.lead { font-size: 24px; line-height: 1.55; color:#0E0E10; font-weight: 400; margin-bottom: 1.6em; }
+  .article-body > p.lead::first-letter { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 4.4em; float: left; line-height: .9; padding: 8px 14px 0 0; color:#0E0E10; }
+  .article-body h2 { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; color:#0E0E10; margin: 2.4em 0 .7em; scroll-margin-top: 100px; }
+  .article-body h3 { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 21px; line-height: 1.25; color:#0E0E10; margin: 2em 0 .5em; }
+  .article-body a { border-bottom: 2px solid #A8D94A; transition: background-color .2s, color .2s; }
+  .article-body a:hover { background:#A8D94A; color:#0E0E10; }
+  .article-body strong { color:#0E0E10; font-weight:600; }
+  .article-body em { font-style: italic; }
+  .article-body ul, .article-body ol { margin: 0 0 1.4em 1.3em; }
+  .article-body ul li { list-style: disc; margin-bottom: .5em; }
+  .article-body ol li { list-style: decimal; margin-bottom: .55em; padding-left: .25em; }
+  .article-body blockquote.pull {
+    margin: 2em 0; padding: 0 0 0 1.5rem; border-left: 4px solid #A8D94A;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 28px; line-height: 1.25; color:#0E0E10; letter-spacing: -0.01em;
+  }
+  .article-body blockquote.pull cite { display:block; margin-top: .8em; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(14,14,16,.55); font-style: normal; }
+  .article-body figure { margin: 2.2em 0; }
+  .article-body figure figcaption { margin-top: .9em; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: rgba(14,14,16,.55); letter-spacing: .03em; }
+  .article-body code:not(pre code) { background: rgba(14,14,16,.06); padding: 1px 6px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: .82em; color:#0E0E10; }
+  .article-body .callout {
+    display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start;
+    background: #fff; border: 1px solid rgba(14,14,16,.08); border-radius: 16px;
+    padding: 1.25rem 1.4rem; margin: 2em 0;
+    font-family: 'Inter', sans-serif; font-size: 15.5px; color: rgba(14,14,16,.78); line-height: 1.6;
+  }
+  .article-body .callout .ico { width: 28px; height: 28px; border-radius: 999px; background:#A8D94A; color:#0E0E10; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk'; font-weight:700; font-size:13px; }
+  .article-body .callout strong { display:block; margin-bottom: .25em; }
+
+  /* property cards used in this article */
+  .props { display:grid; grid-template-columns: 1fr; gap: 12px; margin: 1.8em 0; }
+  @media (min-width: 720px) { .props { grid-template-columns: 1fr 1fr; } }
+  .prop { background: #fff; border: 1px solid rgba(14,14,16,.08); border-radius: 16px; padding: 18px 20px; font-family: 'Inter', sans-serif; font-size: 14.5px; color: rgba(14,14,16,.78); line-height: 1.55; }
+  .prop .num { display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius: 999px; background: #0E0E10; color:#A8D94A; font-family: 'JetBrains Mono', monospace; font-size: 12px; margin-bottom: 8px; }
+  .prop strong { display:block; font-family: 'Space Grotesk', sans-serif; font-size: 17px; color:#0E0E10; margin-bottom: 4px; }
+
+  /* progress bar */
+  .progress-bar { position: fixed; top:0; left:0; height: 3px; background: #A8D94A; width: 0%; z-index: 60; transition: width .08s linear; }
+
+  /* sticky TOC */
+  .toc-link { display:block; padding: 6px 0 6px 14px; border-left: 2px solid rgba(14,14,16,.1); font-size: 13px; color: rgba(14,14,16,.55); transition: color .2s, border-color .2s; line-height: 1.45; }
+  .toc-link:hover { color:#0E0E10; }
+  .toc-link.is-active { color:#0E0E10; border-left-color:#0E0E10; font-weight: 500; }
+
+  /* author avatar */
+  .avatar { background-color:#E8E6E0; background-image: repeating-linear-gradient(135deg, transparent 0 8px, rgba(14,14,16,0.06) 8px 16px); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk'; font-weight:700; color: rgba(14,14,16,.55); }
+
+  /* share buttons */
+  .share-btn { width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(14,14,16,.15); display:inline-flex; align-items:center; justify-content:center; transition: background .2s, border-color .2s, color .2s; }
+  .share-btn:hover { background:#0E0E10; color:#F5F3EE; border-color:#0E0E10; }
+
+  /* feedback bar */
+  .feedback-btn { padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(14,14,16,.18); font-size: 14px; font-weight: 500; transition: background .2s, color .2s, border-color .2s; }
+  .feedback-btn:hover { background:#0E0E10; color:#F5F3EE; border-color:#0E0E10; }
+  .feedback-btn.is-on { background:#A8D94A; border-color:#A8D94A; color:#0E0E10; }
+
+  /* tag chip */
+  .tag { display:inline-flex; align-items:center; padding: 6px 12px; border-radius: 999px; background: rgba(14,14,16,.06); font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color: rgba(14,14,16,.7); transition: background .2s, color .2s; }
+  .tag:hover { background:#0E0E10; color:#F5F3EE; }
+
+  @media (max-width: 1023px) {
+    .article-body { font-size: 17.5px; }
+    .article-body > p.lead { font-size: 21px; }
+    .article-body > p.lead::first-letter { font-size: 3.6em; }
+    .article-body h2 { font-size: 26px; }
+  }
+</style>
+</head>
+<body class="paper">
+  <div id="progress" class="progress-bar"></div>
+
+  <div id="cursor" class="cursor-dot" aria-hidden="true"></div>
+  <div id="header-mount" data-active="insights" data-root="../.." data-pages=".."></div>
+
+  <main>
+
+    <article>
+
+      <section class="pt-32 md:pt-40 pb-10">
+        <div class="max-w-[1100px] mx-auto px-6 md:px-10">
+          <div class="reveal crumb flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-mute font-medium">
+            <a href="../../index.html">Graffitecs</a><span>/</span>
+            <a href="../insights.html">Insights</a><span>/</span>
+            <a href="../insights.html?cat=ai">AI</a><span>/</span>
+            <span class="text-ink">The MCP shift</span>
+          </div>
+
+          <div class="reveal mt-10 flex flex-wrap items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute" data-delay="1">
+            <span class="text-lime font-semibold">AI</span>
+            <span>·</span>
+            <span class="text-mute">Engineering</span>
+            <span>·</span>
+            <span>6 min read</span>
+            <span>·</span>
+            <time datetime="2026-05-15">Published 15 May 2026</time>
+          </div>
+
+          <h1 class="reveal mt-6 font-display font-bold text-[clamp(2.2rem,5.6vw,4.8rem)] leading-[1] tracking-tight" data-delay="2">
+            The MCP shift: why your team's <span class="font-script text-[0.95em] text-ink/85">tools</span> matter more than your model.
+          </h1>
+
+          <p class="reveal mt-7 max-w-3xl font-display font-medium text-xl md:text-2xl text-ink/75 leading-[1.4]" data-delay="3">
+            Everyone benchmarks models. Almost nobody benchmarks the tools they wire those models into. After a year of building agentic systems on the Model Context Protocol, the model is the smallest variable in the equation — and the tool surface is where projects actually win or lose.
+          </p>
+
+          <div class="reveal mt-10 flex flex-wrap items-center gap-6" data-delay="4">
+            <div class="flex items-center gap-3">
+              <img src="_authors/jonas-eberle.svg" alt="Jonas Eberle" class="w-12 h-12 rounded-full"/>
+              <div class="text-sm leading-tight">
+                <div class="font-semibold">Jonas Eberle</div>
+                <div class="text-mute text-[12.5px]">Studio Director · <a href="../about.html#team" class="prose-link">bio →</a></div>
+              </div>
+            </div>
+            <div class="text-xs text-mute font-mono uppercase tracking-[0.18em]">
+              reviewed by <span class="text-ink">Tarek Saade</span> · <span class="text-ink">Asma Pillai</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pb-12">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+          <figure class="reveal">
+            <div class="aspect-[16/9] rounded-3xl overflow-hidden bg-divider"><img src="mcp-shift-tools-over-models/hero.jpg" alt="Cover" width="1920" height="1080" fetchpriority="high" decoding="async" class="w-full h-full object-cover"/></div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="pb-20">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-10 grid lg:grid-cols-12 gap-12">
+
+          <aside class="hidden lg:block lg:col-span-3">
+            <div class="sticky top-28">
+              <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute mb-4">Contents</div>
+              <nav id="toc" class="space-y-0.5">
+                <a href="#commodity" class="toc-link lvl-2">01 — The model is a commodity</a>
+                <a href="#toolbox" class="toc-link lvl-2">02 — What a good toolbox looks like</a>
+                <a href="#shift" class="toc-link lvl-2">03 — Where projects fail now</a>
+                <a href="#teams" class="toc-link lvl-2">04 — What this means for teams</a>
+              </nav>
+
+              <div class="mt-10 pt-6 border-t border-ink/10">
+                <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute mb-3">Related insights</div>
+                <ul class="space-y-2 text-[13px]">
+                  <li><a href="agentic-ai-enterprise-2026.html" class="prose-link">Agentic AI in the enterprise →</a></li>
+                  <li><a href="llm-evals-in-ci.html" class="prose-link">LLM evals in CI →</a></li>
+                  <li><a href="rag-vs-graphrag.html" class="prose-link">RAG vs GraphRAG →</a></li>
+                </ul>
+              </div>
+
+              <div class="mt-10 pt-6 border-t border-ink/10">
+                <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute mb-3">Share</div>
+                <div class="flex items-center gap-2">
+                  <button class="share-btn" aria-label="Copy link" data-copy>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07L11 5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07L13 19"/></svg>
+                  </button>
+                  <a href="#" class="share-btn" aria-label="Share on LinkedIn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6 0h3.8v1.6h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.4c0-1.3-.03-3-1.85-3-1.85 0-2.13 1.4-2.13 2.9V21H9V9.5z"/></svg>
+                  </a>
+                  <a href="#" class="share-btn" aria-label="Share on X">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2H21.5l-7.46 8.52L23 22h-6.83l-5.34-6.97L4.7 22H1.44l7.96-9.1L1 2h7l4.83 6.39L18.24 2zm-2.39 18h1.85L7.21 4H5.27l10.58 16z"/></svg>
+                  </a>
+                  <a href="#" class="share-btn" aria-label="Email">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                  </a>
+                </div>
+                <div id="copy-hint" class="mt-2 text-[11px] text-mute font-mono opacity-0 transition-opacity">link copied ✓</div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="lg:col-span-8 lg:col-start-5 article-body" id="article-body">
+
+            <p class="lead">
+              Every AI conversation in 2026 still opens with the same question: "which model are you using?" It's the wrong first question. In the agentic systems we've shipped over the last year — internal copilots, document pipelines, ops assistants — swapping Opus for Sonnet, or Claude for a competitor, moves the needle by single-digit percentages. Swapping the <em>tool surface</em> the model can reach moves it by an order of magnitude.
+            </p>
+
+            <p>
+              The Model Context Protocol (MCP) is the quiet reason this is finally visible. Before MCP, every team built bespoke glue: a function-calling schema here, a custom adapter there, a fragile JSON contract that broke the moment the model provider changed a field. MCP gave us a common socket. Once tools became portable, the comparison stopped being "which model is smartest" and started being "whose toolbox is sharper."
+            </p>
+
+            <h2 id="commodity">The model is a commodity. The toolbox isn't.</h2>
+
+            <p>
+              A frontier model in 2026 is a remarkable but interchangeable component. Five labs ship models within a few points of each other on every public benchmark that matters. None of them know anything about your Jira project, your warehouse schema, your customer's tier, or the fact that your finance team closes the books on the second Wednesday of the month.
+            </p>
+
+            <p>
+              The tools you expose to the model are what encode all of that. They are the actual product surface. And almost nobody invests in them the way they invest in prompt engineering or model selection.
+            </p>
+
+            <blockquote class="pull">
+              Five labs ship models within a few points of each other. None of them know your warehouse schema.
+              <cite>— Internal arch review note, March 2026</cite>
+            </blockquote>
+
+            <h2 id="toolbox">What a good MCP toolbox looks like</h2>
+
+            <p>
+              The strongest agentic systems we've shipped share four properties that have nothing to do with the model behind them.
+            </p>
+
+            <div class="props">
+              <div class="prop">
+                <div class="num">01</div>
+                <strong>Small and orthogonal.</strong>
+                A single tool that does seven things is a tool the model will misuse. Seven tools that each do one thing — <code>lookup_invoice</code>, <code>apply_credit</code>, <code>escalate_to_human</code> — get used correctly without prompting heroics. Resist the parameterised mega-tool.
+              </div>
+              <div class="prop">
+                <div class="num">02</div>
+                <strong>Truthful about failure.</strong>
+                A tool that returns "error: unknown" teaches the model nothing. "invoice 4421 cannot be voided because it was settled on 2026-04-12; use <code>issue_refund</code> instead" teaches the model exactly what to do next. Error messages are part of the prompt — review them like product UX.
+              </div>
+              <div class="prop">
+                <div class="num">03</div>
+                <strong>Observable end-to-end.</strong>
+                Every MCP call gets a trace ID that joins the agent transcript, the tool input, the downstream system call, and the human-visible outcome. When something goes wrong six steps into a run, you want one query, not six log dashboards. Unglamorous, highest-leverage.
+              </div>
+              <div class="prop">
+                <div class="num">04</div>
+                <strong>Survives model upgrades.</strong>
+                The point of MCP is that you can swap the model under the same tool surface. If your tools depend on quirks of one provider's function-calling format, you've thrown that benefit away. We test every tool against at least two model families before shipping.
+              </div>
+            </div>
+
+            <figure>
+              <div class="aspect-[16/9] rounded-2xl overflow-hidden bg-divider"><img src="mcp-shift-tools-over-models/diagram.svg" alt="Four properties of a strong MCP toolbox" class="w-full h-full object-cover"/></div>
+              <figcaption>Fig. 1 — The four properties we now grade every tool surface against before shipping an agentic system.</figcaption>
+            </figure>
+
+            <h2 id="shift">The shift in where projects fail</h2>
+
+            <p>
+              A year ago, a stuck AI project usually meant a stuck prompt. The team would iterate on system prompts for weeks, tune temperature, try a different model, swap to chain-of-thought. Today, when a project is stuck, nine times out of ten the model is doing the best it can with a bad toolbox. The tools are too coarse, or too leaky, or return data the model can't use, or are missing entirely for the step where the agent fails.
+            </p>
+
+            <p>
+              Diagnosing this is harder than diagnosing a prompt problem. Prompts are visible. Tool design is structural. But the payoff is real: we've taken pilots that were "the model isn't smart enough" and shipped them in production by leaving the model untouched and rebuilding the tool layer.
+            </p>
+
+            <div class="callout">
+              <div class="ico">!</div>
+              <div>
+                <strong>A heuristic we use in arch reviews.</strong>
+                If swapping the model produces a bigger change than swapping any single tool, the tools are probably underbuilt. The opposite — model swaps barely move the needle, a tool change reshapes the run — is the signal you've built the surface right.
+              </div>
+            </div>
+
+            <h2 id="teams">What this means for teams building now</h2>
+
+            <p>
+              Stop opening planning meetings with the model question. Open them with: what does the agent need to <em>do</em> in the world, and what is the smallest set of well-named, well-scoped, well-instrumented tools that lets it do that? The model picks itself once that's clear.
+            </p>
+
+            <p>
+              Invest in your tool surface the way you'd invest in a public API. Version it. Document it. Treat its errors as product copy. Trace every call. This is the work that compounds — your tools outlive any specific model you wire them to, and the team that has the best toolbox in your domain has a moat that doesn't evaporate when the next model release drops.
+            </p>
+
+            <p>
+              The MCP shift is not really about a protocol. It's about admitting that the interesting engineering in agentic AI was never inside the model — it was always in the seams between the model and your business. MCP just made the seams visible. The teams that take that hint will look, in eighteen months, like they're working in a different field from the teams still A/B-testing model IDs.
+            </p>
+
+            <hr class="mt-16 mb-8 border-ink/15"/>
+
+            <p class="text-[15px] text-ink/65 italic">
+              Graffitecs is a small, loud studio in Lahore, Pakistan. Est. 2017. We build software, occasionally ship products of our own (<a href="../../disciplines/veropm.html">Vero</a>, <a href="../../disciplines/docengine.html">DocEngine</a>), and write things down when we have something to say.
+            </p>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="pb-20 pt-2">
+        <div class="max-w-[1100px] mx-auto px-6 md:px-10">
+
+          <div class="reveal">
+            <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute mb-3">Tagged</div>
+            <div class="flex flex-wrap gap-2">
+              <a href="../insights.html?tag=mcp" class="tag">MCP</a>
+              <a href="../insights.html?tag=agentic" class="tag">Agentic AI</a>
+              <a href="../insights.html?tag=tools" class="tag">Tooling</a>
+              <a href="../insights.html?tag=architecture" class="tag">Architecture</a>
+              <a href="../insights.html?tag=evals" class="tag">Evals</a>
+            </div>
+          </div>
+
+          <div class="reveal mt-12 pt-10 border-t border-ink/10 grid md:grid-cols-2 gap-8 items-center" data-delay="1">
+            <div>
+              <div class="font-display font-semibold text-2xl">Was this useful?</div>
+              <div class="text-mute text-sm mt-1">Goes to Jonas directly. We read every reply.</div>
+            </div>
+            <div class="flex flex-wrap gap-3 md:justify-end" data-feedback>
+              <button class="feedback-btn" data-val="yes">Yes, helpful</button>
+              <button class="feedback-btn" data-val="meh">Sort of</button>
+              <button class="feedback-btn" data-val="no">Not really</button>
+              <a href="mailto:jonas@graffitecs.com?subject=Re%3A%20The%20MCP%20shift" class="feedback-btn">Reply by email →</a>
+            </div>
+          </div>
+
+          <div class="reveal mt-14 pt-10 border-t border-ink/10 grid md:grid-cols-[120px_1fr_auto] gap-6 items-start" data-delay="2">
+            <img src="_authors/jonas-eberle.svg" alt="Jonas Eberle" class="w-[120px] h-[120px] rounded-full"/>
+            <div>
+              <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute">Written by</div>
+              <div class="mt-1 font-display font-bold text-2xl">Jonas Eberle</div>
+              <div class="text-mute text-[14px] mt-1">Studio Director · Joined Graffitecs 2018</div>
+              <p class="mt-3 text-[15px] text-ink/80 leading-relaxed max-w-xl">Jonas oversees agentic AI engagements across the studio. Before Graffitecs he led product engineering at two B2B SaaS scale-ups in Berlin and Dubai. He writes about the unglamorous middle of AI projects — tooling, evals, and the seams between the model and the business.</p>
+              <div class="mt-4 flex gap-2 text-[13px]">
+                <a href="../insights.html?author=jonas" class="prose-link">All posts →</a>
+                <span class="text-mute">·</span>
+                <a href="../about.html#team" class="prose-link">Bio →</a>
+              </div>
+            </div>
+            <a href="../contact.html" class="hidden md:inline-flex shrink-0 items-center gap-2 bg-ink text-paper rounded-full pl-5 pr-2 py-2 text-[13.5px] font-medium">
+              Work with Jonas
+              <span class="w-7 h-7 rounded-full bg-lime text-ink flex items-center justify-center"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 10 L10 2 M10 2 H4 M10 2 V8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <section class="py-20 border-t border-ink/10">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="reveal flex items-end justify-between gap-6 mb-12">
+          <div>
+            <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute">Read next</div>
+            <h2 class="mt-3 font-display font-bold text-3xl md:text-4xl tracking-tight">More on agentic systems</h2>
+          </div>
+          <a href="../insights.html" class="hidden md:inline-flex items-center gap-2 text-sm font-semibold border-b-2 border-ink pb-1">All insights →</a>
+        </div>
+        <div class="grid md:grid-cols-3 gap-x-8 gap-y-12">
+          <a href="clients-ask-vs-need.html" class="reveal insight-card group">
+            <div class="overflow-hidden rounded-2xl bg-divider"><div class="aspect-[5/4] overflow-hidden"><img src="clients-ask-vs-need/card.jpg" alt="Ask vs need" width="1200" height="960" loading="lazy" decoding="async" class="w-full h-full object-cover"/></div></div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>Studio</span><span>·</span><span>6 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">What clients ask for vs. what they actually need.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">Five patterns from 40 projects this year. The brief is the wish; the job is one layer underneath.</p>
+            <div class="mt-4 text-xs text-mute">Jonas Eberle · 15 May 2026</div>
+          </a>
+          <a href="agentic-ai-enterprise-2026.html" class="reveal insight-card group" data-delay="1">
+            <div class="overflow-hidden rounded-2xl bg-divider"><div class="aspect-[5/4] overflow-hidden"><img src="agentic-ai-enterprise-2026/card.jpg" alt="Agentic AI 2026" width="1200" height="960" loading="lazy" decoding="async" class="w-full h-full object-cover"/></div></div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>AI</span><span>·</span><span>10 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">Agentic AI in the enterprise: what shipped, what didn't.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">The two patterns that quietly outperform every multi-agent framework we tried in 2025.</p>
+            <div class="mt-4 text-xs text-mute">Asma Pillai · 10 Apr 2026</div>
+          </a>
+          <a href="llm-evals-in-ci.html" class="reveal insight-card group" data-delay="2">
+            <div class="overflow-hidden rounded-2xl bg-divider"><div class="aspect-[5/4] overflow-hidden"><img src="llm-evals-in-ci/card.jpg" alt="LLM evals in CI" width="1200" height="960" loading="lazy" decoding="async" class="w-full h-full object-cover"/></div></div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>AI</span><span>·</span><span>9 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">LLM evals in CI: stop shipping AI features on vibes.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">The eval architecture we run on every LLM feature, end-to-end.</p>
+            <div class="mt-4 text-xs text-mute">Tarek Saade · 02 Apr 2026</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 md:py-28 band">
+      <div class="max-w-[1100px] mx-auto px-6 md:px-10 reveal grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7">
+          <div class="font-mono text-[11px] tracking-[0.22em] uppercase text-paper/55">Field Notes · monthly</div>
+          <h2 class="mt-4 font-display font-bold text-4xl md:text-5xl tracking-tight leading-[0.95]">Get the long-reads in your inbox.</h2>
+          <p class="mt-5 text-paper/70 max-w-lg">Once a month, the new essays plus a few links worth reading. We don't sell or bundle. <a href="../field-notes.html" class="underline decoration-lime decoration-2 underline-offset-4">See past issues →</a></p>
+        </div>
+        <div class="lg:col-span-5">
+          <form id="art-newsletter" class="max-w-md" novalidate>
+            <div class="flex items-center gap-2 border-b-2 border-paper pb-2">
+              <input required name="email" type="email" placeholder="you@company.com" class="flex-1 bg-transparent outline-none placeholder:text-paper/40 text-paper text-[15px] py-1"/>
+              <button type="submit" class="inline-flex items-center gap-2 text-sm font-semibold text-paper">Subscribe
+                <span class="inline-block w-8 h-8 rounded-full bg-lime text-ink flex items-center justify-center">
+                  <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6 H10 M6 2 L10 6 L6 10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+            </div>
+            <div id="art-newsletter-status" class="mt-2 text-xs text-paper/55">Unsub in one click. Never a sales email.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-mount" data-root="../.." data-pages=".." data-disc="../../disciplines"></div>
+  <script src="../_header.js"></script>
+  <script src="../_footer.js"></script>
+  <script src="../_partials.js"></script>
+
+  <script>
+    (function () {
+      const bar = document.getElementById('progress');
+      const body = document.getElementById('article-body');
+      if (!bar || !body) return;
+      const update = () => {
+        const r = body.getBoundingClientRect();
+        const total = r.height - window.innerHeight + r.top + window.scrollY;
+        const start = r.top + window.scrollY - 80;
+        const p = Math.max(0, Math.min(1, (window.scrollY - start) / Math.max(1, total - start)));
+        bar.style.width = (p * 100).toFixed(2) + '%';
+      };
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+    })();
+
+    (function () {
+      const links = document.querySelectorAll('#toc .toc-link');
+      if (!links.length) return;
+      const map = new Map();
+      links.forEach(l => {
+        const id = l.getAttribute('href').slice(1);
+        const target = document.getElementById(id);
+        if (target) map.set(target, l);
+      });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          const link = map.get(e.target);
+          if (!link) return;
+          if (e.isIntersecting) {
+            links.forEach(l => l.classList.remove('is-active'));
+            link.classList.add('is-active');
+          }
+        });
+      }, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
+      map.forEach((_, target) => io.observe(target));
+    })();
+
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(location.href); } catch(_) {}
+        const hint = document.getElementById('copy-hint');
+        if (hint) { hint.style.opacity = '1'; setTimeout(() => hint.style.opacity = '0', 1800); }
+      });
+    });
+
+    document.querySelectorAll('[data-feedback]').forEach(group => {
+      group.querySelectorAll('button.feedback-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          group.querySelectorAll('button.feedback-btn').forEach(x => x.classList.remove('is-on'));
+          b.classList.add('is-on');
+          b.textContent = b.dataset.val === 'yes' ? 'Thanks ✓' : b.dataset.val === 'meh' ? 'Noted ✓' : 'Got it ✓';
+        });
+      });
+    });
+
+    /* ============ ARTICLE BAND NEWSLETTER → FormSubmit ============ */
+    (function () {
+      const f = document.getElementById('art-newsletter');
+      const status = document.getElementById('art-newsletter-status');
+      if (!f || !status) return;
+      const defaultText = 'Unsub in one click. Never a sales email.';
+      const defaultClass = 'mt-2 text-xs text-paper/55';
+      f.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = f.elements.email.value.trim();
+        if (!email) return;
+        const btn = f.querySelector('button[type="submit"]');
+        status.textContent = 'Subscribing…';
+        status.className = defaultClass;
+        btn.disabled = true;
+        try {
+          const fd = new FormData();
+          fd.append('email', email);
+          fd.append('_subject', 'New Field Notes subscriber');
+          fd.append('_template', 'table');
+          fd.append('_captcha', 'false');
+          fd.append('_source', 'Newsletter band — article page');
+          await fetch('https://formsubmit.co/ajax/hassan@graffitecs.com', {
+            method: 'POST', mode: 'no-cors', body: fd
+          });
+          f.reset();
+          status.textContent = 'Thanks — you’re on the list.';
+          status.className = 'mt-2 text-xs font-medium text-lime';
+          setTimeout(() => { status.textContent = defaultText; status.className = defaultClass; }, 6000);
+        } catch (err) {
+          console.error('Newsletter submit failed:', err);
+          status.textContent = 'Couldn’t subscribe — try again or email hassan@graffitecs.com.';
+          status.className = 'mt-2 text-xs text-red-300';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

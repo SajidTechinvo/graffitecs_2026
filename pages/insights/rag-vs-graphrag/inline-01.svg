@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0E0E10" stroke-opacity="0.05"></path></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#F5F3EE"></rect>
+  <rect width="1600" height="900" fill="url(#g)"></rect>
+  <g stroke="#0E0E10" stroke-opacity="0.3" stroke-width="1.5" fill="none">
+    <path d="M 28 46 L 28 28 L 46 28"></path><path d="M 1572 46 L 1572 28 L 1554 28"></path>
+    <path d="M 28 854 L 28 872 L 46 872"></path><path d="M 1572 854 L 1572 872 L 1554 872"></path>
+  </g>
+  <text x="46" y="50" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" font-weight="500" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">INLINE · Plain RAG · how it works</text>
+  <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0E0E10" fill-opacity="0.7"></path></marker></defs>
+  <text x="800" y="140" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="34" font-weight="700" fill="#0E0E10">Plain RAG · what every team starts with</text>
+  <text x="800" y="180" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">EMBED · STORE · RETRIEVE TOP-K · CALL THE LLM</text>
+
+  
+  <text x="80" y="260" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">INDEX-TIME</text>
+  <g><rect x="80" y="280" width="220" height="100" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="190" y="320" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="20" font-weight="700" fill="#0E0E10">Documents</text>
+    <text x="190" y="345" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55">PDF · MD · HTML</text>
+    <text x="190" y="365" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55">120k chunks</text></g>
+  <line x1="300" y1="330" x2="380" y2="330" stroke="#0E0E10" stroke-opacity="0.7" stroke-width="1.8" marker-end="url(#a1)"></line>
+  <g><rect x="380" y="280" width="220" height="100" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="490" y="320" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="20" font-weight="700" fill="#0E0E10">Embed</text>
+    <text x="490" y="345" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55">text-embed-3-large</text>
+    <text x="490" y="365" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55">3072-d vectors</text></g>
+  <line x1="600" y1="330" x2="680" y2="330" stroke="#0E0E10" stroke-opacity="0.7" stroke-width="1.8" marker-end="url(#a1)"></line>
+  <g><rect x="680" y="280" width="220" height="100" rx="14" fill="#A8D94A" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="790" y="320" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="20" font-weight="700" fill="#0E0E10">Vector DB</text>
+    <text x="790" y="345" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.7">pgvector · qdrant</text>
+    <text x="790" y="365" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.7">flat search · 1× cost</text></g>
+
+  
+  <text x="80" y="490" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">QUERY-TIME</text>
+  <g><rect x="80" y="510" width="220" height="100" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="190" y="550" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="20" font-weight="700" fill="#0E0E10">User question</text>
+    <text x="190" y="585" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.55">&#34;What&#39;s our refund policy?&#34;</text></g>
+  <line x1="300" y1="560" x2="380" y2="560" stroke="#0E0E10" stroke-opacity="0.7" stroke-width="1.8" marker-end="url(#a1)"></line>
+  <g><rect x="380" y="510" width="220" height="100" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="490" y="550" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="20" font-weight="700" fill="#0E0E10">Embed query</text>
+    <text x="490" y="585" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55">same model</text></g>
+  <line x1="600" y1="560" x2="680" y2="560" stroke="#0E0E10" stroke-opacity="0.7" stroke-width="1.8" marker-end="url(#a1)"></line>
+  <g><rect x="680" y="510" width="220" height="100" rx="14" fill="#A8D94A" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="790" y="550" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="20" font-weight="700" fill="#0E0E10">Top-K search</text>
+    <text x="790" y="585" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.7">k=5 · cosine sim</text></g>
+  <line x1="900" y1="560" x2="980" y2="560" stroke="#0E0E10" stroke-opacity="0.7" stroke-width="1.8" marker-end="url(#a1)"></line>
+  <g><rect x="980" y="510" width="240" height="100" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="1100" y="550" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="20" font-weight="700" fill="#0E0E10">Stuff context</text>
+    <text x="1100" y="585" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55">5 chunks · 4k tokens</text></g>
+  <line x1="1220" y1="560" x2="1300" y2="560" stroke="#0E0E10" stroke-opacity="0.7" stroke-width="1.8" marker-end="url(#a1)"></line>
+  <g><rect x="1300" y="510" width="220" height="100" rx="14" fill="#0E0E10" stroke="#0E0E10" stroke-width="1.5"></rect>
+    <text x="1410" y="550" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="20" font-weight="700" fill="#F5F3EE">LLM</text>
+    <text x="1410" y="585" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#F5F3EE" fill-opacity="0.7">grounded answer</text></g>
+
+  
+  <line x1="80" y1="680" x2="1520" y2="680" stroke="#0E0E10" stroke-opacity="0.15"></line>
+  <text x="80" y="730" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Strengths</text>
+  <text x="80" y="760" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.65">▸ ships in 2 weeks · widely understood</text>
+  <text x="80" y="785" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.65">▸ 1× cost baseline</text>
+  <text x="80" y="810" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.65">▸ great for FAQ-style independent docs</text>
+  <text x="800" y="730" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Where it falls over</text>
+  <text x="800" y="760" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.65">▸ multi-hop questions · no traversal</text>
+  <text x="800" y="785" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.65">▸ &#34;show all docs that link to X&#34; — impossible</text>
+  <text x="800" y="810" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.65">▸ no structural understanding of the corpus</text></svg>

@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GBQH12X4MY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-GBQH12X4MY');
+    </script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<title>AI &amp; Automation — RAG, agents, and production AI products | Graffitecs</title>
+<meta name="description" content="We build AI systems that survive production: retrieval, agents, fine-tuning, copilots, document automation, multimodal. Eval-driven, governance-aware, no vibes." />
+<meta name="keywords" content="AI development, RAG, GraphRAG, AI agents, agentic AI, fine-tuning, copilots, document AI, AI automation, LLM evals, AI consulting Dubai" />
+<meta name="author" content="Graffitecs" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://graffitecs.com/disciplines/ai-and-automation.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Graffitecs" />
+<meta property="og:title" content="AI &amp; Automation — RAG, agents and production AI | Graffitecs" />
+<meta property="og:description" content="AI systems that survive production: retrieval, agents, fine-tuning, copilots, document automation. Eval-driven and governance-aware." />
+<meta property="og:url" content="https://graffitecs.com/disciplines/ai-and-automation.html" />
+<meta property="og:image" content="https://graffitecs.com/og-default.jpg" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AI &amp; Automation — Graffitecs" />
+<meta name="twitter:description" content="RAG, agents, fine-tuning, copilots, document AI — eval-driven, no vibes." />
+<meta name="twitter:image" content="https://graffitecs.com/og-default.jpg" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "AI and Automation",
+  "name": "AI and Automation — Graffitecs",
+  "url": "https://graffitecs.com/disciplines/ai-and-automation.html",
+  "description": "Custom AI agents, LLM features, evals and automation pipelines for enterprises in the GCC.",
+  "provider": {
+  "@type": "Organization",
+  "name": "Graffitecs",
+  "url": "https://graffitecs.com/",
+  "logo": "https://graffitecs.com/favicon.svg",
+  "description": "A Dubai-based software studio building custom web apps, AI products and developer tools for enterprises across the GCC.",
+  "foundingDate": "2017",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Dubai",
+    "addressRegion": "DMCC",
+    "addressCountry": "AE"
+  },
+  "sameAs": [
+    "https://linkedin.com/company/graffitecs",
+    "https://github.com/graffitecs"
+  ]
+},
+  "areaServed": [
+    { "@type": "Country", "name": "United Arab Emirates" },
+    { "@type": "Country", "name": "Saudi Arabia" },
+    { "@type": "Country", "name": "Bahrain" },
+    { "@type": "Country", "name": "Qatar" },
+    { "@type": "Country", "name": "Oman" },
+    { "@type": "Country", "name": "Kuwait" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Graffitecs", "item": "https://graffitecs.com/" },
+    { "@type": "ListItem", "position": 2, "name": "AI and Automation", "item": "https://graffitecs.com/disciplines/ai-and-automation.html" }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          lime: { DEFAULT: '#A8D94A', 500: '#A8D94A', 600: '#95c83a' },
+          ink: '#0E0E10', card: '#1A1A1D', mute: '#6B6B70',
+          divider: '#E8E6E0', paper: '#F5F3EE',
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+          body: ['Inter', 'system-ui', 'sans-serif'],
+          script: ['Caveat', 'cursive'],
+          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        },
+      },
+    },
+  };
+</script>
+<link rel="stylesheet" href="../src/styles.css" />
+<link rel="stylesheet" href="_shared.css" />
+<style>
+  :root { --accent: #A8D94A; }
+  .accent-fill { background: var(--accent); }
+  .accent-text { color: var(--accent); }
+  .accent-stroke { stroke: var(--accent); }
+</style>
+</head>
+<body class="paper">
+  <div id="cursor" class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- ========== NAV ========== -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-6 bg-transparent">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 flex items-center justify-between gap-6">
+      <a href="../index.html" class="inline-flex items-center gap-2 select-none" aria-label="Graffitecs home">
+        <svg width="150" height="38" viewBox="0 0 180 46" aria-hidden="true">
+          <path d="M6 34 C 40 26, 100 44, 172 28" stroke="#A8D94A" stroke-width="10" stroke-linecap="round" fill="none" opacity=".95"/>
+          <text x="6" y="30" font-family="Caveat, cursive" font-weight="700" font-size="34" fill="#0E0E10" style="letter-spacing:-0.5px">Graffitecs</text>
+        </svg>
+      </a>
+      <nav class="hidden lg:flex items-center gap-1 text-[13.5px] font-medium">
+        <a href="../index.html#services" class="relative px-4 py-2 text-ink/80 hover:text-ink transition-colors group"><span>Services</span><span class="nav-underline"></span></a>
+        <a href="../index.html#work" class="relative px-4 py-2 text-ink/80 hover:text-ink transition-colors group"><span>Work</span><span class="nav-underline"></span></a>
+        <a href="../index.html#process" class="relative px-4 py-2 text-ink/80 hover:text-ink transition-colors group"><span>Process</span><span class="nav-underline"></span></a>
+        <a href="../index.html#why" class="relative px-4 py-2 text-ink/80 hover:text-ink transition-colors group"><span>About</span><span class="nav-underline"></span></a>
+        <a href="../pages/insights.html" class="relative px-4 py-2 text-ink/80 hover:text-ink transition-colors group"><span>Insights</span><span class="nav-underline"></span></a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <span class="magnet" data-magnet>
+          <a href="../index.html#start-project" class="hidden md:inline-flex group relative items-center gap-2 bg-ink text-paper rounded-full pl-5 pr-2 py-2 text-[13.5px] font-medium overflow-hidden whitespace-nowrap">
+            <span class="relative z-10 transition-colors group-hover:text-ink whitespace-nowrap">Start a Project</span>
+            <span class="relative z-10 w-7 h-7 rounded-full bg-lime text-ink flex items-center justify-center transition-transform group-hover:rotate-45">
+              <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 10 L10 2 M10 2 H4 M10 2 V8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+            </span>
+            <span class="absolute inset-0 bg-lime scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500"></span>
+          </a>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HERO ========== -->
+    <section id="top" class="relative pt-32 md:pt-40 pb-20 overflow-hidden">
+      <div aria-hidden="true" class="absolute inset-0 pointer-events-none">
+        <div class="absolute -right-40 -top-20 w-[560px] h-[560px] blob" style="background: radial-gradient(closest-side, var(--accent) 0%, rgba(168,217,74,.30) 55%, transparent 75%); filter:blur(8px); opacity:.55"></div>
+        <div class="absolute right-[18%] top-[42%] w-24 h-24 bg-ink float1" style="border-radius: 28% 72% 54% 46% / 46% 44% 56% 54%"></div>
+        <div class="absolute right-[6%] top-[26%] w-10 h-10 rotate-12 border-2 border-ink float2"></div>
+        <div class="absolute right-[26%] top-[68%] w-14 h-14 rounded-full border-[5px] border-ink float3"></div>
+        <div class="hero-grid"></div>
+      </div>
+
+      <div class="relative max-w-[1400px] mx-auto px-6 md:px-10">
+        <!-- Breadcrumb -->
+        <div class="reveal crumb flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-mute font-medium">
+          <a href="../index.html">Graffitecs</a>
+          <span>/</span>
+          <a href="../index.html#services">Services</a>
+          <span>/</span>
+          <span class="text-ink">AI & Automation</span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10 items-end mt-10">
+          <div class="lg:col-span-9">
+            <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium" data-delay="1">
+              <span class="h-px w-8 bg-ink/30"></span>Discipline 03 · Applied AI
+            </div>
+            <h1 class="reveal mt-7 font-display font-bold text-[clamp(2.4rem,7.5vw,7rem)] leading-[0.95] tracking-tight" data-delay="2">
+              LLMs, agents, and<br/>
+              workflows that
+              <span class="relative inline-block">
+                <span class="relative z-10">actually pay rent.</span>
+                <svg class="swoosh absolute left-0 -bottom-3 w-full" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="swoosh-path" d="M10 28 C 120 10, 260 38, 400 18 S 570 14, 592 24" stroke="#A8D94A" stroke-width="14" stroke-linecap="round" fill="none"/>
+                </svg>
+              </span>
+            </h1>
+            <p class="reveal mt-8 max-w-[58ch] text-lg md:text-xl text-ink/70 leading-relaxed" data-delay="3">
+              Past the demo. We ship retrieval-augmented systems, multi-step agents, fine-tuned models and automation pipelines that survive contact with real users, real data, and real cost-per-token spreadsheets.
+            </p>
+            <div class="reveal mt-10 flex flex-wrap items-center gap-4" data-delay="4">
+              <span class="magnet" data-magnet data-strength="22">
+                <a href="../index.html#start-project" class="group relative inline-flex items-center gap-3 bg-ink text-paper rounded-full pl-6 pr-2 py-2.5 text-[15px] font-medium overflow-hidden">
+                  <span class="relative z-10 transition-colors group-hover:text-ink">Start a project</span>
+                  <span class="relative z-10 w-9 h-9 rounded-full bg-lime text-ink flex items-center justify-center transition-transform group-hover:rotate-45">
+                    <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 12 L12 2 M12 2 H5 M12 2 V9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+                  </span>
+                  <span class="absolute inset-0 bg-lime scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500"></span>
+                </a>
+              </span>
+              <span class="magnet" data-magnet data-strength="14">
+                <a href="#capabilities" class="inline-flex items-center gap-2 px-5 py-3 text-[15px] font-medium border border-ink/20 rounded-full hover:border-ink transition-colors">
+                  <span class="w-2 h-2 rounded-full accent-fill"></span>What we ship
+                </a>
+              </span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-3 flex lg:justify-end">
+            <div class="reveal max-w-xs" data-delay="4">
+              <div class="font-script text-4xl text-ink/90 leading-none -rotate-2">evaluated.<br/>cheap. fast.</div>
+              <p class="mt-4 text-sm text-mute">Median eval pass rate before launch: 94%. Median cost-per-task drop after our optimisation pass: 6.4×.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tag pills -->
+        <div class="reveal mt-14 flex flex-wrap gap-2" data-delay="5">
+          <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full accent-fill"></span>RAG over private data</span>
+          <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full accent-fill"></span>Multi-step agents</span>
+          <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full accent-fill"></span>Fine-tuning & evals</span>
+          <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full accent-fill"></span>Workflow automation</span>
+          <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full accent-fill"></span>Voice & multimodal</span>
+          <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full accent-fill"></span>LLM cost optimisation</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== KPI STRIP ========== -->
+    <section class="relative py-12 border-y border-ink/10 bg-paper">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10 grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div><div class="font-display text-5xl font-bold leading-none" data-counter="6.4" data-suffix="×">0×</div><div class="mt-3 text-xs tracking-[0.18em] uppercase text-mute">Avg cost reduction</div></div>
+        <div><div class="font-display text-5xl font-bold leading-none" data-counter="94" data-suffix="%">0%</div><div class="mt-3 text-xs tracking-[0.18em] uppercase text-mute">Avg eval pass rate</div></div>
+        <div><div class="font-display text-5xl font-bold leading-none" data-counter="28" data-suffix="+">0+</div><div class="mt-3 text-xs tracking-[0.18em] uppercase text-mute">AI systems shipped</div></div>
+        <div><div class="font-display text-5xl font-bold leading-none" data-counter="400" data-suffix="ms">0ms</div><div class="mt-3 text-xs tracking-[0.18em] uppercase text-mute">Avg p50 latency</div></div>
+      </div>
+    </section>
+
+    <!-- ========== CAPABILITIES ========== -->
+    <section id="capabilities" class="relative py-28 md:py-36">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="grid md:grid-cols-12 gap-8 items-end mb-14">
+          <div class="md:col-span-5">
+            <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium"><span class="h-px w-8 bg-ink/30"></span>Capabilities</div>
+            <h2 class="reveal mt-5 font-display text-5xl md:text-6xl font-bold leading-[0.95]" data-delay="1">
+              The shapes of <span class="relative inline-block">system<svg class="absolute -bottom-1 left-0 w-full" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M4 8 C 60 0, 130 12, 196 4" stroke="#A8D94A" stroke-width="4" fill="none" stroke-linecap="round"/></svg></span> we ship.
+            </h2>
+          </div>
+          <div class="md:col-span-5 md:col-start-8">
+            <p class="reveal text-lg text-ink/70 leading-relaxed" data-delay="2">Six recurring archetypes cover most of what we get asked to build. Pick the one closest to yours, or describe your own — we've probably done a cousin of it.</p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5">
+                    <article class="reveal cap-card relative bg-paper border border-ink/10 rounded-2xl p-8 flex flex-col" data-delay="1">
+            <div class="cap-num font-display text-3xl font-bold accent-text">01</div>
+            <h3 class="mt-8 font-display text-2xl font-semibold leading-tight">RAG over your private corpus</h3>
+            <p class="mt-3 text-[14.5px] leading-relaxed opacity-80">Search, chat, summarisation, citation. Built on the boring parts (chunking, hybrid retrieval, reranking, evals) — not just an OpenAI call wrapped in a sycophantic prompt.</p>
+            <ul class="mt-6 text-[13.5px] space-y-1.5 opacity-70 font-mono">
+              <li>· Hybrid BM25 + vector</li>
+              <li>· Cross-encoder rerank</li>
+              <li>· Citation-grounded answers</li>
+            </ul>
+          </article>
+
+          <article class="reveal cap-card relative bg-paper border border-ink/10 rounded-2xl p-8 flex flex-col" data-delay="2">
+            <div class="cap-num font-display text-3xl font-bold accent-text">02</div>
+            <h3 class="mt-8 font-display text-2xl font-semibold leading-tight">Agentic workflows</h3>
+            <p class="mt-3 text-[14.5px] leading-relaxed opacity-80">Multi-step agents that read, plan, and act on real systems. Tool use, browser automation, human-in-the-loop checkpoints, full audit trail.</p>
+            <ul class="mt-6 text-[13.5px] space-y-1.5 opacity-70 font-mono">
+              <li>· Tool-using agents</li>
+              <li>· Approval gates</li>
+              <li>· Replay & audit logs</li>
+            </ul>
+          </article>
+
+          <article class="reveal cap-card relative bg-paper border border-ink/10 rounded-2xl p-8 flex flex-col" data-delay="3">
+            <div class="cap-num font-display text-3xl font-bold accent-text">03</div>
+            <h3 class="mt-8 font-display text-2xl font-semibold leading-tight">Fine-tuning & evals</h3>
+            <p class="mt-3 text-[14.5px] leading-relaxed opacity-80">When prompting plateaus. SFT, DPO, RLAIF on the open-weight models that fit your task — and the eval harness that proves it works.</p>
+            <ul class="mt-6 text-[13.5px] space-y-1.5 opacity-70 font-mono">
+              <li>· Llama / Qwen / Mistral</li>
+              <li>· LoRA & full fine-tunes</li>
+              <li>· Eval harness CI</li>
+            </ul>
+          </article>
+
+          <article class="reveal cap-card relative bg-paper border border-ink/10 rounded-2xl p-8 flex flex-col" data-delay="1">
+            <div class="cap-num font-display text-3xl font-bold accent-text">04</div>
+            <h3 class="mt-8 font-display text-2xl font-semibold leading-tight">Internal copilots</h3>
+            <p class="mt-3 text-[14.5px] leading-relaxed opacity-80">Slack-native, IDE-native, dashboard-native. The copilot your team actually uses because it knows your wiki, your issues, your codebase.</p>
+            <ul class="mt-6 text-[13.5px] space-y-1.5 opacity-70 font-mono">
+              <li>· Slack / Teams native</li>
+              <li>· IDE plugins</li>
+              <li>· Org-wide RAG</li>
+            </ul>
+          </article>
+
+          <article class="reveal cap-card relative bg-paper border border-ink/10 rounded-2xl p-8 flex flex-col" data-delay="2">
+            <div class="cap-num font-display text-3xl font-bold accent-text">05</div>
+            <h3 class="mt-8 font-display text-2xl font-semibold leading-tight">Document & process automation</h3>
+            <p class="mt-3 text-[14.5px] leading-relaxed opacity-80">Invoices, contracts, claims, KYC packets. We replace the form-shop with structured extraction + verification + human escalation.</p>
+            <ul class="mt-6 text-[13.5px] space-y-1.5 opacity-70 font-mono">
+              <li>· Structured extraction</li>
+              <li>· Verification workflows</li>
+              <li>· Human-in-the-loop UI</li>
+            </ul>
+          </article>
+
+          <article class="reveal cap-card relative bg-paper border border-ink/10 rounded-2xl p-8 flex flex-col" data-delay="3">
+            <div class="cap-num font-display text-3xl font-bold accent-text">06</div>
+            <h3 class="mt-8 font-display text-2xl font-semibold leading-tight">Voice & multimodal</h3>
+            <p class="mt-3 text-[14.5px] leading-relaxed opacity-80">Real-time voice agents, vision QA, multimodal search. Built with eval-driven discipline — not vibe-checked.</p>
+            <ul class="mt-6 text-[13.5px] space-y-1.5 opacity-70 font-mono">
+              <li>· Realtime voice (Pipecat)</li>
+              <li>· Vision QA pipelines</li>
+              <li>· Multimodal eval suites</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== DELIVERABLES ========== -->
+    <section class="relative py-28 md:py-36 bg-ink text-paper overflow-hidden">
+      <div class="grain absolute inset-0 opacity-30"></div>
+      <div class="relative max-w-[1400px] mx-auto px-6 md:px-10 grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5">
+          <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-paper/60 font-medium"><span class="h-px w-8 bg-paper/30"></span>What you walk away with</div>
+          <h2 class="reveal mt-5 font-display text-5xl md:text-6xl font-bold leading-[0.95]" data-delay="1">
+            More than <span class="font-script font-normal accent-text">a demo.</span>
+          </h2>
+          <p class="reveal mt-6 text-paper/70 text-[15px] leading-relaxed max-w-md" data-delay="2">
+            Every engagement ends the same way: a production system, a team that can run it, and a written record of every decision we argued about.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="space-y-1">
+            <div class="reveal deliv-row flex items-center justify-between gap-4 py-5 border-b border-paper/10" data-delay="1">
+              <div class="flex items-center gap-5">
+                <span class="font-mono text-xs accent-text">D01</span>
+                <div>
+                  <div class="font-display text-xl md:text-2xl font-semibold">Production AI service</div>
+                  <div class="text-sm text-paper/60 mt-1">Versioned, evaluated, observable. Cost dashboard from day one.</div>
+                </div>
+              </div>
+              <span class="text-paper/40">→</span>
+            </div>
+            <div class="reveal deliv-row flex items-center justify-between gap-4 py-5 border-b border-paper/10" data-delay="2">
+              <div class="flex items-center gap-5">
+                <span class="font-mono text-xs accent-text">D02</span>
+                <div>
+                  <div class="font-display text-xl md:text-2xl font-semibold">Eval harness in CI</div>
+                  <div class="text-sm text-paper/60 mt-1">Every PR re-runs your task suite. Regressions block merge.</div>
+                </div>
+              </div>
+              <span class="text-paper/40">→</span>
+            </div>
+            <div class="reveal deliv-row flex items-center justify-between gap-4 py-5 border-b border-paper/10" data-delay="3">
+              <div class="flex items-center gap-5">
+                <span class="font-mono text-xs accent-text">D03</span>
+                <div>
+                  <div class="font-display text-xl md:text-2xl font-semibold">Prompt + model registry</div>
+                  <div class="text-sm text-paper/60 mt-1">Versioned prompts, model pins, rollback in one click.</div>
+                </div>
+              </div>
+              <span class="text-paper/40">→</span>
+            </div>
+            <div class="reveal deliv-row flex items-center justify-between gap-4 py-5 border-b border-paper/10" data-delay="1">
+              <div class="flex items-center gap-5">
+                <span class="font-mono text-xs accent-text">D04</span>
+                <div>
+                  <div class="font-display text-xl md:text-2xl font-semibold">Cost & latency dashboards</div>
+                  <div class="text-sm text-paper/60 mt-1">Per-tenant, per-feature, per-model. The truth about your spend.</div>
+                </div>
+              </div>
+              <span class="text-paper/40">→</span>
+            </div>
+            <div class="reveal deliv-row flex items-center justify-between gap-4 py-5 border-b border-paper/10" data-delay="2">
+              <div class="flex items-center gap-5">
+                <span class="font-mono text-xs accent-text">D05</span>
+                <div>
+                  <div class="font-display text-xl md:text-2xl font-semibold">Safety & guardrail layer</div>
+                  <div class="text-sm text-paper/60 mt-1">Prompt-injection defence, PII redaction, content moderation.</div>
+                </div>
+              </div>
+              <span class="text-paper/40">→</span>
+            </div>
+            <div class="reveal deliv-row flex items-center justify-between gap-4 py-5 " data-delay="3">
+              <div class="flex items-center gap-5">
+                <span class="font-mono text-xs accent-text">D06</span>
+                <div>
+                  <div class="font-display text-xl md:text-2xl font-semibold">Team enablement</div>
+                  <div class="text-sm text-paper/60 mt-1">We train your team on the eval-first workflow we use ourselves.</div>
+                </div>
+              </div>
+              <span class="text-paper/40">→</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TECH STACK ========== -->
+    <section class="relative py-28 md:py-36 bg-paper">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="grid md:grid-cols-12 gap-8 items-end mb-12">
+          <div class="md:col-span-7">
+            <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium"><span class="h-px w-8 bg-ink/30"></span>Default stack</div>
+            <h2 class="reveal mt-5 font-display text-5xl md:text-6xl font-bold leading-[0.95]" data-delay="1">Boring on the inside.</h2>
+          </div>
+          <div class="md:col-span-4 md:col-start-9">
+            <p class="reveal text-ink/70 text-[15px] leading-relaxed" data-delay="2">A deliberately conservative core. We swap in sharp tools when the problem requires them, never because they're trending.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 md:grid-cols-6 gap-3">
+          <div class="tech-cell aspect-[5/3] rounded-xl border border-ink/10 bg-paper flex items-center justify-center font-display text-[15px] md:text-base font-medium text-ink/70">OpenAI</div>
+          <div class="tech-cell aspect-[5/3] rounded-xl border border-ink/10 bg-paper flex items-center justify-center font-display text-[15px] md:text-base font-medium text-ink/70">Anthropic</div>
+          <div class="tech-cell aspect-[5/3] rounded-xl border border-ink/10 bg-paper flex items-center justify-center font-display text-[15px] md:text-base font-medium text-ink/70">Llama 3</div>
+          <div class="tech-cell aspect-[5/3] rounded-xl border border-ink/10 bg-paper flex items-center justify-center font-display text-[15px] md:text-base font-medium text-ink/70">vLLM</div>
+          <div class="tech-cell aspect-[5/3] rounded-xl border border-ink/10 bg-paper flex items-center justify-center font-display text-[15px] md:text-base font-medium text-ink/70">LangGraph</div>
+          <div class="tech-cell aspect-[5/3] rounded-xl border border-ink/10 bg-paper flex items-center justify-center font-display text-[15px] md:text-base font-medium text-ink/70">LlamaIndex</div>
+          <div class="tech-cell aspect-[5/3] rounded-xl border border-ink/10 bg-paper flex items-center justify-center font-display text-[15px] md:text-base font-medium text-ink/70">Pinecone</div>
+          <div class="tech-cell aspect-[5/3] rounded-xl border border-ink/10 bg-paper flex items-center justify-center font-display text-[15px] md:text-base font-medium text-ink/70">pgvector</div>
+          <div class="tech-cell aspect-[5/3] rounded-xl border border-ink/10 bg-paper flex items-center justify-center font-display text-[15px] md:text-base font-medium text-ink/70">Weaviate</div>
+          <div class="tech-cell aspect-[5/3] rounded-xl border border-ink/10 bg-paper flex items-center justify-center font-display text-[15px] md:text-base font-medium text-ink/70">Modal</div>
+          <div class="tech-cell aspect-[5/3] rounded-xl border border-ink/10 bg-paper flex items-center justify-center font-display text-[15px] md:text-base font-medium text-ink/70">Replicate</div>
+          <div class="tech-cell aspect-[5/3] rounded-xl border border-ink/10 bg-paper flex items-center justify-center font-display text-[15px] md:text-base font-medium text-ink/70">Pydantic</div>
+                </div>
+      </div>
+    </section>
+
+    <!-- ========== ENGAGEMENT ========== -->
+    <section class="relative py-28 md:py-36 bg-paper border-t border-ink/10">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="grid md:grid-cols-12 gap-8 items-end mb-14">
+          <div class="md:col-span-7">
+            <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium"><span class="h-px w-8 bg-ink/30"></span>How we engage</div>
+            <h2 class="reveal mt-5 font-display text-5xl md:text-6xl font-bold leading-[0.95]" data-delay="1">Three shapes of work.</h2>
+          </div>
+          <div class="md:col-span-4 md:col-start-9">
+            <p class="reveal text-ink/70 text-[15px] leading-relaxed" data-delay="2">Pick the one that maps to where you are. Or hop between them — most clients start at one and end at another.</p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="reveal kpi-tile relative bg-paper border-2 border-ink/10 rounded-2xl p-8 flex flex-col" data-delay="1">
+            <div class="font-mono text-xs text-mute tracking-widest">PHASE A</div>
+            <h3 class="mt-4 font-display text-3xl font-semibold">Discovery sprint</h3>
+            <div class="mt-2 font-script text-2xl accent-text">2 weeks · fixed</div>
+            <p class="mt-4 text-[14.5px] leading-relaxed opacity-80">Architecture review, prototype of the riskiest interaction, and a costed roadmap. You walk away with a plan whether or not we build it.</p>
+            <div class="mt-6 text-xs tracking-[0.18em] uppercase text-mute">From AED 38,000</div>
+          </div>
+          <div class="reveal kpi-tile relative bg-ink text-paper border-2 border-ink rounded-2xl p-8 flex flex-col" data-delay="2">
+            <div class="font-mono text-xs text-paper/60 tracking-widest">PHASE B · MOST POPULAR</div>
+            <h3 class="mt-4 font-display text-3xl font-semibold">Build pod</h3>
+            <div class="mt-2 font-script text-2xl accent-text">8–16 weeks · milestones</div>
+            <p class="mt-4 text-[14.5px] leading-relaxed text-paper/70">Senior pod of 3–5: tech lead, full-stack, design, QA. Two-week cycles, demo every Friday, you own the repo from week one.</p>
+            <div class="mt-6 text-xs tracking-[0.18em] uppercase text-paper/60">From AED 145,000 / month</div>
+          </div>
+          <div class="reveal kpi-tile relative bg-paper border-2 border-ink/10 rounded-2xl p-8 flex flex-col" data-delay="3">
+            <div class="font-mono text-xs text-mute tracking-widest">PHASE C</div>
+            <h3 class="mt-4 font-display text-3xl font-semibold">Embedded retainer</h3>
+            <div class="mt-2 font-script text-2xl accent-text">ongoing · monthly</div>
+            <p class="mt-4 text-[14.5px] leading-relaxed opacity-80">Once it's live. A reduced pod stays in your stand-ups, owns the on-call rota, and ships the roadmap quarter-over-quarter.</p>
+            <div class="mt-6 text-xs tracking-[0.18em] uppercase text-mute">From AED 65,000 / month</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section class="relative py-28 md:py-36 bg-paper border-t border-ink/10">
+      <div class="max-w-[1100px] mx-auto px-6 md:px-10 grid lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-4">
+          <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium"><span class="h-px w-8 bg-ink/30"></span>FAQ</div>
+          <h2 class="reveal mt-5 font-display text-4xl md:text-5xl font-bold leading-[1]" data-delay="1">Honest answers.</h2>
+          <p class="reveal mt-5 text-ink/60 text-[14.5px] leading-relaxed" data-delay="2">If yours isn't here, just ask. We respond to most enquiries within a working day.</p>
+        </div>
+        <div class="lg:col-span-8">
+          <details class="faq-item reveal py-6 group" data-delay="1">
+            <summary class="flex items-start justify-between gap-6 font-display text-xl md:text-2xl font-semibold text-ink/80">
+              <span>Will you work with our existing engineering team?</span>
+              <span class="chev font-light text-3xl shrink-0">+</span>
+            </summary>
+            <p class="mt-4 text-ink/70 leading-relaxed text-[15px]">Yes — most of our work is alongside in-house teams. We default to your repo, your code review, your standup. Where we run our own pods, we still pair-program weekly so the knowledge transfers from day one rather than at handover.</p>
+          </details>
+          <details class="faq-item reveal py-6" data-delay="2">
+            <summary class="flex items-start justify-between gap-6 font-display text-xl md:text-2xl font-semibold text-ink/80">
+              <span>Can you take over a project that's already in trouble?</span>
+              <span class="chev font-light text-3xl shrink-0">+</span>
+            </summary>
+            <p class="mt-4 text-ink/70 leading-relaxed text-[15px]">Frequently. We start with a one-week audit: code, infra, team, runway. Output is a frank document — what to keep, what to throw out, what to rewrite — and a costed path to stable. About a third of those projects we then take on. The rest we hand back with a plan they can execute themselves.</p>
+          </details>
+          <details class="faq-item reveal py-6" data-delay="3">
+            <summary class="flex items-start justify-between gap-6 font-display text-xl md:text-2xl font-semibold text-ink/80">
+              <span>What about IP and code ownership?</span>
+              <span class="chev font-light text-3xl shrink-0">+</span>
+            </summary>
+            <p class="mt-4 text-ink/70 leading-relaxed text-[15px]">You own everything we write — code, designs, infra, docs — assigned on first commit. We keep no kill-switches and no exclusivity clauses. Our standard MSA is six pages and we'll happily redline yours.</p>
+          </details>
+          <details class="faq-item reveal py-6" data-delay="1">
+            <summary class="flex items-start justify-between gap-6 font-display text-xl md:text-2xl font-semibold text-ink/80">
+              <span>Can you work fixed-price?</span>
+              <span class="chev font-light text-3xl shrink-0">+</span>
+            </summary>
+            <p class="mt-4 text-ink/70 leading-relaxed text-[15px]">For well-shaped, mostly-known scopes — yes, we offer fixed-fee with milestone billing. For genuinely exploratory work we recommend time-and-materials with a hard cap, because anyone who quotes you a fixed price for an unknown is either lying or building you something cheap.</p>
+          </details>
+          <details class="faq-item reveal py-6" data-delay="2">
+            <summary class="flex items-start justify-between gap-6 font-display text-xl md:text-2xl font-semibold text-ink/80">
+              <span>What's the smallest engagement you'll take?</span>
+              <span class="chev font-light text-3xl shrink-0">+</span>
+            </summary>
+            <p class="mt-4 text-ink/70 leading-relaxed text-[15px]">A two-week discovery sprint. Below that we're not adding much value over a good freelancer, and we'd rather refer you to one of the four we trust than do it badly ourselves.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== OTHER DISCIPLINES ========== -->
+    <section class="relative py-28 md:py-36 bg-paper border-t border-ink/10">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="grid md:grid-cols-12 gap-8 items-end mb-14">
+          <div class="md:col-span-7">
+            <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium"><span class="h-px w-8 bg-ink/30"></span>Five other disciplines</div>
+            <h2 class="reveal mt-5 font-display text-5xl md:text-6xl font-bold leading-[0.95]" data-delay="1">Often paired with this one.</h2>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-3 gap-4">
+          <a href="custom-web-apps.html" class="disc-card-link reveal block p-7 rounded-2xl border border-ink/10 bg-paper" data-delay="1"><div class="flex items-center justify-between"><span class="font-mono text-xs text-mute">01</span><span class="arr text-2xl">↗</span></div><div class="mt-8 font-display text-2xl font-semibold">Custom Web Apps</div><p class="mt-2 text-[14px] opacity-70">Type-safe React, edge-rendered.</p></a>
+          <a href="mobile-development.html" class="disc-card-link reveal block p-7 rounded-2xl border border-ink/10 bg-paper" data-delay="2"><div class="flex items-center justify-between"><span class="font-mono text-xs text-mute">02</span><span class="arr text-2xl">↗</span></div><div class="mt-8 font-display text-2xl font-semibold">Mobile Development</div><p class="mt-2 text-[14px] opacity-70">iOS, Android, cross-platform.</p></a>
+          <a href="cloud-and-devops.html" class="disc-card-link reveal block p-7 rounded-2xl border border-ink/10 bg-paper" data-delay="3"><div class="flex items-center justify-between"><span class="font-mono text-xs text-mute">04</span><span class="arr text-2xl">↗</span></div><div class="mt-8 font-display text-2xl font-semibold">Cloud & DevOps</div><p class="mt-2 text-[14px] opacity-70">Infra, CI/CD, observability.</p></a>
+          <a href="ui-ux-design.html" class="disc-card-link reveal block p-7 rounded-2xl border border-ink/10 bg-paper" data-delay="1"><div class="flex items-center justify-between"><span class="font-mono text-xs text-mute">05</span><span class="arr text-2xl">↗</span></div><div class="mt-8 font-display text-2xl font-semibold">UI / UX Design</div><p class="mt-2 text-[14px] opacity-70">Research, IxD, motion, brand.</p></a>
+          <a href="product-strategy.html" class="disc-card-link reveal block p-7 rounded-2xl border border-ink/10 bg-paper" data-delay="2"><div class="flex items-center justify-between"><span class="font-mono text-xs text-mute">06</span><span class="arr text-2xl">↗</span></div><div class="mt-8 font-display text-2xl font-semibold">Product Strategy</div><p class="mt-2 text-[14px] opacity-70">Discovery, roadmap, KPIs.</p></a>
+          <a href="../index.html#services" class="disc-card-link reveal block p-7 rounded-2xl border-2 border-dashed border-ink/20 bg-transparent" data-delay="3"><div class="flex items-center justify-between"><span class="font-mono text-xs text-mute">↩</span><span class="arr text-2xl">↗</span></div><div class="mt-8 font-display text-2xl font-semibold">All services</div><p class="mt-2 text-[14px] opacity-70">Back to the overview.</p></a>
+                </div>
+      </div>
+    </section>
+
+    <!-- ========== CTA ========== -->
+    <section id="contact" class="relative py-28 md:py-40 bg-ink text-paper overflow-hidden">
+      <div class="grain absolute inset-0 opacity-30" aria-hidden="true"></div>
+      <svg class="absolute inset-0 w-full h-full opacity-60" viewBox="0 0 1400 600" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-40 420 C 300 340, 700 500, 1440 380" stroke="#A8D94A" stroke-width="90" fill="none" stroke-linecap="round" opacity=".12"/>
+        <path d="M-40 120 C 400 80, 900 200, 1440 140" stroke="#A8D94A" stroke-width="40" fill="none" stroke-linecap="round" opacity=".08"/>
+      </svg>
+      <div class="relative max-w-[1400px] mx-auto px-6 md:px-10 text-center">
+        <div class="reveal inline-flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-paper/60"><span class="w-2 h-2 rounded-full bg-lime animate-pulse"></span> AI pod available June 2026</div>
+        <h2 class="reveal mt-6 font-display font-bold text-[clamp(2.4rem,8vw,7rem)] leading-[0.92] tracking-tight" data-delay="1">Got an AI demo<br/>that <span class="relative inline-block font-script font-normal text-lime">needs to grow up?</span></h2>
+        <div class="reveal mt-12 flex flex-col sm:flex-row items-center justify-center gap-4" data-delay="2">
+          <span class="magnet" data-magnet data-strength="26">
+            <a href="../index.html#start-project" class="group relative inline-flex items-center gap-3 bg-lime text-ink rounded-full pl-7 pr-2 py-3 text-lg font-semibold overflow-hidden">
+              <span class="relative z-10">Brief us in 5 minutes</span>
+              <span class="relative z-10 w-11 h-11 rounded-full bg-ink text-lime flex items-center justify-center transition-transform group-hover:rotate-45">
+                <svg width="16" height="16" viewBox="0 0 14 14"><path d="M2 12 L12 2 M12 2 H5 M12 2 V9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+              </span>
+            </a>
+          </span>
+          <a href="mailto:hassan@graffitecs.com" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-paper/20 hover:border-paper text-sm font-medium transition-colors">hassan@graffitecs.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="relative bg-paper border-t border-ink/10 pt-16 pb-8">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6 text-sm text-mute">
+      <a href="../index.html" class="inline-flex items-center gap-2 select-none" aria-label="Graffitecs home">
+        <svg width="130" height="32" viewBox="0 0 180 46" aria-hidden="true">
+          <path d="M6 34 C 40 26, 100 44, 172 28" stroke="#A8D94A" stroke-width="10" stroke-linecap="round" fill="none" opacity=".95"/>
+          <text x="6" y="30" font-family="Caveat, cursive" font-weight="700" font-size="34" fill="#0E0E10" style="letter-spacing:-0.5px">Graffitecs</text>
+        </svg>
+      </a>
+      <div>© <span id="year"></span> Graffitecs Studio FZ-LLC.</div>
+      <div class="flex items-center gap-6">
+        <a href="../index.html#services" class="hover:text-ink transition-colors">All services</a>
+        <a href="../index.html#work" class="hover:text-ink transition-colors">Work</a>
+        <a href="../index.html#contact" class="hover:text-ink transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="_template.js"></script>
+</body>
+</html>

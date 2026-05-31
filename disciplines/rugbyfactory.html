@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<title>The Rugby Factory — Get Seen. Get Selected. · Graffitecs case study</title>
+<meta name="description" content="A recruitment platform that turns trial footage and stats into discovery for players, scouts and academies. Web, iOS and Android. Built by Graffitecs." />
+<meta name="keywords" content="The Rugby Factory, rugby recruitment platform, sports tech, Graffitecs case study, rugby app, player discovery" />
+<meta name="author" content="Graffitecs" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://graffitecs.com/disciplines/rugbyfactory.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Graffitecs" />
+<meta property="og:title" content="The Rugby Factory — Get Seen. Get Selected. · Graffitecs case study" />
+<meta property="og:description" content="A recruitment platform for players, scouts and academies. Web, iOS, Android — built by Graffitecs." />
+<meta property="og:url" content="https://graffitecs.com/disciplines/rugbyfactory.html" />
+<meta property="og:image" content="https://graffitecs.com/og-default.jpg" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The Rugby Factory · Graffitecs case study" />
+<meta name="twitter:description" content="Recruitment platform for players, scouts and academies. Web, iOS, Android." />
+<meta name="twitter:image" content="https://graffitecs.com/og-default.jpg" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "The Rugby Factory — Case Study",
+  "url": "https://graffitecs.com/disciplines/rugbyfactory.html",
+  "description": "Case study of The Rugby Factory engagement — custom software for a rugby club's operations.",
+  "creator": {
+  "@type": "Organization",
+  "name": "Graffitecs",
+  "url": "https://graffitecs.com/",
+  "logo": "https://graffitecs.com/favicon.svg",
+  "description": "A Dubai-based software studio building custom web apps, AI products and developer tools for enterprises across the GCC.",
+  "foundingDate": "2017",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Dubai",
+    "addressRegion": "DMCC",
+    "addressCountry": "AE"
+  },
+  "sameAs": [
+    "https://linkedin.com/company/graffitecs",
+    "https://github.com/graffitecs"
+  ]
+}
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          lime: { DEFAULT: '#A8D94A', 500: '#A8D94A', 600: '#95c83a' },
+          ink: '#0E0E10', card: '#1A1A1D', mute: '#6B6B70',
+          divider: '#E8E6E0', paper: '#F5F3EE',
+          trf: '#16a34a',
+          trfDark: '#052e16',
+          trfMud: '#3a2a1a',
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+          body: ['Inter', 'system-ui', 'sans-serif'],
+          script: ['Caveat', 'cursive'],
+          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        },
+      },
+    },
+  };
+</script>
+<link rel="stylesheet" href="../src/styles.css" />
+<link rel="stylesheet" href="_shared.css" />
+<style>
+  :root { --accent: #A8D94A; --trf: #16a34a; --trf-dark: #052e16; --trf-mud:#3a2a1a; }
+  .trf-bg { background: var(--trf-dark); }
+  .trf-text { color: var(--trf); }
+  .pitch-bg {
+    background:
+      linear-gradient(180deg, #064e2b 0%, #052e16 100%);
+  }
+  .pitch-bg::before {
+    content:""; position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 2px, transparent 2px 64px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 2px, transparent 2px 80px);
+    pointer-events:none;
+  }
+  .role-card { transition: transform .35s, border-color .35s, background .35s; }
+  .role-card:hover { transform: translateY(-3px); border-color: rgba(22,163,74,.5); }
+  .feat-card { transition: transform .35s, border-color .35s, background .35s; }
+  .feat-card:hover { transform: translateY(-3px); border-color: rgba(22,163,74,.4); }
+  .ball-spin { animation: spin 26s linear infinite; transform-origin: center; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .ticker { animation: tick 40s linear infinite; }
+  @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .num-strap {
+    background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 6px, transparent 6px 14px);
+  }
+</style>
+</head>
+<body class="paper">
+  <div id="cursor" class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- ========== NAV ========== -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-6 bg-transparent">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 flex items-center justify-between gap-6">
+      <a href="../index.html" class="inline-flex items-center gap-2 select-none" aria-label="Graffitecs home">
+        <svg width="150" height="38" viewBox="0 0 180 46" aria-hidden="true">
+          <path d="M6 34 C 40 26, 100 44, 172 28" stroke="#A8D94A" stroke-width="10" stroke-linecap="round" fill="none" opacity=".95"/>
+          <text x="6" y="30" font-family="Caveat, cursive" font-weight="700" font-size="34" fill="#0E0E10" style="letter-spacing:-0.5px">Graffitecs</text>
+        </svg>
+      </a>
+      <nav class="hidden lg:flex items-center gap-1 text-[13.5px] font-medium">
+        <a href="../index.html#services" class="relative px-4 py-2 text-ink/80 hover:text-ink transition-colors group"><span>Services</span><span class="nav-underline"></span></a>
+        <a href="../index.html#work" class="relative px-4 py-2 text-ink/80 hover:text-ink transition-colors group"><span>Work</span><span class="nav-underline"></span></a>
+        <a href="../index.html#process" class="relative px-4 py-2 text-ink/80 hover:text-ink transition-colors group"><span>Process</span><span class="nav-underline"></span></a>
+        <a href="../index.html#why" class="relative px-4 py-2 text-ink/80 hover:text-ink transition-colors group"><span>About</span><span class="nav-underline"></span></a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <span class="magnet" data-magnet>
+          <a href="https://therugbyfactory.com/en" target="_blank" rel="noopener" class="hidden md:inline-flex group relative items-center gap-2 bg-ink text-paper rounded-full pl-5 pr-2 py-2 text-[13.5px] font-medium overflow-hidden whitespace-nowrap">
+            <span class="relative z-10 transition-colors group-hover:text-ink whitespace-nowrap">Visit TRF</span>
+            <span class="relative z-10 w-7 h-7 rounded-full bg-lime text-ink flex items-center justify-center transition-transform group-hover:rotate-45">
+              <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 10 L10 2 M10 2 H4 M10 2 V8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+            </span>
+            <span class="absolute inset-0 bg-lime scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500"></span>
+          </a>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HERO ========== -->
+    <section id="top" class="relative pt-32 md:pt-40 pb-20 overflow-hidden">
+      <div aria-hidden="true" class="absolute inset-0 pointer-events-none">
+        <div class="absolute -right-40 -top-20 w-[560px] h-[560px] blob" style="background: radial-gradient(closest-side, var(--accent) 0%, rgba(168,217,74,.30) 55%, transparent 75%); filter:blur(8px); opacity:.45"></div>
+        <div class="absolute -left-20 top-[30%] w-[420px] h-[420px]" style="background: radial-gradient(closest-side, rgba(22,163,74,.35) 0%, transparent 70%); filter:blur(20px);"></div>
+        <!-- big stitched ball outline floating -->
+        <svg class="absolute right-[6%] top-[24%] w-32 h-20 float1" viewBox="0 0 200 120" aria-hidden="true">
+          <ellipse cx="100" cy="60" rx="92" ry="46" fill="none" stroke="#0E0E10" stroke-width="2"/>
+          <line x1="40" y1="60" x2="160" y2="60" stroke="#0E0E10" stroke-width="2"/>
+          <line x1="60" y1="56" x2="60" y2="64" stroke="#0E0E10" stroke-width="2"/>
+          <line x1="80" y1="56" x2="80" y2="64" stroke="#0E0E10" stroke-width="2"/>
+          <line x1="100" y1="56" x2="100" y2="64" stroke="#0E0E10" stroke-width="2"/>
+          <line x1="120" y1="56" x2="120" y2="64" stroke="#0E0E10" stroke-width="2"/>
+          <line x1="140" y1="56" x2="140" y2="64" stroke="#0E0E10" stroke-width="2"/>
+        </svg>
+        <div class="hero-grid"></div>
+      </div>
+
+      <div class="relative max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="reveal crumb flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-mute font-medium">
+          <a href="../index.html">Graffitecs</a>
+          <span>/</span>
+          <a href="../index.html#work">Work</a>
+          <span>/</span>
+          <span class="text-ink">The Rugby Factory</span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10 items-end mt-10">
+          <div class="lg:col-span-9">
+            <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium" data-delay="1">
+              <span class="h-px w-8 bg-ink/30"></span>Case study · Sports tech · Recruitment platform
+            </div>
+            <h1 class="reveal mt-7 font-display font-bold text-[clamp(2.4rem,7.5vw,7rem)] leading-[0.95] tracking-tight" data-delay="2">
+              Get
+              <span class="relative inline-block">
+                <span class="relative z-10">seen.</span>
+                <svg class="swoosh absolute left-0 -bottom-3 w-full" viewBox="0 0 240 40" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="swoosh-path scribble-stroke" d="M10 28 C 60 10, 130 38, 230 22" stroke="#A8D94A" stroke-width="14" stroke-linecap="round" fill="none"/>
+                </svg>
+              </span>
+              <br/>Get <span class="font-script font-normal" style="color: var(--trf)">selected.</span>
+            </h1>
+            <p class="reveal mt-8 max-w-[60ch] text-lg md:text-xl text-ink/70 leading-relaxed" data-delay="3">
+              <strong class="text-ink">The Rugby Factory</strong> is the global platform connecting players, coaches and opportunities — verified profiles, video showcases, and recruitment tools, on web, iOS and Android. Powered by QR Scout.
+            </p>
+            <div class="reveal mt-10 flex flex-wrap items-center gap-4" data-delay="4">
+              <span class="magnet" data-magnet data-strength="22">
+                <a href="https://therugbyfactory.com/en" target="_blank" rel="noopener" class="group relative inline-flex items-center gap-3 bg-ink text-paper rounded-full pl-6 pr-2 py-2.5 text-[15px] font-medium overflow-hidden">
+                  <span class="relative z-10 transition-colors group-hover:text-ink">Open the platform</span>
+                  <span class="relative z-10 w-9 h-9 rounded-full bg-lime text-ink flex items-center justify-center transition-transform group-hover:rotate-45">
+                    <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 12 L12 2 M12 2 H5 M12 2 V9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+                  </span>
+                  <span class="absolute inset-0 bg-lime scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500"></span>
+                </a>
+              </span>
+              <span class="magnet" data-magnet data-strength="14">
+                <a href="https://apps.apple.com/us/app/the-rugby-factory/id6746794744" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 text-[15px] font-medium border border-ink/20 rounded-full hover:border-ink transition-colors">
+                  <span class="w-2 h-2 rounded-full" style="background: var(--trf)"></span>iOS App ↗
+                </a>
+              </span>
+              <span class="magnet" data-magnet data-strength="14">
+                <a href="https://play.google.com/store/apps/details?id=com.therugbyfactory" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 text-[15px] font-medium border border-ink/20 rounded-full hover:border-ink transition-colors">
+                  <span class="w-2 h-2 rounded-full" style="background: var(--trf)"></span>Android App ↗
+                </a>
+              </span>
+            </div>
+          </div>
+
+          <!-- Rugby ball emblem -->
+          <div class="lg:col-span-3 flex lg:justify-end">
+            <div class="reveal relative w-[260px] h-[260px]" data-delay="5">
+              <svg viewBox="0 0 260 260" class="w-full h-full">
+                <defs>
+                  <linearGradient id="trfg" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#16a34a"/>
+                    <stop offset="100%" stop-color="#052e16"/>
+                  </linearGradient>
+                </defs>
+                <g class="ball-spin">
+                  <circle cx="130" cy="130" r="118" fill="none" stroke="#0E0E10" stroke-width="1" stroke-dasharray="4 6" opacity=".25"/>
+                  <circle cx="130" cy="12" r="6" fill="#A8D94A"/>
+                  <circle cx="248" cy="130" r="4" fill="#16a34a"/>
+                  <circle cx="130" cy="248" r="4" fill="#0E0E10"/>
+                  <circle cx="12" cy="130" r="4" fill="#16a34a"/>
+                </g>
+                <!-- rugby ball shape -->
+                <g transform="translate(130,130) rotate(-25)">
+                  <ellipse cx="0" cy="0" rx="88" ry="44" fill="url(#trfg)"/>
+                  <line x1="-66" y1="0" x2="66" y2="0" stroke="#A8D94A" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="-40" y1="-6" x2="-40" y2="6" stroke="#A8D94A" stroke-width="2"/>
+                  <line x1="-22" y1="-7" x2="-22" y2="7" stroke="#A8D94A" stroke-width="2"/>
+                  <line x1="-4" y1="-8" x2="-4" y2="8" stroke="#A8D94A" stroke-width="2"/>
+                  <line x1="14" y1="-7" x2="14" y2="7" stroke="#A8D94A" stroke-width="2"/>
+                  <line x1="32" y1="-6" x2="32" y2="6" stroke="#A8D94A" stroke-width="2"/>
+                  <line x1="50" y1="-5" x2="50" y2="5" stroke="#A8D94A" stroke-width="2"/>
+                </g>
+                <text x="130" y="216" text-anchor="middle" font-family="Inter, sans-serif" font-weight="500" font-size="11" letter-spacing="3" fill="#0E0E10">GET SEEN · GET SELECTED</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI strip -->
+        <div class="reveal mt-20 grid grid-cols-2 md:grid-cols-4 gap-3" data-delay="6">
+          <div class="kpi-tile p-6 rounded-2xl bg-paper border border-ink/10">
+            <div class="font-display text-4xl md:text-5xl font-bold leading-none">3<span class="trf-text">×</span></div>
+            <div class="mt-3 text-xs tracking-[0.18em] uppercase text-mute">Web · iOS · Android, one push</div>
+          </div>
+          <div class="kpi-tile p-6 rounded-2xl bg-paper border border-ink/10">
+            <div class="font-display text-4xl md:text-5xl font-bold leading-none">100<span class="trf-text">%</span></div>
+            <div class="mt-3 text-xs tracking-[0.18em] uppercase text-mute">Verified player stats</div>
+          </div>
+          <div class="kpi-tile p-6 rounded-2xl bg-paper border border-ink/10">
+            <div class="font-display text-4xl md:text-5xl font-bold leading-none">&lt;90<span class="text-base">d</span></div>
+            <div class="mt-3 text-xs tracking-[0.18em] uppercase text-mute">From kickoff to App Store</div>
+          </div>
+          <div class="kpi-tile p-6 rounded-2xl bg-paper border border-ink/10">
+            <div class="font-display text-4xl md:text-5xl font-bold leading-none">6<span class="trf-text">+</span></div>
+            <div class="mt-3 text-xs tracking-[0.18em] uppercase text-mute">Continents launching</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MISSION ========== -->
+    <section class="relative py-24 md:py-32 bg-paper border-t border-ink/10">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="grid md:grid-cols-12 gap-8 items-end mb-14">
+          <div class="md:col-span-6">
+            <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium">
+              <span class="h-px w-8 bg-ink/30"></span>The mission
+            </div>
+            <h2 class="reveal mt-5 font-display text-5xl md:text-6xl font-bold leading-[0.95] tracking-tight" data-delay="1">
+              Make dreams come true.<br/><span class="relative inline-block">Grow the game.<svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 240 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 8 C 80 -2, 160 14, 236 4" stroke="#A8D94A" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span>
+            </h2>
+          </div>
+          <div class="md:col-span-5 md:col-start-8">
+            <p class="reveal text-lg text-ink/70 leading-relaxed" data-delay="2">
+              Rugby talent is everywhere. Opportunity isn't. TRF closes the gap with a single platform that lets a kid in Suva, a club coach in Cape Town and a scout in Toulouse find each other — with verified stats, video, and a global registry behind it.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="reveal p-7 rounded-2xl border border-ink/10 bg-paper">
+            <div class="font-mono text-[11px] tracking-widest uppercase text-mute">01</div>
+            <div class="mt-4 font-display text-xl font-semibold">Make dreams come true</div>
+            <p class="mt-2 text-[14px] text-ink/70 leading-relaxed">Connect talented players with life-changing opportunities to achieve their rugby dreams.</p>
+          </div>
+          <div class="reveal p-7 rounded-2xl border border-ink/10 bg-paper" data-delay="1">
+            <div class="font-mono text-[11px] tracking-widest uppercase text-mute">02</div>
+            <div class="mt-4 font-display text-xl font-semibold">Improve the game</div>
+            <p class="mt-2 text-[14px] text-ink/70 leading-relaxed">Elevate standards through better coaching, training and player development pathways.</p>
+          </div>
+          <div class="reveal p-7 rounded-2xl border border-ink/10 bg-paper" data-delay="2">
+            <div class="font-mono text-[11px] tracking-widest uppercase text-mute">03</div>
+            <div class="mt-4 font-display text-xl font-semibold">Grow the game</div>
+            <p class="mt-2 text-[14px] text-ink/70 leading-relaxed">Expand rugby's reach by connecting communities and fostering global participation.</p>
+          </div>
+          <div class="reveal p-7 rounded-2xl bg-ink text-paper border border-ink" data-delay="3">
+            <div class="font-mono text-[11px] tracking-widest uppercase text-paper/60">04</div>
+            <div class="mt-4 font-display text-xl font-semibold text-lime">Build legacy</div>
+            <p class="mt-2 text-[14px] text-paper/70 leading-relaxed">Lasting impact through mentorship, development and community building across the union.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== AUDIENCES (Players / Coaches / Fans) ========== -->
+    <section class="relative py-24 md:py-32 trf-bg text-paper overflow-hidden">
+      <div class="grain absolute inset-0 opacity-30" aria-hidden="true"></div>
+      <svg class="absolute inset-0 w-full h-full opacity-[0.07]" aria-hidden="true">
+        <defs><pattern id="trfg2" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#F5F3EE" stroke-width="1"/></pattern></defs>
+        <rect width="100%" height="100%" fill="url(#trfg2)"/>
+      </svg>
+      <div class="relative max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="grid md:grid-cols-12 gap-8 items-end mb-14">
+          <div class="md:col-span-7">
+            <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-paper/60 font-medium">
+              <span class="h-px w-8 bg-paper/30"></span>Built for the rugby community
+            </div>
+            <h2 class="reveal mt-5 font-display text-5xl md:text-6xl font-bold leading-[0.95] tracking-tight" data-delay="1">
+              Three audiences.<br/>One <span class="font-script font-normal" style="color: var(--accent)">pitch</span>.
+            </h2>
+          </div>
+          <div class="md:col-span-4 md:col-start-9">
+            <p class="reveal text-paper/70 text-lg leading-relaxed" data-delay="2">Each role gets a tailored surface — same data model, same trust layer underneath. Designed so a 14-year-old in Nairobi and an academy director in Bath both feel at home.</p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5">
+          <!-- Players -->
+          <div class="role-card reveal p-8 rounded-2xl border border-white/10 bg-white/5">
+            <div class="flex items-center justify-between">
+              <div class="font-mono text-[11px] tracking-widest uppercase text-paper/50">role · 01</div>
+              <div class="num-strap text-paper/70 font-display font-bold text-3xl px-3 py-1 rounded">10</div>
+            </div>
+            <h3 class="mt-6 font-display text-3xl font-semibold" style="color: var(--accent)">For Players</h3>
+            <ul class="mt-5 space-y-2.5 text-[15px] text-paper/85">
+              <li class="flex gap-2"><span class="trf-text">✓</span>Create professional profiles</li>
+              <li class="flex gap-2"><span class="trf-text">✓</span>Share video showcases</li>
+              <li class="flex gap-2"><span class="trf-text">✓</span>Verify stats &amp; achievements</li>
+              <li class="flex gap-2"><span class="trf-text">✓</span>Discover opportunities</li>
+              <li class="flex gap-2"><span class="trf-text">✓</span>Connect with coaches</li>
+            </ul>
+          </div>
+          <!-- Coaches -->
+          <div class="role-card reveal p-8 rounded-2xl border border-white/10 bg-white/5" data-delay="1">
+            <div class="flex items-center justify-between">
+              <div class="font-mono text-[11px] tracking-widest uppercase text-paper/50">role · 02</div>
+              <div class="num-strap text-paper/70 font-display font-bold text-3xl px-3 py-1 rounded">07</div>
+            </div>
+            <h3 class="mt-6 font-display text-3xl font-semibold" style="color: var(--accent)">For Coaches</h3>
+            <ul class="mt-5 space-y-2.5 text-[15px] text-paper/85">
+              <li class="flex gap-2"><span class="trf-text">✓</span>Find talented players</li>
+              <li class="flex gap-2"><span class="trf-text">✓</span>Post opportunities</li>
+              <li class="flex gap-2"><span class="trf-text">✓</span>Advanced search filters</li>
+              <li class="flex gap-2"><span class="trf-text">✓</span>Compare candidates</li>
+              <li class="flex gap-2"><span class="trf-text">✓</span>Build your network</li>
+            </ul>
+          </div>
+          <!-- Fans -->
+          <div class="role-card reveal p-8 rounded-2xl border border-white/10 bg-white/5" data-delay="2">
+            <div class="flex items-center justify-between">
+              <div class="font-mono text-[11px] tracking-widest uppercase text-paper/50">role · 03</div>
+              <div class="num-strap text-paper/70 font-display font-bold text-3xl px-3 py-1 rounded">15</div>
+            </div>
+            <h3 class="mt-6 font-display text-3xl font-semibold" style="color: var(--accent)">For Fans</h3>
+            <ul class="mt-5 space-y-2.5 text-[15px] text-paper/85">
+              <li class="flex gap-2"><span class="trf-text">✓</span>Follow players &amp; teams</li>
+              <li class="flex gap-2"><span class="trf-text">✓</span>Watch highlights</li>
+              <li class="flex gap-2"><span class="trf-text">✓</span>Discover events</li>
+              <li class="flex gap-2"><span class="trf-text">✓</span>Join communities</li>
+              <li class="flex gap-2"><span class="trf-text">✓</span>Support grassroots rugby</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROFILE MOCK ========== -->
+    <section class="relative py-24 md:py-32 bg-paper">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5">
+          <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium">
+            <span class="h-px w-8 bg-ink/30"></span>Verified player profile
+          </div>
+          <h2 class="reveal mt-5 font-display text-4xl md:text-5xl font-bold leading-[1.0] tracking-tight" data-delay="1">
+            A CV that <span class="relative inline-block">runs.<svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 8 C 40 -2, 80 14, 116 4" stroke="#A8D94A" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span><br/>
+            Tackles. Tries. <span class="font-script font-normal" style="color: var(--trf)">Truth.</span>
+          </h2>
+          <p class="reveal mt-6 text-ink/70 text-lg leading-relaxed" data-delay="2">
+            Profiles aren't just a headshot and a paragraph. Every position, every cap, every PB is signed off by a verifier — and every showreel is fingerprinted. Coaches see who can really play. Players get the credit they earned.
+          </p>
+          <div class="reveal mt-8 flex flex-wrap gap-2" data-delay="3">
+            <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full" style="background: var(--trf)"></span>Verifier signatures</span>
+            <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full" style="background: var(--trf)"></span>Video fingerprints</span>
+            <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full" style="background: var(--trf)"></span>Match log import</span>
+            <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full" style="background: var(--trf)"></span>Powered by QR Scout</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="reveal rounded-3xl p-5 md:p-7 trf-bg text-paper relative overflow-hidden" style="box-shadow: 0 30px 80px -20px rgba(5,46,22,.55);">
+            <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full" style="background: radial-gradient(closest-side, rgba(168,217,74,.4), transparent 70%);"></div>
+            <!-- header -->
+            <div class="relative flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center font-display font-bold text-ink" style="background: var(--accent)">RF</div>
+                <div>
+                  <div class="font-display text-base font-semibold leading-tight">Player profile</div>
+                  <div class="text-[11px] tracking-[0.2em] uppercase text-paper/50">verified · 2026 season</div>
+                </div>
+              </div>
+              <div class="inline-flex items-center gap-2 text-xs px-2 py-1 rounded-full bg-lime/20" style="color: var(--accent)"><span class="w-1.5 h-1.5 rounded-full bg-lime animate-pulse"></span>Open to offers</div>
+            </div>
+
+            <!-- player band -->
+            <div class="relative mt-6 flex items-end gap-5">
+              <div class="w-28 h-28 rounded-2xl flex items-center justify-center text-4xl font-display font-bold text-paper border border-white/10" style="background: var(--trf-mud)">10</div>
+              <div class="flex-1">
+                <div class="font-display text-3xl md:text-4xl font-bold leading-tight">M. Tuilagi</div>
+                <div class="mt-1 text-paper/60 text-sm">Fly-half · 178cm · 86kg · 21y · Nadi, FJ</div>
+              </div>
+            </div>
+
+            <!-- stat tiles -->
+            <div class="relative mt-6 grid grid-cols-4 gap-2.5">
+              <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                <div class="text-[10px] tracking-[0.18em] uppercase text-paper/50">Caps</div>
+                <div class="mt-1.5 font-display text-2xl font-bold">42</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                <div class="text-[10px] tracking-[0.18em] uppercase text-paper/50">Tries</div>
+                <div class="mt-1.5 font-display text-2xl font-bold">28</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                <div class="text-[10px] tracking-[0.18em] uppercase text-paper/50">40m</div>
+                <div class="mt-1.5 font-display text-2xl font-bold">4.91<span class="text-xs">s</span></div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                <div class="text-[10px] tracking-[0.18em] uppercase text-paper/50">Kicks %</div>
+                <div class="mt-1.5 font-display text-2xl font-bold">82</div>
+              </div>
+            </div>
+
+            <!-- showreel -->
+            <div class="relative mt-3 p-4 rounded-xl bg-white/5 border border-white/10">
+              <div class="flex items-center justify-between">
+                <div class="text-[10px] tracking-[0.2em] uppercase text-paper/50">Showreel · 2:14</div>
+                <div class="text-[10px] uppercase tracking-[0.18em]" style="color: var(--accent)">Verified ✓</div>
+              </div>
+              <svg viewBox="0 0 600 60" class="w-full h-12 mt-2" aria-hidden="true">
+                <g fill="rgba(168,217,74,0.85)">
+                  <rect x="0" y="22" width="3" height="16"/>
+                  <rect x="8" y="14" width="3" height="32"/>
+                  <rect x="16" y="20" width="3" height="20"/>
+                  <rect x="24" y="10" width="3" height="40"/>
+                  <rect x="32" y="24" width="3" height="12"/>
+                  <rect x="40" y="6"  width="3" height="48"/>
+                  <rect x="48" y="18" width="3" height="24"/>
+                  <rect x="56" y="22" width="3" height="16"/>
+                  <rect x="64" y="12" width="3" height="36"/>
+                  <rect x="72" y="20" width="3" height="20"/>
+                </g>
+                <g fill="rgba(245,243,238,0.35)">
+                  <rect x="84" y="22" width="3" height="16"/>
+                  <rect x="92" y="18" width="3" height="24"/>
+                  <rect x="100" y="14" width="3" height="32"/>
+                  <rect x="108" y="22" width="3" height="16"/>
+                  <rect x="116" y="20" width="3" height="20"/>
+                  <rect x="124" y="10" width="3" height="40"/>
+                  <rect x="132" y="24" width="3" height="12"/>
+                  <rect x="140" y="6"  width="3" height="48"/>
+                  <rect x="148" y="18" width="3" height="24"/>
+                  <rect x="156" y="22" width="3" height="16"/>
+                  <rect x="164" y="14" width="3" height="32"/>
+                  <rect x="172" y="20" width="3" height="20"/>
+                  <rect x="180" y="22" width="3" height="16"/>
+                  <rect x="188" y="14" width="3" height="32"/>
+                  <rect x="196" y="20" width="3" height="20"/>
+                  <rect x="204" y="10" width="3" height="40"/>
+                  <rect x="212" y="24" width="3" height="12"/>
+                  <rect x="220" y="6"  width="3" height="48"/>
+                  <rect x="228" y="18" width="3" height="24"/>
+                  <rect x="236" y="22" width="3" height="16"/>
+                  <rect x="244" y="12" width="3" height="36"/>
+                  <rect x="252" y="20" width="3" height="20"/>
+                  <rect x="260" y="22" width="3" height="16"/>
+                  <rect x="268" y="14" width="3" height="32"/>
+                  <rect x="276" y="20" width="3" height="20"/>
+                  <rect x="284" y="22" width="3" height="16"/>
+                  <rect x="292" y="14" width="3" height="32"/>
+                  <rect x="300" y="20" width="3" height="20"/>
+                  <rect x="308" y="22" width="3" height="16"/>
+                  <rect x="316" y="14" width="3" height="32"/>
+                  <rect x="324" y="20" width="3" height="20"/>
+                  <rect x="332" y="22" width="3" height="16"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== EXPLORE WITHOUT SIGNING UP ========== -->
+    <section class="relative py-24 md:py-32 bg-paper border-t border-ink/10">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="grid md:grid-cols-12 gap-8 items-end mb-14">
+          <div class="md:col-span-7">
+            <div class="reveal flex items-center gap-3 text-xs tracking-[0.24em] uppercase text-mute font-medium">
+              <span class="h-px w-8 bg-ink/30"></span>Explore without signing up
+            </div>
+            <h2 class="reveal mt-5 font-display text-5xl md:text-6xl font-bold leading-[0.95]" data-delay="1">A taste of <span class="font-script font-normal" style="color: var(--trf)">inside</span>.</h2>
+          </div>
+          <div class="md:col-span-4 md:col-start-9">
+            <p class="reveal text-ink/70 text-[15px] leading-relaxed" data-delay="2">No paywall on discovery. The four headline surfaces are reachable from the front door — sign-up is the second step, not the first.</p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a href="https://therugbyfactory.com/en" target="_blank" rel="noopener" class="feat-card reveal block p-7 rounded-2xl border border-ink/10 bg-paper">
+            <div class="font-mono text-[11px] tracking-widest uppercase text-mute">A</div>
+            <div class="mt-4 font-display text-xl font-semibold">Latest Opportunities</div>
+            <p class="mt-2 text-[14px] text-ink/70 leading-relaxed">Trials, contracts, scholarships and academy intakes — filtered by position, region and visa.</p>
+          </a>
+          <a href="https://therugbyfactory.com/en" target="_blank" rel="noopener" class="feat-card reveal block p-7 rounded-2xl border border-ink/10 bg-paper" data-delay="1">
+            <div class="font-mono text-[11px] tracking-widest uppercase text-mute">B</div>
+            <div class="mt-4 font-display text-xl font-semibold">Featured Talent</div>
+            <p class="mt-2 text-[14px] text-ink/70 leading-relaxed">Curated player profiles surfaced by verified performance, region and pathway readiness.</p>
+          </a>
+          <a href="https://therugbyfactory.com/en" target="_blank" rel="noopener" class="feat-card reveal block p-7 rounded-2xl border border-ink/10 bg-paper" data-delay="2">
+            <div class="font-mono text-[11px] tracking-widest uppercase text-mute">C</div>
+            <div class="mt-4 font-display text-xl font-semibold">Upcoming Events</div>
+            <p class="mt-2 text-[14px] text-ink/70 leading-relaxed">Combines, sevens tournaments, coaching clinics and showcases — RSVP and follow.</p>
+          </a>
+          <a href="https://therugbyfactory.com/en" target="_blank" rel="noopener" class="feat-card reveal block p-7 rounded-2xl border border-ink/10 bg-paper" data-delay="3">
+            <div class="font-mono text-[11px] tracking-widest uppercase text-mute">D</div>
+            <div class="mt-4 font-display text-xl font-semibold">Groups &amp; Clubs</div>
+            <p class="mt-2 text-[14px] text-ink/70 leading-relaxed">Open communities, club pages and union directories — discoverable before you ever log in.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== APPS ========== -->
+    <section class="relative py-24 md:py-32 bg-paper">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="reveal p-8 md:p-10 rounded-3xl bg-ink text-paper relative overflow-hidden">
+            <div class="absolute -left-10 -bottom-10 w-48 h-48 rounded-full bg-lime/15 blur-2xl"></div>
+            <div class="relative">
+              <div class="text-xs tracking-[0.22em] uppercase text-paper/60">Native apps · iOS &amp; Android</div>
+              <h3 class="mt-3 font-display text-3xl md:text-4xl font-semibold leading-tight">One profile.<br/>Three surfaces.</h3>
+              <p class="mt-4 text-paper/70 leading-relaxed">A shared backend feeds the web app, the iOS app and the Android app — players upload film at the pitch and the coach reviews it on the train home.</p>
+              <div class="mt-6 grid grid-cols-2 gap-3">
+                <a href="https://apps.apple.com/us/app/the-rugby-factory/id6746794744" target="_blank" rel="noopener" class="p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors"><div class="text-xs text-paper/50 uppercase tracking-widest">App Store</div><div class="mt-1 font-display text-lg">Download iOS ↗</div></a>
+                <a href="https://play.google.com/store/apps/details?id=com.therugbyfactory" target="_blank" rel="noopener" class="p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors"><div class="text-xs text-paper/50 uppercase tracking-widest">Google Play</div><div class="mt-1 font-display text-lg">Download Android ↗</div></a>
+              </div>
+            </div>
+          </div>
+          <div class="reveal p-8 md:p-10 rounded-3xl border border-ink/10 bg-paper" data-delay="1">
+            <div class="text-xs tracking-[0.22em] uppercase text-mute">Powered by QR Scout</div>
+            <h3 class="mt-3 font-display text-3xl md:text-4xl font-semibold leading-tight">Scout-grade<br/>recruitment workflow.</h3>
+            <p class="mt-4 text-ink/70 leading-relaxed">QR Scout drives the verification, comparison and shortlisting tools under the hood. Coaches build private boards, share them inside their staff, and export to a federation in one click.</p>
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full bg-lime"></span>Saved searches</span>
+              <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full bg-lime"></span>Side-by-side compare</span>
+              <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full bg-lime"></span>Private shortlists</span>
+              <span class="tag-pill"><span class="w-1.5 h-1.5 rounded-full bg-lime"></span>Export to federation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CTA ========== -->
+    <section class="relative py-24 md:py-36 bg-paper overflow-hidden">
+      <svg class="absolute inset-0 w-full h-full opacity-40" viewBox="0 0 1400 600" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-40 420 C 300 340, 700 500, 1440 380" stroke="#A8D94A" stroke-width="90" fill="none" stroke-linecap="round" opacity=".15"/>
+      </svg>
+      <div class="relative max-w-[1400px] mx-auto px-6 md:px-10 text-center">
+        <div class="reveal"><div class="inline-flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-mute"><span class="w-2 h-2 rounded-full" style="background: var(--trf)"></span> Live · therugbyfactory.com</div></div>
+        <h2 class="reveal mt-6 font-display font-bold text-[clamp(2.4rem,7vw,6rem)] leading-[0.95] tracking-tight" data-delay="1">Get seen.<br/>Get <span class="font-script font-normal" style="color: var(--trf)">selected.</span></h2>
+        <div class="reveal mt-12 flex flex-col sm:flex-row items-center justify-center gap-4" data-delay="2">
+          <span class="magnet" data-magnet data-strength="22">
+            <a href="https://therugbyfactory.com/en" target="_blank" rel="noopener" class="group relative inline-flex items-center gap-3 bg-ink text-paper rounded-full pl-7 pr-2 py-3 text-lg font-semibold overflow-hidden">
+              <span class="relative z-10 transition-colors group-hover:text-ink">Open the platform</span>
+              <span class="relative z-10 w-11 h-11 rounded-full bg-lime text-ink flex items-center justify-center transition-transform group-hover:rotate-45">
+                <svg width="16" height="16" viewBox="0 0 14 14"><path d="M2 12 L12 2 M12 2 H5 M12 2 V9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+              </span>
+              <span class="absolute inset-0 bg-lime scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500"></span>
+            </a>
+          </span>
+          <span class="magnet" data-magnet data-strength="14">
+            <a href="https://therugbyfactory.com/en" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-ink/20 hover:border-ink text-sm font-medium transition-colors">therugbyfactory.com ↗</a>
+          </span>
+        </div>
+        <div class="reveal mt-12 text-sm text-mute" data-delay="3">A Graffitecs build · case study 03</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="relative bg-paper border-t border-ink/10 pt-20 pb-8">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+      <div class="grid lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-5">
+          <a href="../index.html" class="inline-flex items-center gap-2 select-none" aria-label="Graffitecs home">
+            <svg width="150" height="38" viewBox="0 0 180 46" aria-hidden="true">
+              <path d="M6 34 C 40 26, 100 44, 172 28" stroke="#A8D94A" stroke-width="10" stroke-linecap="round" fill="none" opacity=".95"/>
+              <text x="6" y="30" font-family="Caveat, cursive" font-weight="700" font-size="34" fill="#0E0E10" style="letter-spacing:-0.5px">Graffitecs</text>
+            </svg>
+          </a>
+          <p class="mt-6 max-w-sm text-ink/70 leading-relaxed">A small, loud studio building software that punches above its weight. Est. 2017, Dubai &amp; four timezones.</p>
+        </div>
+        <div class="lg:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-8">
+          <div><div class="text-xs tracking-[0.22em] uppercase text-mute font-medium">Other case studies</div><ul class="mt-4 space-y-2.5"><li><a href="docengine.html" class="text-[14.5px] text-ink/80 hover:text-ink transition">DocEngine · AI docs</a></li><li><a href="veropm.html" class="text-[14.5px] text-ink/80 hover:text-ink transition">Vero · Enterprise PMO</a></li><li><a href="../index.html#work" class="text-[14.5px] text-ink/80 hover:text-ink transition">Full archive</a></li></ul></div>
+          <div><div class="text-xs tracking-[0.22em] uppercase text-mute font-medium">Rugby Factory</div><ul class="mt-4 space-y-2.5"><li><a href="https://therugbyfactory.com/en" target="_blank" rel="noopener" class="text-[14.5px] text-ink/80 hover:text-ink transition">Web platform ↗</a></li><li><a href="https://apps.apple.com/us/app/the-rugby-factory/id6746794744" target="_blank" rel="noopener" class="text-[14.5px] text-ink/80 hover:text-ink transition">iOS app ↗</a></li><li><a href="https://play.google.com/store/apps/details?id=com.therugbyfactory" target="_blank" rel="noopener" class="text-[14.5px] text-ink/80 hover:text-ink transition">Android app ↗</a></li></ul></div>
+          <div><div class="text-xs tracking-[0.22em] uppercase text-mute font-medium">Contact</div><ul class="mt-4 space-y-2.5"><li><a href="mailto:hassan@graffitecs.com" class="text-[14.5px] text-ink/80 hover:text-ink transition">hassan@graffitecs.com</a></li><li><span class="text-[14.5px] text-ink/80">Lahore, Punjab</span></li></ul></div>
+        </div>
+      </div>
+      <div class="mt-10 flex flex-col md:flex-row gap-4 md:items-center md:justify-between text-sm text-mute border-t border-ink/10 pt-8">
+        <div>© <span id="year"></span> Graffitecs Studio FZ-LLC. The Rugby Factory and its assets © The Rugby Factory.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="_template.js"></script>
+</body>
+</html>

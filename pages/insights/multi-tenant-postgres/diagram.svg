@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0E0E10" stroke-opacity="0.05"></path></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#F5F3EE"></rect>
+  <rect width="1600" height="900" fill="url(#g)"></rect>
+  <g stroke="#0E0E10" stroke-opacity="0.3" stroke-width="1.5" fill="none">
+    <path d="M 28 46 L 28 28 L 46 28"></path><path d="M 1572 46 L 1572 28 L 1554 28"></path>
+    <path d="M 28 854 L 28 872 L 46 872"></path><path d="M 1572 854 L 1572 872 L 1554 872"></path>
+  </g>
+  <text x="46" y="50" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" font-weight="500" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">DIAGRAM · Three multi-tenancy patterns</text>
+  <text x="800" y="140" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="34" font-weight="700" fill="#0E0E10">Three patterns · pick early · migrating later is expensive</text>
+  <g>
+      <rect x="80" y="240" width="460" height="540" rx="18" fill="#A8D94A" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+      <text x="110" y="305" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="80" font-weight="700" fill="#0E0E10" fill-opacity="0.18">A</text>
+      <text x="110" y="370" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="26" font-weight="700" fill="#0E0E10">Shared tables · tenant_id</text>
+      <text x="110" y="400" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.6">one DB · one schema · column filter</text>
+      <line x1="110" y1="430" x2="510" y2="430" stroke="#0E0E10" stroke-opacity="0.18"></line><text x="110" y="480" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">&lt;10K</text>
+                <text x="110" y="504" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.12em">TENANTS</text><text x="110" y="540" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">cheapest</text>
+                <text x="110" y="564" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.12em">TO HOST</text><text x="110" y="600" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">atomic</text>
+                <text x="110" y="624" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.12em">MIGRATIONS</text><text x="110" y="660" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">RLS</text>
+                <text x="110" y="684" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.12em">AS SAFETY NET</text></g><g>
+      <rect x="590" y="240" width="460" height="540" rx="18" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+      <text x="620" y="305" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="80" font-weight="700" fill="#0E0E10" fill-opacity="0.18">B</text>
+      <text x="620" y="370" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="26" font-weight="700" fill="#0E0E10">Schema-per-tenant</text>
+      <text x="620" y="400" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.6">one DB · N schemas</text>
+      <line x1="620" y1="430" x2="1020" y2="430" stroke="#0E0E10" stroke-opacity="0.18"></line><text x="620" y="480" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">10–1K</text>
+                <text x="620" y="504" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.12em">TENANTS</text><text x="620" y="540" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">strong</text>
+                <text x="620" y="564" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.12em">ISOLATION</text><text x="620" y="600" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">regulated</text>
+                <text x="620" y="624" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.12em">WORKLOADS</text><text x="620" y="660" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">fleet</text>
+                <text x="620" y="684" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.12em">MIGRATIONS</text></g><g>
+      <rect x="1100" y="240" width="460" height="540" rx="18" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+      <text x="1130" y="305" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="80" font-weight="700" fill="#0E0E10" fill-opacity="0.18">C</text>
+      <text x="1130" y="370" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="26" font-weight="700" fill="#0E0E10">Database-per-tenant</text>
+      <text x="1130" y="400" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.6">N databases (or instances)</text>
+      <line x1="1130" y1="430" x2="1530" y2="430" stroke="#0E0E10" stroke-opacity="0.18"></line><text x="1130" y="480" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">enterprise</text>
+                <text x="1130" y="504" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.12em">CONTRACTS</text><text x="1130" y="540" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">per-tenant</text>
+                <text x="1130" y="564" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.12em">RESIDENCY</text><text x="1130" y="600" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">max</text>
+                <text x="1130" y="624" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.12em">ISOLATION</text><text x="1130" y="660" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">operational</text>
+                <text x="1130" y="684" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.12em">COMPLEXITY</text></g><rect x="80" y="200" width="460" height="32" rx="16" fill="#0E0E10"></rect>
+            <text x="310" y="222" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" font-weight="600" letter-spacing="0.18em" fill="#F5F3EE">QUIETLY WINS FOR MOST</text>
+  <text x="800" y="830" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.6">110M-row migration between A↔B = 19 days · zero downtime · triple-write · plan rollback first</text></svg>

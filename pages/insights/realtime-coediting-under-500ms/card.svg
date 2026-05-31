@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="960" viewBox="0 0 1200 960">
+  
+      <defs>
+        <pattern id="stripes" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(135)">
+          <rect width="20" height="20" fill="#F5F3EE"></rect>
+          <rect width="10" height="20" fill="#0E0E10" fill-opacity="0.05"></rect>
+        </pattern>
+      </defs>
+      <rect width="1200" height="960" fill="url(#stripes)"></rect>
+  
+    <g stroke="#0E0E10" stroke-opacity="0.35" stroke-width="1.5" fill="none">
+      <path d="M 28 46 L 28 28 L 46 28"></path>
+      <path d="M 1172 46 L 1172 28 L 1154 28"></path>
+      <path d="M 28 914 L 28 932 L 46 932"></path>
+      <path d="M 1172 914 L 1172 932 L 1154 932"></path>
+    </g>
+  
+    <g font-family="&#39;JetBrains Mono&#39;, ui-monospace, monospace" font-size="15" font-weight="500" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">
+      <text x="46" y="50">PHOTO</text>
+    </g>
+  
+    <g font-family="&#39;JetBrains Mono&#39;, ui-monospace, monospace" font-size="15" font-weight="500" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.45" text-anchor="end">
+      <text x="1154" y="50">5:4 · 1200×960</text>
+    </g>
+  
+    <g>
+      <circle cx="467.76" cy="467.28" r="9" fill="#A8D94A"></circle>
+      <text x="600" y="474" text-anchor="middle" font-family="&#39;Space Grotesk&#39;, system-ui, sans-serif" font-size="29.4" font-weight="700" letter-spacing="0.08em" fill="#0E0E10">&lt;500MS COEDITING</text>
+      <text x="600" y="503.4" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;, ui-monospace, monospace" font-size="16" fill="#0E0E10" fill-opacity="0.55">CRDT collaboration deep-dive · 5:4</text>
+    </g>
+</svg>

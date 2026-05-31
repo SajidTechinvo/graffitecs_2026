@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0E0E10" stroke-opacity="0.05"></path></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#F5F3EE"></rect>
+  <rect width="1600" height="900" fill="url(#g)"></rect>
+  <g stroke="#0E0E10" stroke-opacity="0.3" stroke-width="1.5" fill="none">
+    <path d="M 28 46 L 28 28 L 46 28"></path><path d="M 1572 46 L 1572 28 L 1554 28"></path>
+    <path d="M 28 854 L 28 872 L 46 872"></path><path d="M 1572 854 L 1572 872 L 1554 872"></path>
+  </g>
+  <text x="46" y="50" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" font-weight="500" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">DIAGRAM · Bolted-on vs AI-native</text>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0E0E10" fill-opacity="0.7"></path></marker></defs>
+  <text x="800" y="115" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="34" font-weight="700" fill="#0E0E10">Bolted-on AI&amp;nbsp;&amp;nbsp;vs&amp;nbsp;&amp;nbsp;AI-native</text>
+  <line x1="800" y1="160" x2="800" y2="820" stroke="#0E0E10" stroke-opacity="0.18" stroke-dasharray="6 6"></line>
+  
+  <text x="220" y="200" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="14" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">BOLTED-ON</text>
+  <g><rect x="120" y="230" width="520" height="80" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="380" y="268" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Sidebar chat</text>
+    <text x="380" y="292" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">isolated, copy-paste context</text>
+  </g>
+  <g><rect x="120" y="340" width="240" height="90" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="240" y="383" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Database</text>
+    <text x="240" y="407" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">relational</text>
+  </g>
+  <g><rect x="400" y="340" width="240" height="90" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="520" y="383" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">UI</text>
+    <text x="520" y="407" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">dashboards</text>
+  </g>
+  <g><rect x="120" y="460" width="520" height="90" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="380" y="503" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Risk register</text>
+    <text x="380" y="527" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">manual entry</text>
+  </g>
+  <g><rect x="120" y="580" width="520" height="90" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="380" y="623" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Reports</text>
+    <text x="380" y="647" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">batch nightly</text>
+  </g>
+  <text x="380" y="730" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.6">AI in one corner. The rest is 2019 software.</text>
+  
+  <text x="1380" y="200" text-anchor="end" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="14" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">AI-NATIVE</text>
+  <g><rect x="960" y="230" width="520" height="440" rx="14" fill="#fff" stroke="#A8D94A" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="1220" y="448" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Knowledge graph</text>
+    <text x="1220" y="472" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">nodes: projects · tasks · risks · docs · people</text>
+  </g>
+  <circle cx="1110" cy="370" r="22" fill="#0E0E10"></circle>
+  <circle cx="1280" cy="350" r="18" fill="#0E0E10"></circle>
+  <circle cx="1380" cy="450" r="22" fill="#0E0E10"></circle>
+  <circle cx="1180" cy="500" r="18" fill="#0E0E10"></circle>
+  <circle cx="1050" cy="540" r="14" fill="#0E0E10"></circle>
+  <circle cx="1320" cy="580" r="20" fill="#0E0E10"></circle>
+  <g stroke="#0E0E10" stroke-opacity="0.45" fill="none">
+    <line x1="1110" y1="370" x2="1280" y2="350"></line><line x1="1280" y1="350" x2="1380" y2="450"></line>
+    <line x1="1380" y1="450" x2="1180" y2="500"></line><line x1="1180" y1="500" x2="1050" y2="540"></line>
+    <line x1="1110" y1="370" x2="1180" y2="500"></line><line x1="1180" y1="500" x2="1320" y2="580"></line>
+    <line x1="1280" y1="350" x2="1320" y2="580"></line>
+  </g>
+  <g><rect x="960" y="710" width="160" height="80" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="1040" y="748" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Risk</text>
+    <text x="1040" y="772" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">30% earlier</text>
+  </g>
+  <g><rect x="1140" y="710" width="160" height="80" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="1220" y="748" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Search</text>
+    <text x="1220" y="772" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">semantic</text>
+  </g>
+  <g><rect x="1320" y="710" width="160" height="80" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+    <text x="1400" y="748" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Trace</text>
+    <text x="1400" y="772" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55" letter-spacing="0.08em">automatic</text>
+  </g>
+  <text x="1220" y="835" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" fill="#0E0E10" fill-opacity="0.6">AI is the substrate. Every workflow gets the engine.</text></svg>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0E0E10" stroke-opacity="0.05"></path></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#F5F3EE"></rect>
+  <rect width="1600" height="900" fill="url(#g)"></rect>
+  <g stroke="#0E0E10" stroke-opacity="0.3" stroke-width="1.5" fill="none">
+    <path d="M 28 46 L 28 28 L 46 28"></path><path d="M 1572 46 L 1572 28 L 1554 28"></path>
+    <path d="M 28 854 L 28 872 L 46 872"></path><path d="M 1572 854 L 1572 872 L 1554 872"></path>
+  </g>
+  <text x="46" y="50" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" font-weight="500" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">INLINE · CRDT vs OT</text>
+  <text x="800" y="140" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="34" font-weight="700" fill="#0E0E10">The debate is mostly settled</text>
+  <text x="800" y="180" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">SAME PROBLEM · TWO MATHEMATICAL APPROACHES</text>
+  <rect x="80" y="240" width="700" height="600" rx="18" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+      <text x="110" y="290" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="24" font-weight="700" fill="#0E0E10">OT · Operational Transform</text>
+      <line x1="110" y1="310" x2="750" y2="310" stroke="#0E0E10" stroke-opacity="0.18"></line><text x="110" y="345" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">MENTAL MODEL</text>
+        <text x="110" y="370" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="17" font-weight="600" fill="#0E0E10">transform op A through op B</text>
+        <line x1="110" y1="390" x2="750" y2="390" stroke="#0E0E10" stroke-opacity="0.1"></line><text x="110" y="415" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">ORDER</text>
+        <text x="110" y="440" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="17" font-weight="600" fill="#0E0E10">globally consistent — server enforces</text>
+        <line x1="110" y1="460" x2="750" y2="460" stroke="#0E0E10" stroke-opacity="0.1"></line><text x="110" y="485" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">NETWORK PARTITION</text>
+        <text x="110" y="510" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="17" font-weight="600" fill="#0E0E10">breaks consistency</text>
+        <line x1="110" y1="530" x2="750" y2="530" stroke="#0E0E10" stroke-opacity="0.1"></line><text x="110" y="555" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">MULTI-REGION</text>
+        <text x="110" y="580" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="17" font-weight="600" fill="#0E0E10">painful · single source of truth</text>
+        <line x1="110" y1="600" x2="750" y2="600" stroke="#0E0E10" stroke-opacity="0.1"></line><text x="110" y="625" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">OFFLINE</text>
+        <text x="110" y="650" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="17" font-weight="600" fill="#0E0E10">very hard</text>
+        <line x1="110" y1="670" x2="750" y2="670" stroke="#0E0E10" stroke-opacity="0.1"></line><text x="110" y="695" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">WIRE SIZE</text>
+        <text x="110" y="720" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="17" font-weight="600" fill="#0E0E10">small</text>
+        <line x1="110" y1="740" x2="750" y2="740" stroke="#0E0E10" stroke-opacity="0.1"></line><text x="110" y="765" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">BEST FOR</text>
+        <text x="110" y="790" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="17" font-weight="600" fill="#0E0E10">large docs · single-region · controlled topology</text>
+        <line x1="110" y1="810" x2="750" y2="810" stroke="#0E0E10" stroke-opacity="0.1"></line><rect x="820" y="240" width="700" height="600" rx="18" fill="#A8D94A" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+      <text x="850" y="290" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="24" font-weight="700" fill="#0E0E10">CRDT · Conflict-free Replicated DT</text>
+      <line x1="850" y1="310" x2="1490" y2="310" stroke="#0E0E10" stroke-opacity="0.18"></line><text x="850" y="345" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">MENTAL MODEL</text>
+        <text x="850" y="370" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="17" font-weight="600" fill="#0E0E10">merge any order · always converges</text>
+        <line x1="850" y1="390" x2="1490" y2="390" stroke="#0E0E10" stroke-opacity="0.1"></line><text x="850" y="415" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">ORDER</text>
+        <text x="850" y="440" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="17" font-weight="600" fill="#0E0E10">any order — math guarantees</text>
+        <line x1="850" y1="460" x2="1490" y2="460" stroke="#0E0E10" stroke-opacity="0.1"></line><text x="850" y="485" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">NETWORK PARTITION</text>
+        <text x="850" y="510" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="17" font-weight="600" fill="#0E0E10">tolerated by design</text>
+        <line x1="850" y1="530" x2="1490" y2="530" stroke="#0E0E10" stroke-opacity="0.1"></line><text x="850" y="555" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">MULTI-REGION</text>
+        <text x="850" y="580" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="17" font-weight="600" fill="#0E0E10">works · designed for it</text>
+        <line x1="850" y1="600" x2="1490" y2="600" stroke="#0E0E10" stroke-opacity="0.1"></line><text x="850" y="625" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">OFFLINE</text>
+        <text x="850" y="650" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="17" font-weight="600" fill="#0E0E10">natural · same primitive</text>
+        <line x1="850" y1="670" x2="1490" y2="670" stroke="#0E0E10" stroke-opacity="0.1"></line><text x="850" y="695" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">WIRE SIZE</text>
+        <text x="850" y="720" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="17" font-weight="600" fill="#0E0E10">larger · per-op metadata</text>
+        <line x1="850" y1="740" x2="1490" y2="740" stroke="#0E0E10" stroke-opacity="0.1"></line><text x="850" y="765" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="11" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">BEST FOR</text>
+        <text x="850" y="790" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="17" font-weight="600" fill="#0E0E10">collab editors · 2026 default</text>
+        <line x1="850" y1="810" x2="1490" y2="810" stroke="#0E0E10" stroke-opacity="0.1"></line><rect x="820" y="200" width="700" height="32" rx="16" fill="#0E0E10"></rect>
+    <text x="1170" y="222" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" font-weight="600" letter-spacing="0.18em" fill="#F5F3EE">PICK CRDT FOR MOST TEAMS</text></svg>

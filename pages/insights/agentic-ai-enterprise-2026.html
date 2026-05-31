@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GBQH12X4MY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-GBQH12X4MY');
+    </script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+<title>Agentic AI in the enterprise: what shipped, what didn't, in 2026 — Graffitecs</title>
+
+<!--
+     SAMPLE ARTICLE DETAIL PAGE.
+     Every "DATA:" comment below marks a field you'd need on the
+     article record in your CMS / database.
+-->
+
+<!-- DATA: meta.title -->
+<!-- DATA: meta.description -->
+<meta name="description" content="Every enterprise wanted an agent in late 2025. Most didn't ship one. Two patterns that quietly outperform every multi-agent framework." />
+<meta name="keywords" content="agentic AI, AI agents, enterprise AI, multi-agent frameworks, AI in production 2026, AI architecture" />
+<meta name="author" content="Graffitecs" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Graffitecs" />
+<meta property="og:title" content="Agentic AI in the enterprise: what shipped, what didn't, in 2026" />
+<meta property="og:description" content="What's working in production today, what's still vapourware, and the patterns that quietly outperform multi-agent frameworks." />
+<link rel="canonical" href="https://graffitecs.com/pages/insights/agentic-ai-enterprise-2026.html" />
+<meta property="og:url" content="https://graffitecs.com/pages/insights/agentic-ai-enterprise-2026.html" />
+<meta property="og:image" content="https://graffitecs.com/pages/insights/agentic-ai-enterprise-2026/hero.jpg" />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-04-10T08:00:00+04:00" />
+<meta property="article:modified_time" content="2026-04-10T08:00:00+04:00" />
+<meta property="article:author" content="Asma Pillai" />
+<meta property="article:section" content="AI" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Agentic AI in the enterprise: what shipped, what didn't, in 2026" />
+<meta name="twitter:description" content="What's working in production, what's still vapourware, and the patterns that quietly outperform multi-agent frameworks." />
+<meta name="twitter:image" content="https://graffitecs.com/pages/insights/agentic-ai-enterprise-2026/hero.jpg" />
+
+
+<!-- JSON-LD Article schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://graffitecs.com/pages/insights/agentic-ai-enterprise-2026.html"
+  },
+  "headline": "Agentic AI in the enterprise: what shipped, what didn't, in 2026",
+  "description": "What's working in production today, what's still vapourware, and the patterns that quietly outperform multi-agent frameworks.",
+  "image": [
+    "https://graffitecs.com/pages/insights/agentic-ai-enterprise-2026/hero.jpg",
+    "https://graffitecs.com/pages/insights/agentic-ai-enterprise-2026/card.jpg"
+  ],
+  "datePublished": "2026-04-10T08:00:00+04:00",
+  "dateModified": "2026-04-10T08:00:00+04:00",
+  "author": {
+    "@type": "Person",
+    "name": "Asma Pillai",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Graffitecs"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Graffitecs",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://graffitecs.com/favicon.svg"
+    }
+  },
+  "articleSection": "AI",
+  "keywords": "agentic AI, AI agents, enterprise AI, multi-agent frameworks, AI in production 2026, AI architecture",
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Graffitecs", "item": "https://graffitecs.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Insights", "item": "https://graffitecs.com/pages/insights.html" },
+    { "@type": "ListItem", "position": 3, "name": "Agentic AI 2026", "item": "https://graffitecs.com/pages/insights/agentic-ai-enterprise-2026.html" }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { lime: { DEFAULT: '#A8D94A' }, ink: '#0E0E10', card: '#1A1A1D', mute: '#6B6B70', divider: '#E8E6E0', paper: '#F5F3EE' },
+    fontFamily: { display: ['"Space Grotesk"','system-ui','sans-serif'], body: ['Inter','system-ui','sans-serif'], script: ['Caveat','cursive'], mono: ['"JetBrains Mono"','ui-monospace','monospace'], serif: ['"Source Serif 4"','Georgia','serif'] },
+  }}};
+</script>
+<link rel="stylesheet" href="../../src/styles.css" />
+<link rel="stylesheet" href="../_shared.css" />
+
+<style>
+  /* ============ ARTICLE-SPECIFIC TYPOGRAPHY ============ */
+  .article-body { font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; line-height: 1.72; color: rgba(14,14,16,.86); }
+  .article-body > p { margin: 0 0 1.4em; }
+  .article-body > p.lead { font-size: 24px; line-height: 1.55; color:#0E0E10; font-weight: 400; margin-bottom: 1.6em; }
+  .article-body > p.lead::first-letter { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 4.4em; float: left; line-height: .9; padding: 8px 14px 0 0; color:#0E0E10; }
+  .article-body h2 { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; color:#0E0E10; margin: 2.4em 0 .7em; scroll-margin-top: 100px; }
+  .article-body h3 { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 21px; line-height: 1.25; color:#0E0E10; margin: 2em 0 .5em; }
+  .article-body a { border-bottom: 2px solid #A8D94A; transition: background-color .2s, color .2s; }
+  .article-body a:hover { background:#A8D94A; color:#0E0E10; }
+  .article-body strong { color:#0E0E10; font-weight:600; }
+  .article-body em { font-style: italic; }
+  .article-body ul, .article-body ol { margin: 0 0 1.4em 1.3em; }
+  .article-body ul li { list-style: disc; margin-bottom: .5em; }
+  .article-body ol li { list-style: decimal; margin-bottom: .55em; padding-left: .25em; }
+  .article-body blockquote.pull {
+    margin: 2em 0; padding: 0 0 0 1.5rem; border-left: 4px solid #A8D94A;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 28px; line-height: 1.25; color:#0E0E10; letter-spacing: -0.01em;
+  }
+  .article-body blockquote.pull cite { display:block; margin-top: .8em; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(14,14,16,.55); font-style: normal; }
+  .article-body figure { margin: 2.2em 0; }
+  .article-body figure figcaption { margin-top: .9em; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: rgba(14,14,16,.55); letter-spacing: .03em; }
+  .article-body pre { background:#0E0E10; color:#F5F3EE; padding: 1.4rem 1.5rem; border-radius: 14px; font-family:'JetBrains Mono', monospace; font-size: 13.5px; line-height: 1.55; overflow-x:auto; margin: 1.8em 0; }
+  .article-body pre .hl-com { color: #6B6B70; }
+  .article-body pre .hl-key { color: #A8D94A; }
+  .article-body pre .hl-str { color: #E8E6E0; }
+  .article-body code:not(pre code) { background: rgba(14,14,16,.06); padding: 1px 6px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: .82em; color:#0E0E10; }
+  .article-body .callout {
+    display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start;
+    background: #fff; border: 1px solid rgba(14,14,16,.08); border-radius: 16px;
+    padding: 1.25rem 1.4rem; margin: 2em 0;
+    font-family: 'Inter', sans-serif; font-size: 15.5px; color: rgba(14,14,16,.78); line-height: 1.6;
+  }
+  .article-body .callout .ico { width: 28px; height: 28px; border-radius: 999px; background:#A8D94A; color:#0E0E10; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk'; font-weight:700; font-size:13px; }
+  .article-body .callout strong { display:block; margin-bottom: .25em; }
+  .article-body table { width:100%; border-collapse: collapse; font-family: 'Inter', sans-serif; font-size: 14px; margin: 1.8em 0; }
+  .article-body table thead th { text-align:left; font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color: rgba(14,14,16,.55); padding: 10px 12px; border-bottom: 1px solid rgba(14,14,16,.18); }
+  .article-body table tbody td { padding: 14px 12px; border-bottom: 1px solid rgba(14,14,16,.08); color:#0E0E10; vertical-align: top; }
+  .article-body table tbody tr:hover { background: rgba(168,217,74,.08); }
+  .article-body table .num { font-family:'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+  /* footnotes */
+  .fn-ref { font-family:'JetBrains Mono', monospace; font-size: .7em; vertical-align: super; padding: 0 2px; color:#0E0E10; border:0; }
+  .fn-ref:hover { background: #A8D94A; }
+
+  /* progress bar */
+  .progress-bar { position: fixed; top:0; left:0; height: 3px; background: #A8D94A; width: 0%; z-index: 60; transition: width .08s linear; }
+
+  /* sticky TOC */
+  .toc-link { display:block; padding: 6px 0 6px 14px; border-left: 2px solid rgba(14,14,16,.1); font-size: 13px; color: rgba(14,14,16,.55); transition: color .2s, border-color .2s; line-height: 1.45; }
+  .toc-link:hover { color:#0E0E10; }
+  .toc-link.is-active { color:#0E0E10; border-left-color:#0E0E10; font-weight: 500; }
+  .toc-link.lvl-3 { padding-left: 26px; font-size: 12.5px; }
+
+  /* author avatar */
+  .avatar { background-color:#E8E6E0; background-image: repeating-linear-gradient(135deg, transparent 0 8px, rgba(14,14,16,0.06) 8px 16px); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk'; font-weight:700; color: rgba(14,14,16,.55); }
+
+  /* share buttons */
+  .share-btn { width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(14,14,16,.15); display:inline-flex; align-items:center; justify-content:center; transition: background .2s, border-color .2s, color .2s; }
+  .share-btn:hover { background:#0E0E10; color:#F5F3EE; border-color:#0E0E10; }
+
+  /* feedback bar */
+  .feedback-btn { padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(14,14,16,.18); font-size: 14px; font-weight: 500; transition: background .2s, color .2s, border-color .2s; }
+  .feedback-btn:hover { background:#0E0E10; color:#F5F3EE; border-color:#0E0E10; }
+  .feedback-btn.is-on { background:#A8D94A; border-color:#A8D94A; color:#0E0E10; }
+
+  /* tag chip */
+  .tag { display:inline-flex; align-items:center; padding: 6px 12px; border-radius: 999px; background: rgba(14,14,16,.06); font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color: rgba(14,14,16,.7); transition: background .2s, color .2s; }
+  .tag:hover { background:#0E0E10; color:#F5F3EE; }
+
+  @media (max-width: 1023px) {
+    .article-body { font-size: 17.5px; }
+    .article-body > p.lead { font-size: 21px; }
+    .article-body > p.lead::first-letter { font-size: 3.6em; }
+    .article-body h2 { font-size: 26px; }
+  }
+</style>
+</head>
+<body class="paper">
+  <!-- DATA: derived — scroll progress -->
+  <div id="progress" class="progress-bar"></div>
+
+  <div id="cursor" class="cursor-dot" aria-hidden="true"></div>
+  <div id="header-mount" data-active="insights" data-root="../.." data-pages=".."></div>
+
+  <main>
+
+    <!-- ============ ARTICLE HEADER ============ -->
+    <article>
+
+      <!-- DATA: breadcrumb derived from category + title -->
+      <section class="pt-32 md:pt-40 pb-10">
+        <div class="max-w-[1100px] mx-auto px-6 md:px-10">
+          <div class="reveal crumb flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-mute font-medium">
+            <a href="../../index.html">Graffitecs</a><span>/</span>
+            <a href="../insights.html">Insights</a><span>/</span>
+            <a href="../insights.html?cat=ai">AI</a><span>/</span>
+            <span class="text-ink">Agentic AI in the enterprise</span>
+          </div>
+
+          <!-- DATA: category, read_time_minutes, published_at, updated_at -->
+          <div class="reveal mt-10 flex flex-wrap items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute" data-delay="1">
+            <span class="text-lime font-semibold">AI</span>
+            <span>·</span>
+            <span>10 min read</span>
+            <span>·</span>
+            <time datetime="2026-04-10">Published 10 Apr 2026</time>
+          </div>
+
+          <!-- DATA: title -->
+          <h1 class="reveal mt-6 font-display font-bold text-[clamp(2.2rem,5.6vw,4.8rem)] leading-[1] tracking-tight" data-delay="2">
+            Agentic AI in the enterprise: what <span class="font-script text-[0.95em] text-ink/85">shipped</span>, what didn't, in 2026.
+          </h1>
+
+          <!-- DATA: standfirst / dek -->
+          <p class="reveal mt-7 max-w-3xl font-display font-medium text-xl md:text-2xl text-ink/75 leading-[1.4]" data-delay="3">
+            Every enterprise we worked with in late 2025 wanted an agent. Most of them didn't ship one. Here's what's actually working in production right now, what's still vapourware, and the two patterns that quietly outperform every multi-agent framework.
+          </p>
+
+          <!-- DATA: authors[], reviewers[] -->
+          <div class="reveal mt-10 flex flex-wrap items-center gap-6" data-delay="4">
+            <div class="flex items-center gap-3">
+              <img src="_authors/asma-pillai.svg" alt="Asma Pillai" class="w-12 h-12 rounded-full"/>
+              <div class="text-sm leading-tight">
+                <div class="font-semibold">Asma Pillai</div>
+                <div class="text-mute text-[12.5px]">AI Practice Lead · <a href="../about.html#team" class="prose-link">bio →</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HERO IMAGE ============ -->
+      <!-- DATA: cover_image, cover_caption, cover_credit -->
+      <section class="pb-12">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+          <figure class="reveal">
+            <div class="aspect-[16/9] rounded-3xl overflow-hidden bg-divider"><img src="agentic-ai-enterprise-2026/hero.jpg" alt="Cover" width="1920" height="1080" fetchpriority="high" decoding="async" class="w-full h-full object-cover"/></div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ BODY + STICKY TOC ============ -->
+      <section class="pb-20">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-10 grid lg:grid-cols-12 gap-12">
+
+          <!-- LEFT: TOC -->
+          <aside class="hidden lg:block lg:col-span-3">
+            <div class="sticky top-28">
+              <!-- DATA: derived from H2/H3 in body -->
+              <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute mb-4">Contents</div>
+              <nav id="toc" class="space-y-0.5">
+                <a href="#what-agentic-means" class="toc-link lvl-2">01 — What "agentic" came to mean</a>
+                <a href="#working-in-production" class="toc-link lvl-2">02 — What's actually working</a>
+                <a href="#pattern-narrow" class="toc-link lvl-3">— Pattern 1: narrow, deterministic</a>
+                <a href="#pattern-plan-execute" class="toc-link lvl-3">— Pattern 2: plan-execute-verify</a>
+                <a href="#didnt-ship" class="toc-link lvl-2">03 — What didn't ship</a>
+                <a href="#multi-agent-frameworks" class="toc-link lvl-3">— Multi-agent frameworks</a>
+                <a href="#autonomous-employees" class="toc-link lvl-3">— Long-running "employees"</a>
+                <a href="#outperform" class="toc-link lvl-2">04 — Two patterns that outperform</a>
+                <a href="#structured-output-loop" class="toc-link lvl-3">— The structured-output loop</a>
+                <a href="#spreadsheet-of-prompts" class="toc-link lvl-3">— The spreadsheet-of-prompts</a>
+                <a href="#2026-plan" class="toc-link lvl-2">05 — Your 2026 plan, honestly</a>
+              </nav>
+
+              <!-- DATA: project_refs[] — internal cross-link to disciplines cited -->
+              <div class="mt-10 pt-6 border-t border-ink/10">
+                <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute mb-3">Related discipline</div>
+                <ul class="space-y-2 text-[13px]">
+                  <li><a href="../../disciplines/ai-and-automation.html" class="prose-link">AI &amp; Automation →</a></li>
+                </ul>
+              </div>
+
+              <!-- DATA: derived — share counters / actions -->
+              <div class="mt-10 pt-6 border-t border-ink/10">
+                <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute mb-3">Share</div>
+                <div class="flex items-center gap-2">
+                  <button class="share-btn" aria-label="Copy link" data-copy>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07L11 5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07L13 19"/></svg>
+                  </button>
+                  <a href="#" class="share-btn" aria-label="Share on LinkedIn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6 0h3.8v1.6h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.4c0-1.3-.03-3-1.85-3-1.85 0-2.13 1.4-2.13 2.9V21H9V9.5z"/></svg>
+                  </a>
+                  <a href="#" class="share-btn" aria-label="Share on X">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2H21.5l-7.46 8.52L23 22h-6.83l-5.34-6.97L4.7 22H1.44l7.96-9.1L1 2h7l4.83 6.39L18.24 2zm-2.39 18h1.85L7.21 4H5.27l10.58 16z"/></svg>
+                  </a>
+                  <a href="#" class="share-btn" aria-label="Email">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                  </a>
+                </div>
+                <div id="copy-hint" class="mt-2 text-[11px] text-mute font-mono opacity-0 transition-opacity">link copied ✓</div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- RIGHT: BODY -->
+          <!-- DATA: body (rich text / MDX / blocks) -->
+          <div class="lg:col-span-8 lg:col-start-5 article-body" id="article-body">
+
+            <p class="lead">
+              In Q4 2025, every enterprise on our books had an "agentic AI" line item in their 2026 plan. By Q1 2026, most of them quietly downgraded it to "AI assistant." This is what we learned watching, building, and occasionally rescuing those projects — and the patterns we'd actually ship into production today.
+            </p>
+
+            <h2 id="what-agentic-means">What "agentic" came to mean (and why it's slippery)</h2>
+
+            <p>The word agentic stretched to cover at least four different things in 2025:</p>
+
+            <ol>
+              <li><strong>A chatbot that can call one or two tools</strong> (calendar, search, email).</li>
+              <li><strong>A goal-driven loop</strong> — give it an objective, it plans, executes, observes, replans.</li>
+              <li><strong>A multi-agent system</strong> — specialist agents collaborating via a coordinator.</li>
+              <li><strong>A fully autonomous worker</strong> — does its job for a week without a human.</li>
+            </ol>
+
+            <p>
+              Type 1 ships every day. Type 4 doesn't exist anywhere production-grade in 2026, regardless of vendor demos. The interesting category, where most real enterprise value lives, is type 2 — but in a far more constrained shape than the frameworks advertise.
+            </p>
+
+            <h2 id="working-in-production">What's actually working in production</h2>
+
+            <h3 id="pattern-narrow">Pattern 1 — The narrow, deterministic agent</h3>
+
+            <p>Single objective. 3–8 tools. Strict turn budget (usually 5–10). Hard fallback to human after that.</p>
+
+            <p>Examples shipping right now:</p>
+
+            <ul>
+              <li><strong>Sales pipeline triage agents</strong> that read inbound enquiries, enrich from CRM, classify, and draft a reply for human review.</li>
+              <li><strong>Compliance pre-screen agents</strong> that check a contract against 20–30 policies and surface the failures with citations.</li>
+              <li><strong>Internal helpdesk agents</strong> that resolve known-issue tickets end-to-end and escalate the rest.</li>
+            </ul>
+
+            <p>
+              These are unglamorous and they work. The trick is they're not really agents in the philosophical sense — they're a workflow with branching, where the LLM picks the branch.
+            </p>
+
+            <h3 id="pattern-plan-execute">Pattern 2 — Plan-execute-verify</h3>
+
+            <p>
+              The model produces a plan, the plan is reviewed by either a deterministic validator or a human, then a second LLM call executes one step at a time with verification between steps. This trades latency for reliability.
+            </p>
+
+            <p>
+              The trick most teams miss: <strong>the planner and the executor should be different prompts and ideally different models</strong>. A reasoning-strong model plans; a faster model executes. We routinely run Claude or GPT-class for planning and a Haiku-class model for execution, cutting cost by ~60% with no measurable accuracy loss.
+            </p>
+
+            <blockquote class="pull">
+              We have not seen a multi-agent framework outperform a well-designed single-agent loop on any client problem in 2025. None.
+              <cite>— Internal arch review, Q1 2026</cite>
+            </blockquote>
+
+            <h2 id="didnt-ship">What didn't ship (and probably won't, soon)</h2>
+
+            <h3 id="multi-agent-frameworks">Multi-agent frameworks for general problems</h3>
+
+            <p>
+              The CrewAI / AutoGen / LangGraph "swarm of specialists" pattern looks great in demos. In production, the failure modes are brutal:
+            </p>
+
+            <ul>
+              <li><strong>Agents argue.</strong> Two agents disagree on the next step. The coordinator picks one. The other agent is now operating on stale context.</li>
+              <li><strong>Latency stacks.</strong> Each handoff is 1–3 LLM calls. A 5-step plan with 4 agents is 20+ calls. Users wait 30 seconds for an answer.</li>
+              <li><strong>Debugging is impossible.</strong> When something goes wrong six hops in, "look at the logs" means reading 40 pages of model outputs across four agents. No one does it.</li>
+            </ul>
+
+            <div class="callout">
+              <div class="ico">!</div>
+              <div>
+                <strong>The error-compounding maths.</strong>
+                A 95%-reliable step run 50 times has a 7.7% chance of completing without an error. Cumulative drift is real and it's not improved much by chain-of-thought, reflection, or any of the other dressing-up tricks.
+              </div>
+            </div>
+
+            <h3 id="autonomous-employees">Long-running autonomous "employees"</h3>
+
+            <p>
+              The vendor pitch — <em>"Agent X works overnight, you wake up to a finished feature"</em> — runs into a wall called error compounding. The teams shipping "long-running" agents in production are quietly running 5-step loops with human verification at the end. Which is fine. It's just not what was advertised.
+            </p>
+
+            <h2 id="outperform">Two patterns that quietly outperform</h2>
+
+            <h3 id="structured-output-loop">1. The structured-output loop</h3>
+
+            <p>
+              Skip the agent framework. Use a model that supports strict structured output (every major provider does in 2026). Define a JSON schema for "next action." Loop. Validate. Execute. Re-prompt.
+            </p>
+
+            <pre><span class="hl-key">while</span> <span class="hl-key">not</span> done <span class="hl-key">and</span> steps &lt; BUDGET:
+    plan = llm.next_action(context, schema=ActionSchema)
+    result = execute(plan.tool, plan.args)
+    context = update(context, plan, result)
+    steps += <span class="hl-key">1</span></pre>
+
+            <p>
+              That's the entire system. No graph framework. No agent class hierarchy. We've shipped this pattern into 5 production deployments in the last 12 months. It outperforms LangGraph on every metric we care about (latency, cost, debuggability) on small-to-medium agent problems.
+            </p>
+
+            <h3 id="spreadsheet-of-prompts">2. The spreadsheet-of-prompts</h3>
+
+            <p>
+              For repeatable, high-volume use cases — review every contract, classify every ticket, summarise every meeting — you don't need an agent. You need a prompt that's tested against 200 real examples in a CI eval (see <em><a href="llm-evals-in-ci.html">LLM evals in CI</a></em>) and a queue worker. That's it.
+            </p>
+
+            <p>
+              We migrated one client off a "multi-agent" contract review system to a prompt-plus-queue setup. They run 4× the volume on 1/8th the cost.
+            </p>
+
+            <h2 id="2026-plan">What to put in your 2026 plan, honestly</h2>
+
+            <p>If the question on the table is "do we invest in agentic AI in 2026," our advice on most engagements:</p>
+
+            <ol>
+              <li><strong>Pick one workflow</strong> that has measurable business value, predictable inputs, and a human verifier already in the loop.</li>
+              <li><strong>Build the smallest possible structured-output loop</strong> — 3–5 tools, 5-step budget, hard fallback.</li>
+              <li><strong>Wrap it in evals</strong> so you know when it regresses.</li>
+              <li><strong>Ship that.</strong> Then look at what your users actually try to do with it. <em>Then</em> decide if you need a framework.</li>
+            </ol>
+
+            <p>
+              Most teams that started with a framework spent 6 months in plumbing. The teams that started with a single workflow shipped value in 6 weeks and earned the right to expand.
+            </p>
+
+            <p>The agentic future is real. It just looks much more boring than the keynotes.</p>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE FOOTER ============ -->
+      <section class="pb-20 pt-2">
+        <div class="max-w-[1100px] mx-auto px-6 md:px-10">
+
+          <!-- DATA: tags[] -->
+          <div class="reveal">
+            <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute mb-3">Tagged</div>
+            <div class="flex flex-wrap gap-2">
+              <a href="../insights.html?tag=agentic-ai" class="tag">Agentic AI</a>
+              <a href="../insights.html?tag=ai-agents" class="tag">AI Agents</a>
+              <a href="../insights.html?tag=enterprise-ai" class="tag">Enterprise AI</a>
+              <a href="../insights.html?tag=llm" class="tag">LLM</a>
+              <a href="../insights.html?tag=multi-agent" class="tag">Multi-Agent</a>
+              <a href="../insights.html?tag=production" class="tag">Production</a>
+              <a href="../insights.html?tag=architecture" class="tag">Architecture</a>
+            </div>
+          </div>
+
+          <!-- DATA: derived — feedback / engagement -->
+          <div class="reveal mt-12 pt-10 border-t border-ink/10 grid md:grid-cols-2 gap-8 items-center" data-delay="1">
+            <div>
+              <div class="font-display font-semibold text-2xl">Was this useful?</div>
+              <div class="text-mute text-sm mt-1">Goes to Asma directly. We read every reply.</div>
+            </div>
+            <div class="flex flex-wrap gap-3 md:justify-end" data-feedback>
+              <button class="feedback-btn" data-val="yes">Yes, helpful</button>
+              <button class="feedback-btn" data-val="meh">Sort of</button>
+              <button class="feedback-btn" data-val="no">Not really</button>
+              <a href="mailto:asma@graffitecs.com?subject=Re%3A%20Agentic%20AI%20in%20the%20enterprise%3A%20what%20shipped%2C%20what%20didn%27t%2C%20in%202026" class="feedback-btn">Reply by email →</a>
+            </div>
+          </div>
+
+          <!-- DATA: author bio (full) -->
+          <div class="reveal mt-14 pt-10 border-t border-ink/10 grid md:grid-cols-[120px_1fr_auto] gap-6 items-start" data-delay="2">
+            <img src="_authors/asma-pillai.svg" alt="Asma Pillai" class="w-[120px] h-[120px] rounded-full"/>
+            <div>
+              <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute">Written by</div>
+              <div class="mt-1 font-display font-bold text-2xl">Asma Pillai</div>
+              <div class="text-mute text-[14px] mt-1">AI Practice Lead · Graffitecs</div>
+              <p class="mt-3 text-[15px] text-ink/80 leading-relaxed max-w-xl">Asma leads our AI &amp; automation practice, shipping agent and LLM systems into enterprise production. She prefers small, well-evaluated loops over multi-agent demos that look great on stage.</p>
+              <div class="mt-4 flex gap-2 text-[13px]">
+                <a href="../insights.html?author=asma" class="prose-link">All posts →</a>
+                <span class="text-mute">·</span>
+                <a href="../about.html#team" class="prose-link">Bio →</a>
+              </div>
+            </div>
+            <a href="../contact.html" class="hidden md:inline-flex shrink-0 items-center gap-2 bg-ink text-paper rounded-full pl-5 pr-2 py-2 text-[13.5px] font-medium">
+              Work with Asma
+              <span class="w-7 h-7 rounded-full bg-lime text-ink flex items-center justify-center"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 10 L10 2 M10 2 H4 M10 2 V8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- ============ RELATED ARTICLES ============ -->
+    <!-- DATA: related[] — usually pulled by tag overlap or hand-picked -->
+    <section class="py-20 border-t border-ink/10">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="reveal flex items-end justify-between gap-6 mb-12">
+          <div>
+            <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute">Read next</div>
+            <h2 class="mt-3 font-display font-bold text-3xl md:text-4xl tracking-tight">More from the engineering team</h2>
+          </div>
+          <a href="../insights.html" class="hidden md:inline-flex items-center gap-2 text-sm font-semibold border-b-2 border-ink pb-1">All insights →</a>
+        </div>
+        <div class="grid md:grid-cols-3 gap-x-8 gap-y-12">
+          <a href="multi-tenant-postgres.html" class="reveal insight-card group">
+            <div class="overflow-hidden rounded-2xl bg-divider"><div class="aspect-[5/4] overflow-hidden"><img src="multi-tenant-postgres/card.jpg" alt="Multi-tenant Postgres" width="1200" height="960" loading="lazy" decoding="async" class="w-full h-full object-cover"/></div></div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>Engineering</span><span>·</span><span>11 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">Multi-tenant SaaS on Postgres: patterns that survive.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">A play-by-play of a tricky Postgres migration we ran for a fintech client over a 19-day window.</p>
+            <div class="mt-4 text-xs text-mute">Kenji Aoyama · 18 Mar 2026</div>
+          </a>
+          <a href="realtime-coediting-under-500ms.html" class="reveal insight-card group" data-delay="1">
+            <div class="overflow-hidden rounded-2xl bg-divider"><div class="aspect-[5/4] overflow-hidden"><img src="realtime-coediting-under-500ms/card.jpg" alt="Real-time coediting" width="1200" height="960" loading="lazy" decoding="async" class="w-full h-full object-cover"/></div></div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>Engineering</span><span>·</span><span>10 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">Real-time co-editing under 500ms.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">A one-page SLO template we attach to every contract. Three numbers, no jargon.</p>
+            <div class="mt-4 text-xs text-mute">Devansh Rao · 24 Jan 2026</div>
+          </a>
+          <a href="llm-evals-in-ci.html" class="reveal insight-card group" data-delay="2">
+            <div class="overflow-hidden rounded-2xl bg-divider"><div class="aspect-[5/4] overflow-hidden"><img src="llm-evals-in-ci/card.jpg" alt="LLM evals in CI" width="1200" height="960" loading="lazy" decoding="async" class="w-full h-full object-cover"/></div></div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>AI</span><span>·</span><span>9 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">Evals or it didn't happen.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">How we run regression evals for LLM features in CI, and why it matters more than the model you pick.</p>
+            <div class="mt-4 text-xs text-mute">Tarek Saade · 06 Feb 2026</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEWSLETTER CTA ============ -->
+    <section class="py-20 md:py-28 band">
+      <div class="max-w-[1100px] mx-auto px-6 md:px-10 reveal grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7">
+          <div class="font-mono text-[11px] tracking-[0.22em] uppercase text-paper/55">Field Notes · monthly</div>
+          <h2 class="mt-4 font-display font-bold text-4xl md:text-5xl tracking-tight leading-[0.95]">Get the long-reads in your inbox.</h2>
+          <p class="mt-5 text-paper/70 max-w-lg">Once a month, the new essays plus a few links worth reading. We don't sell or bundle. <a href="../field-notes.html" class="underline decoration-lime decoration-2 underline-offset-4">See past issues →</a></p>
+        </div>
+        <div class="lg:col-span-5">
+          <form id="art-newsletter" class="max-w-md" novalidate>
+            <div class="flex items-center gap-2 border-b-2 border-paper pb-2">
+              <input required name="email" type="email" placeholder="you@company.com" class="flex-1 bg-transparent outline-none placeholder:text-paper/40 text-paper text-[15px] py-1"/>
+              <button type="submit" class="inline-flex items-center gap-2 text-sm font-semibold text-paper">Subscribe
+                <span class="inline-block w-8 h-8 rounded-full bg-lime text-ink flex items-center justify-center">
+                  <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6 H10 M6 2 L10 6 L6 10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+            </div>
+            <div id="art-newsletter-status" class="mt-2 text-xs text-paper/55">Unsub in one click. Never a sales email.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-mount" data-root="../.." data-pages=".." data-disc="../../disciplines"></div>
+  <script src="../_header.js"></script>
+  <script src="../_footer.js"></script>
+  <script src="../_partials.js"></script>
+
+  <script>
+    // Reading progress bar
+    (function () {
+      const bar = document.getElementById('progress');
+      const body = document.getElementById('article-body');
+      if (!bar || !body) return;
+      const update = () => {
+        const r = body.getBoundingClientRect();
+        const total = r.height - window.innerHeight + r.top + window.scrollY;
+        const start = r.top + window.scrollY - 80;
+        const p = Math.max(0, Math.min(1, (window.scrollY - start) / Math.max(1, total - start)));
+        bar.style.width = (p * 100).toFixed(2) + '%';
+      };
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+    })();
+
+    // TOC active section
+    (function () {
+      const links = document.querySelectorAll('#toc .toc-link');
+      if (!links.length) return;
+      const map = new Map();
+      links.forEach(l => {
+        const id = l.getAttribute('href').slice(1);
+        const target = document.getElementById(id);
+        if (target) map.set(target, l);
+      });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          const link = map.get(e.target);
+          if (!link) return;
+          if (e.isIntersecting) {
+            links.forEach(l => l.classList.remove('is-active'));
+            link.classList.add('is-active');
+          }
+        });
+      }, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
+      map.forEach((_, target) => io.observe(target));
+    })();
+
+    // Copy link
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(location.href); } catch(_) {}
+        const hint = document.getElementById('copy-hint');
+        if (hint) { hint.style.opacity = '1'; setTimeout(() => hint.style.opacity = '0', 1800); }
+      });
+    });
+
+    // Feedback buttons
+    document.querySelectorAll('[data-feedback]').forEach(group => {
+      group.querySelectorAll('button.feedback-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          group.querySelectorAll('button.feedback-btn').forEach(x => x.classList.remove('is-on'));
+          b.classList.add('is-on');
+          b.textContent = b.dataset.val === 'yes' ? 'Thanks ✓' : b.dataset.val === 'meh' ? 'Noted ✓' : 'Got it ✓';
+        });
+      });
+    });
+
+    /* ============ ARTICLE BAND NEWSLETTER → FormSubmit ============ */
+    (function () {
+      const f = document.getElementById('art-newsletter');
+      const status = document.getElementById('art-newsletter-status');
+      if (!f || !status) return;
+      const defaultText = 'Unsub in one click. Never a sales email.';
+      const defaultClass = 'mt-2 text-xs text-paper/55';
+      f.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = f.elements.email.value.trim();
+        if (!email) return;
+        const btn = f.querySelector('button[type="submit"]');
+        status.textContent = 'Subscribing…';
+        status.className = defaultClass;
+        btn.disabled = true;
+        try {
+          const fd = new FormData();
+          fd.append('email', email);
+          fd.append('_subject', 'New Field Notes subscriber');
+          fd.append('_template', 'table');
+          fd.append('_captcha', 'false');
+          fd.append('_source', 'Newsletter band — article page');
+          await fetch('https://formsubmit.co/ajax/hassan@graffitecs.com', {
+            method: 'POST', mode: 'no-cors', body: fd
+          });
+          f.reset();
+          status.textContent = 'Thanks — you’re on the list.';
+          status.className = 'mt-2 text-xs font-medium text-lime';
+          setTimeout(() => { status.textContent = defaultText; status.className = defaultClass; }, 6000);
+        } catch (err) {
+          console.error('Newsletter submit failed:', err);
+          status.textContent = 'Couldn’t subscribe — try again or email hassan@graffitecs.com.';
+          status.className = 'mt-2 text-xs text-red-300';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

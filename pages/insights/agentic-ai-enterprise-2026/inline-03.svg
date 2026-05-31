@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0E0E10" stroke-opacity="0.05"></path></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#F5F3EE"></rect>
+  <rect width="1600" height="900" fill="url(#g)"></rect>
+  <g stroke="#0E0E10" stroke-opacity="0.3" stroke-width="1.5" fill="none">
+    <path d="M 28 46 L 28 28 L 46 28"></path><path d="M 1572 46 L 1572 28 L 1554 28"></path>
+    <path d="M 28 854 L 28 872 L 46 872"></path><path d="M 1572 854 L 1572 872 L 1554 872"></path>
+  </g>
+  <text x="46" y="50" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" font-weight="500" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">INLINE · Multi-agent failure modes</text>
+  <text x="800" y="140" text-anchor="middle" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="34" font-weight="700" fill="#0E0E10">Why most multi-agent demos don&#39;t survive prod</text>
+  <text x="800" y="180" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="13" letter-spacing="0.18em" fill="#0E0E10" fill-opacity="0.55">SIX FAILURE MODES TRACED ACROSS 320 PRODUCTION RUNS</text>
+  <rect x="80" y="240" width="460" height="260" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+      <text x="110" y="290" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="48" font-weight="700" fill="#0E0E10">47%</text>
+      <text x="110" y="315" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="10" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">OF 320 BUILDS TRACED</text>
+      <line x1="110" y1="335" x2="510" y2="335" stroke="#0E0E10" stroke-opacity="0.18"></line>
+      <text x="110" y="375" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Coordinator deadlock</text>
+      <rect x="580" y="240" width="460" height="260" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+      <text x="610" y="290" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="48" font-weight="700" fill="#0E0E10">31%</text>
+      <text x="610" y="315" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="10" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">BEFORE STEP-BUDGET LANDED</text>
+      <line x1="610" y1="335" x2="1010" y2="335" stroke="#0E0E10" stroke-opacity="0.18"></line>
+      <text x="610" y="375" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Cost runaway</text>
+      <rect x="1080" y="240" width="460" height="260" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+      <text x="1110" y="290" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="48" font-weight="700" fill="#0E0E10">38%</text>
+      <text x="1110" y="315" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="10" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">IN MULTI-HOP TASKS</text>
+      <line x1="1110" y1="335" x2="1510" y2="335" stroke="#0E0E10" stroke-opacity="0.18"></line>
+      <text x="1110" y="375" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Truth drift</text>
+      <rect x="80" y="530" width="460" height="260" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+      <text x="110" y="580" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="48" font-weight="700" fill="#0E0E10">22%</text>
+      <text x="110" y="605" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="10" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">LEAKED TO PROD UNCAUGHT</text>
+      <line x1="110" y1="625" x2="510" y2="625" stroke="#0E0E10" stroke-opacity="0.18"></line>
+      <text x="110" y="665" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Silent partial failure</text>
+      <rect x="580" y="530" width="460" height="260" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+      <text x="610" y="580" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="48" font-weight="700" fill="#0E0E10">53%</text>
+      <text x="610" y="605" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="10" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">IN ROOT-CAUSE TASKS</text>
+      <line x1="610" y1="625" x2="1010" y2="625" stroke="#0E0E10" stroke-opacity="0.18"></line>
+      <text x="610" y="665" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Context fragmentation</text>
+      <rect x="1080" y="530" width="460" height="260" rx="14" fill="#fff" stroke="#0E0E10" stroke-opacity="0.85" stroke-width="1.5"></rect>
+      <text x="1110" y="580" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="48" font-weight="700" fill="#0E0E10">29%</text>
+      <text x="1110" y="605" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="10" letter-spacing="0.16em" fill="#0E0E10" fill-opacity="0.55">AT P95 LATENCY</text>
+      <line x1="1110" y1="625" x2="1510" y2="625" stroke="#0E0E10" stroke-opacity="0.18"></line>
+      <text x="1110" y="665" font-family="&#39;Space Grotesk&#39;,sans-serif" font-size="22" font-weight="700" fill="#0E0E10">Timeout cascade</text>
+      
+  <text x="800" y="850" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-size="12" fill="#0E0E10" fill-opacity="0.55">single-agent + plan-then-execute + step budget = boring · debuggable · ships</text></svg>

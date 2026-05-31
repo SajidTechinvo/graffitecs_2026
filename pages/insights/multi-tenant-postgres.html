@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GBQH12X4MY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-GBQH12X4MY');
+    </script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+<title>Multi-tenant SaaS on Postgres: the patterns that survive production — Graffitecs</title>
+
+<!--
+     SAMPLE ARTICLE DETAIL PAGE.
+     Every "DATA:" comment below marks a field you'd need on the
+     article record in your CMS / database.
+-->
+
+<!-- DATA: meta.title -->
+<!-- DATA: meta.description -->
+<meta name="description" content="Three multi-tenancy strategies, eight years of production. When schema-per-tenant wins, when row-level-security is the call, and the migration mistakes you don't want." />
+<meta name="keywords" content="multi-tenant Postgres, multi-tenant SaaS, schema-per-tenant, row level security, RLS, SaaS architecture, Postgres patterns, database design" />
+<meta name="author" content="Graffitecs" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Graffitecs" />
+<meta property="og:title" content="Multi-tenant SaaS on Postgres: the patterns that survive production" />
+<meta property="og:description" content="Three strategies, eight years of production. The patterns that hold up — and the migration mistakes that don't." />
+<link rel="canonical" href="https://graffitecs.com/pages/insights/multi-tenant-postgres.html" />
+<meta property="og:url" content="https://graffitecs.com/pages/insights/multi-tenant-postgres.html" />
+<meta property="og:image" content="https://graffitecs.com/pages/insights/multi-tenant-postgres/hero.jpg" />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-03-15T08:00:00+04:00" />
+<meta property="article:modified_time" content="2026-03-15T08:00:00+04:00" />
+<meta property="article:author" content="Kenji Aoyama" />
+<meta property="article:section" content="Engineering" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Multi-tenant SaaS on Postgres: the patterns that survive production" />
+<meta name="twitter:description" content="Three strategies, eight years of production. The patterns that hold up — and the migration mistakes that don't." />
+<meta name="twitter:image" content="https://graffitecs.com/pages/insights/multi-tenant-postgres/hero.jpg" />
+
+
+<!-- JSON-LD Article schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://graffitecs.com/pages/insights/multi-tenant-postgres.html"
+  },
+  "headline": "Multi-tenant SaaS on Postgres: the patterns that survive production",
+  "description": "Three strategies, eight years of production. The patterns that hold up — and the migration mistakes that don't.",
+  "image": [
+    "https://graffitecs.com/pages/insights/multi-tenant-postgres/hero.jpg",
+    "https://graffitecs.com/pages/insights/multi-tenant-postgres/card.jpg"
+  ],
+  "datePublished": "2026-03-15T08:00:00+04:00",
+  "dateModified": "2026-03-15T08:00:00+04:00",
+  "author": {
+    "@type": "Person",
+    "name": "Kenji Aoyama",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Graffitecs"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Graffitecs",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://graffitecs.com/favicon.svg"
+    }
+  },
+  "articleSection": "Engineering",
+  "keywords": "multi-tenant SaaS, Postgres, schema-per-tenant, row-level security, database architecture",
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Graffitecs", "item": "https://graffitecs.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Insights", "item": "https://graffitecs.com/pages/insights.html" },
+    { "@type": "ListItem", "position": 3, "name": "Multi-tenant Postgres", "item": "https://graffitecs.com/pages/insights/multi-tenant-postgres.html" }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { lime: { DEFAULT: '#A8D94A' }, ink: '#0E0E10', card: '#1A1A1D', mute: '#6B6B70', divider: '#E8E6E0', paper: '#F5F3EE' },
+    fontFamily: { display: ['"Space Grotesk"','system-ui','sans-serif'], body: ['Inter','system-ui','sans-serif'], script: ['Caveat','cursive'], mono: ['"JetBrains Mono"','ui-monospace','monospace'], serif: ['"Source Serif 4"','Georgia','serif'] },
+  }}};
+</script>
+<link rel="stylesheet" href="../../src/styles.css" />
+<link rel="stylesheet" href="../_shared.css" />
+
+<style>
+  /* ============ ARTICLE-SPECIFIC TYPOGRAPHY ============ */
+  .article-body { font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; line-height: 1.72; color: rgba(14,14,16,.86); }
+  .article-body > p { margin: 0 0 1.4em; }
+  .article-body > p.lead { font-size: 24px; line-height: 1.55; color:#0E0E10; font-weight: 400; margin-bottom: 1.6em; }
+  .article-body > p.lead::first-letter { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 4.4em; float: left; line-height: .9; padding: 8px 14px 0 0; color:#0E0E10; }
+  .article-body h2 { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; color:#0E0E10; margin: 2.4em 0 .7em; scroll-margin-top: 100px; }
+  .article-body h3 { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 21px; line-height: 1.25; color:#0E0E10; margin: 2em 0 .5em; }
+  .article-body a { border-bottom: 2px solid #A8D94A; transition: background-color .2s, color .2s; }
+  .article-body a:hover { background:#A8D94A; color:#0E0E10; }
+  .article-body strong { color:#0E0E10; font-weight:600; }
+  .article-body em { font-style: italic; }
+  .article-body ul, .article-body ol { margin: 0 0 1.4em 1.3em; }
+  .article-body ul li { list-style: disc; margin-bottom: .5em; }
+  .article-body ol li { list-style: decimal; margin-bottom: .55em; padding-left: .25em; }
+  .article-body blockquote.pull {
+    margin: 2em 0; padding: 0 0 0 1.5rem; border-left: 4px solid #A8D94A;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 28px; line-height: 1.25; color:#0E0E10; letter-spacing: -0.01em;
+  }
+  .article-body blockquote.pull cite { display:block; margin-top: .8em; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(14,14,16,.55); font-style: normal; }
+  .article-body figure { margin: 2.2em 0; }
+  .article-body figure figcaption { margin-top: .9em; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: rgba(14,14,16,.55); letter-spacing: .03em; }
+  .article-body pre { background:#0E0E10; color:#F5F3EE; padding: 1.4rem 1.5rem; border-radius: 14px; font-family:'JetBrains Mono', monospace; font-size: 13.5px; line-height: 1.55; overflow-x:auto; margin: 1.8em 0; }
+  .article-body pre .hl-com { color: #6B6B70; }
+  .article-body pre .hl-key { color: #A8D94A; }
+  .article-body pre .hl-str { color: #E8E6E0; }
+  .article-body code:not(pre code) { background: rgba(14,14,16,.06); padding: 1px 6px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: .82em; color:#0E0E10; }
+  .article-body .callout {
+    display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start;
+    background: #fff; border: 1px solid rgba(14,14,16,.08); border-radius: 16px;
+    padding: 1.25rem 1.4rem; margin: 2em 0;
+    font-family: 'Inter', sans-serif; font-size: 15.5px; color: rgba(14,14,16,.78); line-height: 1.6;
+  }
+  .article-body .callout .ico { width: 28px; height: 28px; border-radius: 999px; background:#A8D94A; color:#0E0E10; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk'; font-weight:700; font-size:13px; }
+  .article-body .callout strong { display:block; margin-bottom: .25em; }
+  .article-body table { width:100%; border-collapse: collapse; font-family: 'Inter', sans-serif; font-size: 14px; margin: 1.8em 0; }
+  .article-body table thead th { text-align:left; font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color: rgba(14,14,16,.55); padding: 10px 12px; border-bottom: 1px solid rgba(14,14,16,.18); }
+  .article-body table tbody td { padding: 14px 12px; border-bottom: 1px solid rgba(14,14,16,.08); color:#0E0E10; vertical-align: top; }
+  .article-body table tbody tr:hover { background: rgba(168,217,74,.08); }
+  .article-body table .num { font-family:'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+  /* footnotes */
+  .fn-ref { font-family:'JetBrains Mono', monospace; font-size: .7em; vertical-align: super; padding: 0 2px; color:#0E0E10; border:0; }
+  .fn-ref:hover { background: #A8D94A; }
+
+  /* progress bar */
+  .progress-bar { position: fixed; top:0; left:0; height: 3px; background: #A8D94A; width: 0%; z-index: 60; transition: width .08s linear; }
+
+  /* sticky TOC */
+  .toc-link { display:block; padding: 6px 0 6px 14px; border-left: 2px solid rgba(14,14,16,.1); font-size: 13px; color: rgba(14,14,16,.55); transition: color .2s, border-color .2s; line-height: 1.45; }
+  .toc-link:hover { color:#0E0E10; }
+  .toc-link.is-active { color:#0E0E10; border-left-color:#0E0E10; font-weight: 500; }
+  .toc-link.lvl-3 { padding-left: 26px; font-size: 12.5px; }
+
+  /* author avatar */
+  .avatar { background-color:#E8E6E0; background-image: repeating-linear-gradient(135deg, transparent 0 8px, rgba(14,14,16,0.06) 8px 16px); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk'; font-weight:700; color: rgba(14,14,16,.55); }
+
+  /* share buttons */
+  .share-btn { width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(14,14,16,.15); display:inline-flex; align-items:center; justify-content:center; transition: background .2s, border-color .2s, color .2s; }
+  .share-btn:hover { background:#0E0E10; color:#F5F3EE; border-color:#0E0E10; }
+
+  /* feedback bar */
+  .feedback-btn { padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(14,14,16,.18); font-size: 14px; font-weight: 500; transition: background .2s, color .2s, border-color .2s; }
+  .feedback-btn:hover { background:#0E0E10; color:#F5F3EE; border-color:#0E0E10; }
+  .feedback-btn.is-on { background:#A8D94A; border-color:#A8D94A; color:#0E0E10; }
+
+  /* tag chip */
+  .tag { display:inline-flex; align-items:center; padding: 6px 12px; border-radius: 999px; background: rgba(14,14,16,.06); font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color: rgba(14,14,16,.7); transition: background .2s, color .2s; }
+  .tag:hover { background:#0E0E10; color:#F5F3EE; }
+
+  @media (max-width: 1023px) {
+    .article-body { font-size: 17.5px; }
+    .article-body > p.lead { font-size: 21px; }
+    .article-body > p.lead::first-letter { font-size: 3.6em; }
+    .article-body h2 { font-size: 26px; }
+  }
+</style>
+</head>
+<body class="paper">
+  <!-- DATA: derived — scroll progress -->
+  <div id="progress" class="progress-bar"></div>
+
+  <div id="cursor" class="cursor-dot" aria-hidden="true"></div>
+  <div id="header-mount" data-active="insights" data-root="../.." data-pages=".."></div>
+
+  <main>
+
+    <!-- ============ ARTICLE HEADER ============ -->
+    <article>
+
+      <!-- DATA: breadcrumb derived from category + title -->
+      <section class="pt-32 md:pt-40 pb-10">
+        <div class="max-w-[1100px] mx-auto px-6 md:px-10">
+          <div class="reveal crumb flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-mute font-medium">
+            <a href="../../index.html">Graffitecs</a><span>/</span>
+            <a href="../insights.html">Insights</a><span>/</span>
+            <a href="../insights.html?cat=engineering">Engineering</a><span>/</span>
+            <span class="text-ink">Multi-tenant Postgres</span>
+          </div>
+
+          <!-- DATA: category, read_time_minutes, published_at, updated_at -->
+          <div class="reveal mt-10 flex flex-wrap items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute" data-delay="1">
+            <span class="text-lime font-semibold">Engineering</span>
+            <span>·</span>
+            <span>11 min read</span>
+            <span>·</span>
+            <time datetime="2026-03-15">Published 15 Mar 2026</time>
+          </div>
+
+          <!-- DATA: title -->
+          <h1 class="reveal mt-6 font-display font-bold text-[clamp(2.2rem,5.6vw,4.8rem)] leading-[1] tracking-tight" data-delay="2">
+            Multi-tenant SaaS on Postgres: <span class="font-script text-[0.95em] text-ink/85">the patterns</span> that survive production.
+          </h1>
+
+          <!-- DATA: standfirst / dek -->
+          <p class="reveal mt-7 max-w-3xl font-display font-medium text-xl md:text-2xl text-ink/75 leading-[1.4]" data-delay="3">
+            Three multi-tenancy strategies, eight years of production, one set of patterns that hold up. When schema-per-tenant wins, when row-level-security is the right call, and the migration mistakes you really, really don't want to make at 110M rows.
+          </p>
+
+          <!-- DATA: authors[], reviewers[] -->
+          <div class="reveal mt-10 flex flex-wrap items-center gap-6" data-delay="4">
+            <div class="flex items-center gap-3">
+              <img src="_authors/kenji-aoyama.svg" alt="Kenji Aoyama" class="w-12 h-12 rounded-full"/>
+              <div class="text-sm leading-tight">
+                <div class="font-semibold">Kenji Aoyama</div>
+                <div class="text-mute text-[12.5px]">Staff Database Engineer · <a href="../about.html#team" class="prose-link">bio →</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HERO IMAGE ============ -->
+      <!-- DATA: cover_image, cover_caption, cover_credit -->
+      <section class="pb-12">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+          <figure class="reveal">
+            <div class="aspect-[16/9] rounded-3xl overflow-hidden bg-divider"><img src="multi-tenant-postgres/hero.jpg" alt="Cover" width="1920" height="1080" fetchpriority="high" decoding="async" class="w-full h-full object-cover"/></div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ BODY + STICKY TOC ============ -->
+      <section class="pb-20">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-10 grid lg:grid-cols-12 gap-12">
+
+          <!-- LEFT: TOC -->
+          <aside class="hidden lg:block lg:col-span-3">
+            <div class="sticky top-28">
+              <!-- DATA: derived from H2/H3 in body -->
+              <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute mb-4">Contents</div>
+              <nav id="toc" class="space-y-0.5">
+                <a href="#three-patterns" class="toc-link lvl-2">01 — The three patterns</a>
+                <a href="#pattern-a" class="toc-link lvl-3">— Pattern A: Shared tables, tenant_id</a>
+                <a href="#pattern-b" class="toc-link lvl-3">— Pattern B: Schema-per-tenant</a>
+                <a href="#pattern-c" class="toc-link lvl-3">— Pattern C: Database-per-tenant</a>
+                <a href="#pattern-that-wins" class="toc-link lvl-2">02 — The pattern that quietly wins</a>
+                <a href="#patterns-within-a" class="toc-link lvl-2">03 — Patterns within Pattern A</a>
+                <a href="#migration-story" class="toc-link lvl-2">04 — The migration story</a>
+                <a href="#how-to-choose" class="toc-link lvl-2">05 — How to choose, today</a>
+              </nav>
+
+              <!-- DATA: project_refs[] — internal cross-link to case studies cited -->
+              <div class="mt-10 pt-6 border-t border-ink/10">
+                <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute mb-3">Cited projects</div>
+                <ul class="space-y-2 text-[13px]">
+                  <li><a href="../case-studies.html#vero" class="prose-link">Vero · 5,000+ tenants</a></li>
+                </ul>
+              </div>
+
+              <!-- DATA: derived — share counters / actions -->
+              <div class="mt-10 pt-6 border-t border-ink/10">
+                <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute mb-3">Share</div>
+                <div class="flex items-center gap-2">
+                  <button class="share-btn" aria-label="Copy link" data-copy>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07L11 5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07L13 19"/></svg>
+                  </button>
+                  <a href="#" class="share-btn" aria-label="Share on LinkedIn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6 0h3.8v1.6h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.4c0-1.3-.03-3-1.85-3-1.85 0-2.13 1.4-2.13 2.9V21H9V9.5z"/></svg>
+                  </a>
+                  <a href="#" class="share-btn" aria-label="Share on X">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2H21.5l-7.46 8.52L23 22h-6.83l-5.34-6.97L4.7 22H1.44l7.96-9.1L1 2h7l4.83 6.39L18.24 2zm-2.39 18h1.85L7.21 4H5.27l10.58 16z"/></svg>
+                  </a>
+                  <a href="#" class="share-btn" aria-label="Email">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                  </a>
+                </div>
+                <div id="copy-hint" class="mt-2 text-[11px] text-mute font-mono opacity-0 transition-opacity">link copied ✓</div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- RIGHT: BODY -->
+          <!-- DATA: body (rich text / MDX / blocks) -->
+          <div class="lg:col-span-8 lg:col-start-5 article-body" id="article-body">
+
+            <p class="lead">
+              The "should we use Postgres for multi-tenant SaaS" question was settled years ago — yes, for almost any team that doesn't have specifically-pathological data needs. The real question is <em>how</em>. There are three workable patterns, and most of the architectural pain in scaling SaaS comes from picking the wrong one early or migrating between them late.
+            </p>
+
+            <p>
+              This is a field-tested guide based on building Vero (5,000+ tenant orgs) and several other multi-tenant SaaS platforms, plus a Postgres migration of 110M rows we wrote about separately.
+            </p>
+
+            <h2 id="three-patterns">The three patterns</h2>
+
+            <h3 id="pattern-a">Pattern A — Shared tables, tenant_id column</h3>
+
+            <p>One database. One schema. Every business table has a <code>tenant_id</code> column, and every query filters on it.</p>
+
+            <p><strong>Pros:</strong> Simplest to reason about. Cheapest to host. Migrations are atomic across the whole product.</p>
+
+            <p><strong>Cons:</strong> A single missed <code>WHERE tenant_id = ?</code> is a data leak. Performance tuning is global — one heavy tenant can hurt everyone. Bulk operations on a single tenant (export, delete) require careful index design.</p>
+
+            <p><strong>Use when:</strong> You have &lt;10,000 tenants, similar usage profiles, and you can enforce tenant filtering at the application or RLS layer.</p>
+
+            <h3 id="pattern-b">Pattern B — Schema-per-tenant</h3>
+
+            <p>One database. One schema <em>per tenant</em>. Same tables, different schemas.</p>
+
+            <p><strong>Pros:</strong> Strong isolation. Per-tenant backups and migrations are trivial. Postgres role-based access maps cleanly to schemas.</p>
+
+            <p><strong>Cons:</strong> Migrations now have to run across N schemas. Postgres metadata grows linearly with tenants — at some point this hurts. Cross-tenant queries (analytics, billing) are harder.</p>
+
+            <p><strong>Use when:</strong> You have 10–1,000 tenants, regulated workloads, or compliance constraints that require provable isolation.</p>
+
+            <h3 id="pattern-c">Pattern C — Database-per-tenant</h3>
+
+            <p>A separate database (or even a separate Postgres instance) per tenant.</p>
+
+            <p><strong>Pros:</strong> Maximum isolation. Per-tenant scaling. Per-tenant data residency (which is a big deal in the GCC and EU).</p>
+
+            <p><strong>Cons:</strong> Operational complexity. Connection pooling becomes a serious problem. Migrations are a fleet operation.</p>
+
+            <p><strong>Use when:</strong> Enterprise tier with data residency requirements, or one tenant's load could swamp the others.</p>
+
+            <h2 id="pattern-that-wins">The pattern that quietly wins for most products</h2>
+
+            <p>Pattern A with <strong>Postgres Row-Level Security (RLS)</strong> as the safety net.</p>
+
+            <blockquote class="pull">
+              The first index you build that doesn't lead with tenant_id will haunt you.
+              <cite>— Internal Vero architecture review, 2024</cite>
+            </blockquote>
+
+            <p>Why we keep returning to it:</p>
+
+            <ol>
+              <li><strong>Single-table queries scale further than people assume.</strong> Postgres handles billion-row tables fine with the right partitioning and indexing. We've yet to hit a multi-tenant ceiling that wasn't really a missing index.</li>
+              <li><strong>RLS catches the bug your code didn't.</strong> A <code>tenant_id</code> filter you forgot in the WHERE clause is a data leak. RLS blocks it at the database. Belt + suspenders.</li>
+              <li><strong>Migrations are atomic.</strong> Fleet migrations across schema-per-tenant are a special kind of pain. Pattern A skips it entirely.</li>
+              <li><strong>Per-tenant exports and deletes</strong> are a SQL filter, not an operational dance.</li>
+            </ol>
+
+            <p>The tax: you have to be disciplined about the <code>tenant_id</code> column on every table, every index, every foreign key. The first index you build that doesn't lead with <code>tenant_id</code> will haunt you.</p>
+
+            <div class="callout">
+              <div class="ico">!</div>
+              <div>
+                <strong>RLS is not free.</strong>
+                Row-Level Security adds a planner overhead and forces you to think carefully about role-based connections. It's worth every cycle when it stops the data leak you didn't know you'd shipped — but you have to test it, not just enable it.
+              </div>
+            </div>
+
+            <p>A minimal RLS setup looks something like this:</p>
+
+            <pre><span class="hl-com">-- Enable RLS and pin the policy to the session tenant_id</span>
+<span class="hl-key">ALTER TABLE</span> invoices <span class="hl-key">ENABLE ROW LEVEL SECURITY</span>;
+
+<span class="hl-key">CREATE POLICY</span> tenant_isolation <span class="hl-key">ON</span> invoices
+    <span class="hl-key">USING</span> (tenant_id = current_setting(<span class="hl-str">'app.tenant_id'</span>)::uuid);
+
+<span class="hl-com">-- At transaction start, app sets the tenant on the connection</span>
+<span class="hl-key">SET LOCAL</span> app.tenant_id = <span class="hl-str">'8a7c…'</span>;</pre>
+
+            <h2 id="patterns-within-a">Patterns within Pattern A that pay off</h2>
+
+            <p>Once you've committed to shared-table multi-tenancy, six things consistently pay back the time spent:</p>
+
+            <h3 id="composite-indexes">1. Composite indexes leading with tenant_id</h3>
+
+            <p>Every query is filtered on <code>tenant_id</code>. Every multi-column index should start with it. We've taken queries from 4 seconds to 8 milliseconds by reordering a single index.</p>
+
+            <pre><span class="hl-com">-- Wrong: tenant_id buried in the middle</span>
+<span class="hl-key">CREATE INDEX</span> ON invoices (status, created_at, tenant_id);
+
+<span class="hl-com">-- Right: tenant_id leads</span>
+<span class="hl-key">CREATE INDEX</span> ON invoices (tenant_id, status, created_at);</pre>
+
+            <h3 id="set-local-pooling">2. Per-tenant connection pooling via SET LOCAL</h3>
+
+            <p>Use <code>SET LOCAL app.tenant_id = ?</code> at transaction start. Your RLS policies read it. Your application can't accidentally leak across tenants. PgBouncer in transaction-pool mode plays nicely with this.</p>
+
+            <h3 id="partitioning">3. Partitioning the heavy tables by tenant_id</h3>
+
+            <p>Past a certain point, the noisy-neighbour problem is real. Hash-partitioning the largest tables by <code>tenant_id</code> (8–32 partitions) gives you per-tenant query plans without the operational pain of full schema-per-tenant.</p>
+
+            <pre><span class="hl-key">CREATE TABLE</span> events (
+    id          uuid <span class="hl-key">PRIMARY KEY</span>,
+    tenant_id   uuid <span class="hl-key">NOT NULL</span>,
+    payload     jsonb,
+    created_at  timestamptz <span class="hl-key">DEFAULT</span> now()
+) <span class="hl-key">PARTITION BY HASH</span> (tenant_id);
+
+<span class="hl-com">-- 16 partitions, created once</span>
+<span class="hl-key">CREATE TABLE</span> events_p00 <span class="hl-key">PARTITION OF</span> events
+    <span class="hl-key">FOR VALUES WITH</span> (modulus 16, remainder 0);
+<span class="hl-com">-- … repeat for p01 … p15</span></pre>
+
+            <h3 id="rate-limits">4. Per-tenant rate limits at the application layer</h3>
+
+            <p>A single bad tenant can monopolise your DB. Token-bucket per <code>tenant_id</code> at the app gateway is the cheapest insurance you'll ever buy.</p>
+
+            <h3 id="soft-delete">5. Soft delete at the row level, hard delete in batches</h3>
+
+            <p>A tenant cancellation should not lock your DB while it deletes 40M rows. Mark deleted, batch-purge later, off-hours.</p>
+
+            <h3 id="materialised-analytics">6. Materialised analytics tables</h3>
+
+            <p>Real-time analytics across all tenants on the live OLTP tables will eventually hurt you. Build a nightly (or hourly) materialised view per tenant or per cohort, and serve dashboards from there.</p>
+
+            <h2 id="migration-story">The migration story (that you really don't want)</h2>
+
+            <p>The most expensive thing we've watched teams do is migrate from Pattern A to Pattern B (or vice versa) at scale. We did it once for a fintech client moving 110M rows across 200+ tenants, over a 19-day window with zero downtime. The takeaways:</p>
+
+            <ol>
+              <li><strong>You will be doing it online.</strong> No customer accepts a maintenance window past a few minutes anymore.</li>
+              <li><strong>Triple-write before you switch reads.</strong> Old store, new store, validation table. Compare for at least a week before flipping any read traffic.</li>
+              <li><strong>Plan rollback before you plan rollforward.</strong> The first customer-facing bug after the cutover is when rollback matters. Have it scripted, tested, and one-command.</li>
+              <li><strong>Use logical replication, not pg_dump.</strong> pg_dump on a hot table at scale is a non-starter.</li>
+              <li><strong>Backfill in shards, not in one big transaction.</strong> A single 100M-row transaction will hurt you in ways you don't expect.</li>
+              <li><strong>Compare row counts daily.</strong> Drift is real. Catch it before customers do.</li>
+            </ol>
+
+            <p>The full play-by-play of that migration is its own piece — what we'd say here is: <strong>pick the right pattern early, because the migration cost grows superlinearly with your row count</strong>.</p>
+
+            <h2 id="how-to-choose">How to choose, today, on a green field</h2>
+
+            <p>A flowchart that's served us well:</p>
+
+            <ul>
+              <li><strong>Are you building a regulated, data-residency-sensitive product (healthcare, finance, public sector)?</strong> → Pattern C, accept the operational cost.</li>
+              <li><strong>Will you have &lt;100 tenants but each is a serious enterprise contract?</strong> → Pattern B.</li>
+              <li><strong>Anything else?</strong> → Pattern A with RLS, partitioning the heavy tables, and discipline on indexes.</li>
+            </ul>
+
+            <p>Most products belong in the third bucket. Most products don't ship there because Pattern A "feels too simple to be right." It is right. Lean into it. The patterns that survive production are usually the boring ones.</p>
+
+            <p>We've written about that mindset more broadly elsewhere — boring stack, predictable surfaces, fewer pages on call. There's a reason we still ship Postgres in 2026.</p>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE FOOTER ============ -->
+      <section class="pb-20 pt-2">
+        <div class="max-w-[1100px] mx-auto px-6 md:px-10">
+
+          <!-- DATA: tags[] -->
+          <div class="reveal">
+            <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute mb-3">Tagged</div>
+            <div class="flex flex-wrap gap-2">
+              <a href="../insights.html?tag=postgres" class="tag">Postgres</a>
+              <a href="../insights.html?tag=multi-tenant" class="tag">Multi-tenant</a>
+              <a href="../insights.html?tag=saas" class="tag">SaaS</a>
+              <a href="../insights.html?tag=rls" class="tag">RLS</a>
+              <a href="../insights.html?tag=schema" class="tag">Schema design</a>
+              <a href="../insights.html?tag=partitioning" class="tag">Partitioning</a>
+              <a href="../insights.html?tag=migration" class="tag">Migration</a>
+              <a href="../insights.html?tag=architecture" class="tag">Architecture</a>
+            </div>
+          </div>
+
+          <!-- DATA: derived — feedback / engagement -->
+          <div class="reveal mt-12 pt-10 border-t border-ink/10 grid md:grid-cols-2 gap-8 items-center" data-delay="1">
+            <div>
+              <div class="font-display font-semibold text-2xl">Was this useful?</div>
+              <div class="text-mute text-sm mt-1">Goes to Kenji directly. We read every reply.</div>
+            </div>
+            <div class="flex flex-wrap gap-3 md:justify-end" data-feedback>
+              <button class="feedback-btn" data-val="yes">Yes, helpful</button>
+              <button class="feedback-btn" data-val="meh">Sort of</button>
+              <button class="feedback-btn" data-val="no">Not really</button>
+              <a href="mailto:kenji@graffitecs.com?subject=Re%3A%20Multi-tenant%20SaaS%20on%20Postgres%3A%20the%20patterns%20that%20survive%20production" class="feedback-btn">Reply by email →</a>
+            </div>
+          </div>
+
+          <!-- DATA: author bio (full) -->
+          <div class="reveal mt-14 pt-10 border-t border-ink/10 grid md:grid-cols-[120px_1fr_auto] gap-6 items-start" data-delay="2">
+            <img src="_authors/kenji-aoyama.svg" alt="Kenji Aoyama" class="w-[120px] h-[120px] rounded-full"/>
+            <div>
+              <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute">Written by</div>
+              <div class="mt-1 font-display font-bold text-2xl">Kenji Aoyama</div>
+              <div class="text-mute text-[14px] mt-1">Staff Database Engineer · Joined Graffitecs 2020</div>
+              <p class="mt-3 text-[15px] text-ink/80 leading-relaxed max-w-xl">Kenji is our database whisperer. Eight years on Postgres in production, two zero-downtime migrations north of 100M rows, and a steady refusal to over-architect. If your multi-tenant query plan is hurting, he is the person to call.</p>
+              <div class="mt-4 flex gap-2 text-[13px]">
+                <a href="../insights.html?author=kenji" class="prose-link">All posts →</a>
+                <span class="text-mute">·</span>
+                <a href="../about.html#team" class="prose-link">Bio →</a>
+              </div>
+            </div>
+            <a href="../contact.html" class="hidden md:inline-flex shrink-0 items-center gap-2 bg-ink text-paper rounded-full pl-5 pr-2 py-2 text-[13.5px] font-medium">
+              Work with Kenji
+              <span class="w-7 h-7 rounded-full bg-lime text-ink flex items-center justify-center"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 10 L10 2 M10 2 H4 M10 2 V8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- ============ RELATED ARTICLES ============ -->
+    <!-- DATA: related[] — usually pulled by tag overlap or hand-picked -->
+    <section class="py-20 border-t border-ink/10">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div class="reveal flex items-end justify-between gap-6 mb-12">
+          <div>
+            <div class="text-xs font-mono uppercase tracking-[0.2em] text-mute">Read next</div>
+            <h2 class="mt-3 font-display font-bold text-3xl md:text-4xl tracking-tight">More from the engineering team</h2>
+          </div>
+          <a href="../insights.html" class="hidden md:inline-flex items-center gap-2 text-sm font-semibold border-b-2 border-ink pb-1">All insights →</a>
+        </div>
+        <div class="grid md:grid-cols-3 gap-x-8 gap-y-12">
+          <a href="multi-tenant-postgres.html" class="reveal insight-card group">
+            <div class="overflow-hidden rounded-2xl bg-divider"><div class="aspect-[5/4] overflow-hidden"><img src="multi-tenant-postgres/card.jpg" alt="Multi-tenant Postgres" width="1200" height="960" loading="lazy" decoding="async" class="w-full h-full object-cover"/></div></div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>Engineering</span><span>·</span><span>11 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">Multi-tenant SaaS on Postgres: patterns that survive.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">A play-by-play of a tricky Postgres migration we ran for a fintech client over a 19-day window.</p>
+            <div class="mt-4 text-xs text-mute">Kenji Aoyama · 18 Mar 2026</div>
+          </a>
+          <a href="realtime-coediting-under-500ms.html" class="reveal insight-card group" data-delay="1">
+            <div class="overflow-hidden rounded-2xl bg-divider"><div class="aspect-[5/4] overflow-hidden"><img src="realtime-coediting-under-500ms/card.jpg" alt="Real-time coediting" width="1200" height="960" loading="lazy" decoding="async" class="w-full h-full object-cover"/></div></div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>Engineering</span><span>·</span><span>10 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">Real-time co-editing under 500ms.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">A one-page SLO template we attach to every contract. Three numbers, no jargon.</p>
+            <div class="mt-4 text-xs text-mute">Devansh Rao · 24 Jan 2026</div>
+          </a>
+          <a href="llm-evals-in-ci.html" class="reveal insight-card group" data-delay="2">
+            <div class="overflow-hidden rounded-2xl bg-divider"><div class="aspect-[5/4] overflow-hidden"><img src="llm-evals-in-ci/card.jpg" alt="LLM evals in CI" width="1200" height="960" loading="lazy" decoding="async" class="w-full h-full object-cover"/></div></div>
+            <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-mono text-mute"><span>AI</span><span>·</span><span>9 min</span></div>
+            <h3 class="mt-3 font-display font-semibold text-2xl leading-tight">Evals or it didn't happen.</h3>
+            <p class="mt-3 text-ink/70 text-[14.5px] leading-relaxed">How we run regression evals for LLM features in CI, and why it matters more than the model you pick.</p>
+            <div class="mt-4 text-xs text-mute">Tarek Saade · 06 Feb 2026</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEWSLETTER CTA ============ -->
+    <section class="py-20 md:py-28 band">
+      <div class="max-w-[1100px] mx-auto px-6 md:px-10 reveal grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7">
+          <div class="font-mono text-[11px] tracking-[0.22em] uppercase text-paper/55">Field Notes · monthly</div>
+          <h2 class="mt-4 font-display font-bold text-4xl md:text-5xl tracking-tight leading-[0.95]">Get the long-reads in your inbox.</h2>
+          <p class="mt-5 text-paper/70 max-w-lg">Once a month, the new essays plus a few links worth reading. We don't sell or bundle. <a href="../field-notes.html" class="underline decoration-lime decoration-2 underline-offset-4">See past issues →</a></p>
+        </div>
+        <div class="lg:col-span-5">
+          <form id="art-newsletter" class="max-w-md" novalidate>
+            <div class="flex items-center gap-2 border-b-2 border-paper pb-2">
+              <input required name="email" type="email" placeholder="you@company.com" class="flex-1 bg-transparent outline-none placeholder:text-paper/40 text-paper text-[15px] py-1"/>
+              <button type="submit" class="inline-flex items-center gap-2 text-sm font-semibold text-paper">Subscribe
+                <span class="inline-block w-8 h-8 rounded-full bg-lime text-ink flex items-center justify-center">
+                  <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6 H10 M6 2 L10 6 L6 10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+            </div>
+            <div id="art-newsletter-status" class="mt-2 text-xs text-paper/55">Unsub in one click. Never a sales email.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-mount" data-root="../.." data-pages=".." data-disc="../../disciplines"></div>
+  <script src="../_header.js"></script>
+  <script src="../_footer.js"></script>
+  <script src="../_partials.js"></script>
+
+  <script>
+    // Reading progress bar
+    (function () {
+      const bar = document.getElementById('progress');
+      const body = document.getElementById('article-body');
+      if (!bar || !body) return;
+      const update = () => {
+        const r = body.getBoundingClientRect();
+        const total = r.height - window.innerHeight + r.top + window.scrollY;
+        const start = r.top + window.scrollY - 80;
+        const p = Math.max(0, Math.min(1, (window.scrollY - start) / Math.max(1, total - start)));
+        bar.style.width = (p * 100).toFixed(2) + '%';
+      };
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+    })();
+
+    // TOC active section
+    (function () {
+      const links = document.querySelectorAll('#toc .toc-link');
+      if (!links.length) return;
+      const map = new Map();
+      links.forEach(l => {
+        const id = l.getAttribute('href').slice(1);
+        const target = document.getElementById(id);
+        if (target) map.set(target, l);
+      });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          const link = map.get(e.target);
+          if (!link) return;
+          if (e.isIntersecting) {
+            links.forEach(l => l.classList.remove('is-active'));
+            link.classList.add('is-active');
+          }
+        });
+      }, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
+      map.forEach((_, target) => io.observe(target));
+    })();
+
+    // Copy link
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(location.href); } catch(_) {}
+        const hint = document.getElementById('copy-hint');
+        if (hint) { hint.style.opacity = '1'; setTimeout(() => hint.style.opacity = '0', 1800); }
+      });
+    });
+
+    // Feedback buttons
+    document.querySelectorAll('[data-feedback]').forEach(group => {
+      group.querySelectorAll('button.feedback-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          group.querySelectorAll('button.feedback-btn').forEach(x => x.classList.remove('is-on'));
+          b.classList.add('is-on');
+          b.textContent = b.dataset.val === 'yes' ? 'Thanks ✓' : b.dataset.val === 'meh' ? 'Noted ✓' : 'Got it ✓';
+        });
+      });
+    });
+
+    /* ============ ARTICLE BAND NEWSLETTER → FormSubmit ============ */
+    (function () {
+      const f = document.getElementById('art-newsletter');
+      const status = document.getElementById('art-newsletter-status');
+      if (!f || !status) return;
+      const defaultText = 'Unsub in one click. Never a sales email.';
+      const defaultClass = 'mt-2 text-xs text-paper/55';
+      f.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = f.elements.email.value.trim();
+        if (!email) return;
+        const btn = f.querySelector('button[type="submit"]');
+        status.textContent = 'Subscribing…';
+        status.className = defaultClass;
+        btn.disabled = true;
+        try {
+          const fd = new FormData();
+          fd.append('email', email);
+          fd.append('_subject', 'New Field Notes subscriber');
+          fd.append('_template', 'table');
+          fd.append('_captcha', 'false');
+          fd.append('_source', 'Newsletter band — article page');
+          await fetch('https://formsubmit.co/ajax/hassan@graffitecs.com', {
+            method: 'POST', mode: 'no-cors', body: fd
+          });
+          f.reset();
+          status.textContent = 'Thanks — you’re on the list.';
+          status.className = 'mt-2 text-xs font-medium text-lime';
+          setTimeout(() => { status.textContent = defaultText; status.className = defaultClass; }, 6000);
+        } catch (err) {
+          console.error('Newsletter submit failed:', err);
+          status.textContent = 'Couldn’t subscribe — try again or email hassan@graffitecs.com.';
+          status.className = 'mt-2 text-xs text-red-300';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
