@@ -67,6 +67,8 @@
               <li><a href="mailto:hassan@graffitecs.com" class="ftl">hassan@graffitecs.com</a></li>
               <li><a href="tel:+923204345450" class="ftl">+92 320 4345450</a></li>
               <li><a href="${PAGES}/contact.html#offices" class="ftl">Lahore, Pakistan</a></li>
+              <li class="pt-1"><a href="tel:+61745170005" class="ftl">(07) 4517 0005</a></li>
+              <li><a href="${PAGES}/contact.html#offices" class="ftl">7 Destination Point, Point Cook VIC 3030, Australia</a></li>
               <li><a href="${PAGES}/careers.html" class="ftl">Remote-first</a></li>
             </ul>
           </div>
